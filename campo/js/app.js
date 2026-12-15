@@ -1,0 +1,416 @@
+// Arranque, navegación y acciones de la app de campo.
+import { html, icono, descargar, leerArchivo } from '../../nucleo/vista.js';
+import { secretoDeCodigo } from '../../nucleo/bytes.js';
+import { ErrorClave } from '../../nucleo/cofre.js';
+import { nuevaGestion, pasosDe, validarPaso, datosDeGestion } from '../../nucleo/dominio.js';
+import * as D from './estado.js';
+import * as P from './pantallas.js';
+
+const { E, cofre } = D;
+const { S } = P;
+const $ = (s, r = document) => r.querySelector(s);
+const raiz = $('#app'), hoja = $('#hoja');
+const ESPERA_BLOQUEO = 5 * 60_000;
+
+// ---------- Navegación: el botón Atrás del celular funciona como se espera ----------
+let pila = [{ v: 'hoy' }], donde = 0, publico = null, sesion = 0;
+const actual = () => pila[donde];
+function ir(v, p) {
+  pila = [...pila.slice(0, donde + 1), { v, p }];
+  donde++;
+  history.pushState({ n: donde, sesion }, '');
+  S.errores = {};
+  pintar(true);
+}
+function reiniciar(v) {
+  sesion++; pila = [{ v }]; donde = 0; S.errores = {};
+  history.replaceState({ n: 0, sesion }, '');
+  pintar(true);
+}
+/** Sale del registro y vuelve a la pantalla desde donde se abrió. */
+function salirDelRegistro() {
+  let n = donde;
+  while (n > 0 && pila[n].v === 'registro') n--;
+  if (n === donde) pintar(true); else history.go(n - donde);
+}
+addEventListener('popstate', (e) => {
+  if (e.state?.sesion !== sesion || !pila[e.state.n]) { donde = 0; history.replaceState({ n: 0, sesion }, ''); } else donde = e.state.n;
+  S.errores = {};
+  pararCamara();
+  pintar(true);
+});
+
+function pintar(nueva = false) {
+  const { v, p } = actual(), antes = $('.contenido')?.scrollTop || 0;
+  let h;
+  if (v === 'pin') h = P.pin(publico);
+  else if (['bienvenida', 'escanear', 'codigo'].includes(v)) h = P[v]();
+  else if (!cofre.abierto) return;
+  else if (v === 'socio') h = P.fichaSocio(p);
+  else if (v === 'registro') {
+    h = P.registro(p);
+    if (!h) { salirDelRegistro(); return; }
+  } else h = P[v]();
+  raiz.innerHTML = h;
+  if (!nueva && $('.contenido')) $('.contenido').scrollTop = antes;
+  ponerFotos(raiz);
+  if (nueva && v === 'registro') entrarPaso(p);
+  if (nueva && v === 'ruta' && !S.aqui) ubicarme();
+  if (nueva && v === 'escanear') abrirCamara();
+}
+async function ponerFotos(r) {
+  for (const i of r.querySelectorAll('img[data-foto]')) {
+    const u = await D.urlFoto(i.dataset.foto);
+    if (u) i.src = u; else i.replaceWith(Object.assign(document.createElement('p'), { className: 'nota f-verde', textContent: 'La foto ya está en la agencia.' }));
+  }
+}
+function abrirHoja(h) {
+  hoja.innerHTML = h;
+  if (!hoja.open) hoja.showModal();
+  ponerFotos(hoja);
+}
+const cerrarHoja = () => hoja.close();
+hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrarHoja(); });
+
+function avisar(t, mal = false, boton) {
+  const d = document.createElement('div');
+  d.className = `aviso${mal ? ' mal' : ''}`;
+  d.innerHTML = html`<span>${t}</span>${boton && html`<button>${boton.texto}</button>`}`;
+  if (boton) d.querySelector('button').onclick = boton.hacer;
+  $('#avisos').append(d);
+  if (!boton) setTimeout(() => d.remove(), mal ? 6000 : 3500);
+}
+async function ocupado(texto, hacer) {
+  S.ocupado = texto; pintar();
+  try { return await hacer(); } finally { S.ocupado = ''; }
+}
+
+// ---------- PIN ----------
+function pedirPin(modo, extra = {}) {
+  S.pin = { modo, digitos: '', mensaje: '', ...extra };
+  if (actual().v === 'pin') pintar(); else ir('pin');
+}
+const facil = (p) => /^(\d)\1+$/.test(p) || '01234567890'.includes(p) || '09876543210'.includes(p);
+
+async function tecla(t) {
+  const p = S.pin;
+  if (S.ocupado || actual().v !== 'pin') return;
+  p.mensaje = '';
+  p.digitos = t === 'x' ? p.digitos.slice(0, -1) : (p.digitos + t).slice(0, 6);
+  if (p.digitos.length < 6) { pintar(); return; }
+  const pin = p.digitos;
+  if (p.modo === 'abrir') {
+    await ocupado('Abriendo…', async () => {
+      try { await cofre.abrir(pin); await D.cargar(); await entrar(); } catch (e) {
+        if (!(e instanceof ErrorClave)) throw e;
+        publico = e.estado; p.digitos = '';
+        p.mensaje = `PIN incorrecto. Intento ${publico.intentos} de 10.`;
+      }
+    });
+    if (actual().v === 'pin') pintar();
+    contar();
+  } else if (p.modo === 'actual') {
+    pedirPin('crear', { flujo: 'cambiar', anterior: pin });
+  } else if (p.modo === 'crear') {
+    if (facil(pin)) { p.digitos = ''; p.mensaje = 'Ese PIN es muy fácil de adivinar. Elige otro.'; pintar(); return; }
+    S.pin = { ...p, modo: 'confirmar', primero: pin, digitos: '' };
+    pintar();
+  } else if (pin !== p.primero) {
+    S.pin = { ...p, modo: 'crear', digitos: '', mensaje: 'No coinciden. Empieza de nuevo.' };
+    pintar();
+  } else await terminarPin(pin);
+}
+async function terminarPin(pin) {
+  const { flujo, secreto, recuperacion, anterior } = S.pin;
+  try {
+    await ocupado('Protegiendo tus datos…', async () => {
+      if (flujo === 'cambiar') await cofre.cambiarClave(anterior, pin);
+      else if (flujo === 'recuperar') { await cofre.recuperar(recuperacion, pin); await D.cargar(); } else await D.vincular(secreto, pin, flujo === 'demo');
+    });
+  } catch (e) {
+    if (e instanceof ErrorClave) { avisar('El PIN actual no era correcto. No se cambió nada.', true); bloquear(); return; }
+    throw e;
+  }
+  if (flujo === 'cambiar') avisar('PIN cambiado');
+  await entrar();
+}
+async function entrar() {
+  S.pin = null; S.ocupado = '';
+  navigator.storage?.persist?.();
+  reiniciar('hoy');
+}
+let reloj;
+function contar() {
+  clearInterval(reloj);
+  if (!(publico?.bloqueadoHasta > Date.now()) || publico.bloqueadoHasta === Infinity) return;
+  reloj = setInterval(() => {
+    if (actual().v !== 'pin' || S.pin?.modo !== 'abrir') { clearInterval(reloj); return; }
+    if (publico.bloqueadoHasta <= Date.now()) { clearInterval(reloj); S.pin.mensaje = ''; }
+    pintar();
+  }, 1000);
+}
+async function bloquear() {
+  if (hoja.open) hoja.close();
+  D.soltarFotos(); D.vaciar(); pararGps();
+  Object.assign(S, { paquete: null, aqui: null, texto: '', filtro: 'todos', ocupado: '' });
+  S.equipo = { practicante: null, marcados: new Set(), texto: '' };
+  publico = await cofre.publico();
+  S.pin = { modo: 'abrir', digitos: '', mensaje: '' };
+  reiniciar('pin');
+  contar();
+}
+// Se bloquea sola tras 5 minutos sin uso, también si la app quedó en segundo plano.
+let ultimoUso = Date.now();
+const revisarUso = () => { if (cofre.abierto && Date.now() - ultimoUso > ESPERA_BLOQUEO) bloquear(); };
+for (const ev of ['pointerdown', 'keydown', 'input']) addEventListener(ev, () => { ultimoUso = Date.now(); }, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { revisarUso(); if (cofre.abierto && !hoja.open && actual().v === 'hoy') pintar(); }
+});
+setInterval(revisarUso, 20_000);
+
+// ---------- Código de vinculación ----------
+let camara = null;
+function pararCamara() { camara?.getTracks().forEach((t) => t.stop()); camara = null; }
+async function abrirCamara() {
+  const v = $('#video');
+  try {
+    if (!('BarcodeDetector' in window)) throw new Error('Este navegador no lee QR. Escribe el código a mano.');
+    const lector = new BarcodeDetector({ formats: ['qr_code'] });
+    camara = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    if (!v.isConnected) { pararCamara(); return; }
+    v.srcObject = camara; await v.play();
+    while (camara && v.isConnected) {
+      const [q] = await lector.detect(v);
+      if (q) { pararCamara(); await usarCodigo(q.rawValue); return; }
+      await new Promise((ok) => setTimeout(ok, 250));
+    }
+  } catch (e) {
+    pararCamara();
+    avisar(e.name === 'NotAllowedError' ? 'Sin permiso para la cámara. Escribe el código a mano.' : e.name === 'NotFoundError' ? 'No se encontró una cámara. Escribe el código a mano.' : e.message, true);
+    if (actual().v === 'escanear') { pila[donde] = { v: 'codigo' }; pintar(true); }
+  }
+}
+async function usarCodigo(texto) {
+  try {
+    const secreto = await secretoDeCodigo(texto);
+    if (await cofre.existe()) {
+      const recuperacion = await D.comprobarCodigo(secreto);
+      await cofre.comprobarRecuperacion(recuperacion);
+      pedirPin('crear', { flujo: 'recuperar', recuperacion });
+    } else pedirPin('crear', { flujo: 'vincular', secreto });
+  } catch (e) {
+    S.errores = { codigo: e.message };
+    if (actual().v === 'codigo') { $('.error').textContent = e.message; } else { avisar(e.message, true); history.back(); }
+  }
+}
+
+// ---------- Ubicación ----------
+let vigia = null;
+function pararGps() { if (vigia != null) navigator.geolocation.clearWatch(vigia); vigia = null; clearTimeout(pararGps.t); }
+const motivoGps = (e) => ({ 1: 'La app no tiene permiso de ubicación. Actívalo en los ajustes del celular.', 2: 'El celular no encuentra su ubicación. Revisa que el GPS esté prendido.', 3: 'La ubicación está tardando demasiado.' }[e?.code] || 'Este celular no da su ubicación.');
+function pintarGps() { const c = $('#gps'), g = E.borrador; if (c && g) c.innerHTML = P.cajaGps(g, D.socio(g.socio_codigo)); }
+/** Toma la lectura más precisa durante 20 segundos, o antes si ya es buena. */
+function buscarGps() {
+  pararGps();
+  if (!navigator.geolocation) { S.gps = { estado: 'error', mensaje: motivoGps() }; pintarGps(); return; }
+  S.gps = { estado: 'buscando' }; pintarGps();
+  const g = E.borrador;
+  const fin = (mensaje) => { pararGps(); S.gps = g.gps ? null : { estado: 'error', mensaje }; if (E.borrador === g) pintarGps(); };
+  vigia = navigator.geolocation.watchPosition(({ coords: c }) => {
+    if (E.borrador !== g) { pararGps(); return; }
+    S.aqui = { lat: c.latitude, lon: c.longitude };
+    if (!g.gps || c.accuracy < g.gps.precision_m) { g.gps = { lat: c.latitude, lon: c.longitude, precision_m: Math.round(c.accuracy) }; D.guardarBorrador(g); pintarGps(); }
+    if (c.accuracy <= 12) fin();
+  }, (e) => fin(motivoGps(e)), { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 });
+  pararGps.t = setTimeout(() => fin(motivoGps({ code: 3 })), 20_000);
+}
+function ubicarme() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(({ coords: c }) => {
+    S.aqui = { lat: c.latitude, lon: c.longitude }; S.errorUbicacion = '';
+    if (cofre.abierto && actual().v === 'ruta') pintar();
+  }, (e) => { S.errorUbicacion = `${motivoGps(e)} La ruta se ordena desde el primer socio.`; if (cofre.abierto && actual().v === 'ruta') pintar(); },
+  { enableHighAccuracy: true, timeout: 15_000, maximumAge: 60_000 });
+}
+
+// ---------- Registro ----------
+const nombrePaso = () => { const p = pasosDe(E.borrador); return p[Math.min(actual().p, p.length - 1)]; };
+function entrarPaso() { if (E.borrador && nombrePaso() === 'evidencia' && !E.borrador.gps) buscarGps(); }
+
+async function empezar(codigo, tipo) {
+  const b = E.borrador;
+  if (b && b.socio_codigo !== codigo) { abrirHoja(P.hojaOtra(D.socio(b.socio_codigo)?.nombre || 'un socio que ya no está en tu lista', codigo, tipo)); return; }
+  if (!b) { const s = D.socio(codigo); await D.guardarBorrador(nuevaGestion(s, s.dias, s.tramo, tipo)); } else if (b.tipo !== tipo && !b.atendio) { b.tipo = tipo; D.guardarBorrador(b); }
+  ir('registro', 0);
+}
+function poner(campo, valor) {
+  const g = E.borrador, [a, b] = campo.split('.');
+  if (b) g[a][b] = valor; else g[a] = valor;
+  D.guardarBorrador(g);
+}
+function revisar(paso) {
+  S.errores = validarPaso(E.borrador, paso);
+  if (!Object.keys(S.errores).length) return true;
+  pintar();
+  $('.error')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return false;
+}
+async function guardar() {
+  if (S.ocupado) return;
+  const pasos = pasosDe(E.borrador), mal = pasos.findIndex((p) => Object.keys(validarPaso(E.borrador, p)).length);
+  if (mal >= 0) { if (mal === pasos.length - 1) revisar(pasos[mal]); else { ir('registro', mal); revisar(pasos[mal]); } return; }
+  pararGps();
+  const codigo = E.borrador.socio_codigo;
+  await ocupado('Guardando…', () => D.confirmarGestion(datosDeGestion(E.borrador)));
+  S.paquete = null;
+  avisar('Gestión guardada en el celular');
+  salirDelRegistro();
+  if (actual().v === 'socio' && actual().p !== codigo) pintar(true);
+}
+
+// ---------- Archivos ----------
+const ARCHIVO = {
+  async lista(f) {
+    const r = await D.importar(await leerArchivo(f));
+    S.paquete = null;
+    avisar(`Lista cargada: ${r.socios} socios${r.confirmadas ? `. La agencia confirmó ${r.confirmadas} ${r.confirmadas === 1 ? 'registro' : 'registros'}` : ''}`);
+    reiniciar('hoy');
+  },
+  async foto(f, rol) {
+    const x = await ocupado('Guardando foto…', () => D.guardarFoto(f)), g = E.borrador;
+    if (!g) return;
+    if (!g.fotos.some((y) => y.sha256 === x.sha256)) g.fotos.push({ ...x, rol });
+    await D.guardarBorrador(g);
+    S.errores = {};
+    pintar();
+  },
+};
+
+// ---------- Toques ----------
+const A = {
+  ir: (v, p) => { if (v !== actual().v || p) ir(v, p); },
+  atras: () => history.back(),
+  cerrar: cerrarHoja, 'cerrar-luego': () => setTimeout(cerrarHoja, 400),
+  escanear: () => ir('escanear'),
+  demo: () => pedirPin('crear', { flujo: 'demo', secreto: D.secretoDemo() }),
+  tecla: (v) => tecla(v),
+  'pin-atras': () => { if (S.pin.modo === 'confirmar') pedirPin('crear', { flujo: S.pin.flujo, secreto: S.pin.secreto, recuperacion: S.pin.recuperacion, anterior: S.pin.anterior }); else history.back(); },
+  olvide: () => abrirHoja(P.hojaOlvide()),
+  'recuperar-qr': () => { cerrarHoja(); ir('escanear'); }, 'recuperar-codigo': () => { cerrarHoja(); ir('codigo'); },
+  perfil: async () => abrirHoja(P.hojaPerfil(await navigator.storage?.persisted?.())),
+  instalar: async () => { cerrarHoja(); await S.instalar.prompt(); S.instalar = null; },
+  'cambiar-pin': () => { cerrarHoja(); pedirPin('actual'); },
+  bloquear,
+  'borrar-todo': () => abrirHoja(P.hojaBorrar(E.perfil.demo ? 0 : D.porEnviar().length)),
+  'borrar-si': async () => { cerrarHoja(); D.soltarFotos(); await cofre.borrarTodo(); D.vaciar(); publico = null; S.paquete = null; reiniciar('bienvenida'); },
+  filtro: (v) => { S.filtro = S.filtro === v ? 'todos' : v; S.limite = 40; pintar(); },
+  mas: () => { S.limite += 40; pintar(); },
+  'sin-celular': () => avisar('Este socio no tiene celular registrado.', true),
+  llamar: (v) => empezar(v, 'llamada'), // el enlace tel: abre el teléfono; al volver, el registro ya está listo
+  mensaje: async (v) => {
+    const s = D.socio(v), t = `Buen día, le saluda ${E.lista.usuario.nombre} de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.`;
+    await empezar(v, 'mensaje');
+    if (!hoja.open) location.href = `sms:${s.celular}?body=${encodeURIComponent(t)}`;
+  },
+  'como-llegar': (v) => abrirHoja(P.hojaLlegar(D.socio(v))),
+  'ver-gestion': (v) => abrirHoja(P.hojaGestion(E.acciones.find((a) => a.id === v))),
+  empezar: (v, p) => empezar(v, p),
+  seguir: () => { if (hoja.open) cerrarHoja(); ir('registro', 0); },
+  'descartar-y': async (v, p) => { cerrarHoja(); await D.descartarBorrador(); empezar(v, p); },
+  descartar: () => abrirHoja(P.hojaDescartar()),
+  'descartar-si': async () => { cerrarHoja(); pararGps(); await D.descartarBorrador(); salirDelRegistro(); },
+  tipo: (v) => { const g = E.borrador; if (g.tipo === v) return; g.tipo = v; S.errores = {}; D.guardarBorrador(g); pintar(); },
+  elegir: (v, p, c) => { poner(c, v); S.errores = {}; pintar(); },
+  alternar: (v, p, c) => { const l = E.borrador[c]; poner(c, l.includes(v) ? l.filter((x) => x !== v) : [...l, v]); S.errores = {}; pintar(); },
+  frase: (v) => { const t = E.borrador.informe.trim(); poner('informe', t ? `${t}. ${v}` : v); S.errores = {}; pintar(); },
+  notificacion: (v) => { poner('notificacion', v === 'si'); S.errores = {}; pintar(); },
+  'quitar-foto': async (v) => { const g = E.borrador, f = g.fotos.filter((x) => x.sha256 === v); g.fotos = g.fotos.filter((x) => x.sha256 !== v); await D.guardarBorrador(g); await D.quitarFotos(f); pintar(); },
+  gps: buscarGps, ubicarme,
+  siguiente: () => { if (revisar(nombrePaso())) ir('registro', actual().p + 1); },
+  guardar,
+  practicante: (v) => { S.equipo.practicante = v; S.equipo.marcados.clear(); pintar(); },
+  marcar: (v) => { const m = S.equipo.marcados; if (m.has(v)) m.delete(v); else m.add(v); pintar(); },
+  asignar: async () => {
+    const { practicante, marcados } = S.equipo, l = [...marcados];
+    if (!l.length) return;
+    marcados.clear();
+    await D.registrar('asignacion.practicante', { practicante_id: practicante, socios: l });
+    S.paquete = null;
+    avisar('Asignado. Lo recibirá en su próxima lista, cuando entregues tus gestiones.'); pintar();
+  },
+  'quitar-asignado': async (v) => { await D.registrar('asignacion.practicante', { practicante_id: null, socios: [v] }); S.paquete = null; pintar(); },
+  exportar: async () => {
+    S.paquete = await ocupado('Cifrando…', D.exportar).catch((e) => { avisar(e.message, true); return null; });
+    if (S.paquete) {
+      S.paquete.archivo = new File([S.paquete.bytes], S.paquete.nombre, { type: 'application/octet-stream' });
+      S.paquete.compartible = !!navigator.canShare?.({ files: [S.paquete.archivo] });
+    }
+    pintar();
+  },
+  compartir: async () => { try { await navigator.share({ files: [S.paquete.archivo] }); await entregado('Archivo compartido'); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir. Guárdalo en el celular.', true); } },
+  descargar: async () => { descargar(S.paquete.bytes, S.paquete.nombre); await entregado('Guardado en Descargas. Llévalo a la agencia.'); },
+};
+async function entregado(t) { await D.marcarExportadas(S.paquete.ids); avisar(t); pintar(); }
+
+const fallo = (e) => { console.error(e); S.ocupado = ''; avisar(e.message || 'Algo salió mal. Inténtalo otra vez.', true); if (cofre.abierto || actual().v === 'pin') pintar(); };
+addEventListener('unhandledrejection', (e) => fallo(e.reason));
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  Promise.resolve().then(() => A[b.dataset.a](b.dataset.v, b.dataset.p, b.dataset.c)).catch(fallo);
+});
+document.addEventListener('keydown', (e) => {
+  if (actual().v === 'pin' && !hoja.open) { if (/^\d$/.test(e.key)) tecla(e.key).catch(fallo); else if (e.key === 'Backspace') tecla('x').catch(fallo); }
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.matches?.('[role=checkbox]')) { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener('input', (e) => {
+  const d = e.target.dataset;
+  if (d.campo) { poner(d.campo, e.target.value); if ('pinta' in d) { S.errores = {}; pintar(); } }
+  if (d.casilla) poner(d.casilla, e.target.checked);
+  if (d.busca === 'texto') { S.texto = e.target.value; $('#lista').innerHTML = P.listaHoy(); }
+  if (d.busca === 'equipo') { S.equipo.texto = e.target.value; $('#lista').innerHTML = html`${P.listaEquipo()}`; }
+});
+document.addEventListener('change', async (e) => {
+  const { archivo, rol } = e.target.dataset, f = e.target.files?.[0];
+  if (!archivo || !f) return;
+  e.target.value = '';
+  try { await ARCHIVO[archivo](f, rol); } catch (x) { fallo(x); }
+});
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, d = new FormData(f);
+  if (f.dataset.form === 'codigo') await usarCodigo(d.get('codigo'));
+  if (f.dataset.form === 'anular') {
+    const motivo = d.get('motivo').trim();
+    if (!motivo) { avisar('Escribe el motivo para anular.', true); return; }
+    await D.registrar('accion.anulada', { motivo }, { corrige_a: f.dataset.v });
+    S.paquete = null; cerrarHoja(); avisar('Gestión anulada'); pintar();
+  }
+});
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); S.instalar = e; });
+
+// ---------- Arranque ----------
+async function arrancar() {
+  // Dos pestañas a la vez podrían repetir la numeración: solo una trabaja.
+  if (navigator.locks) {
+    const libre = await new Promise((ok) => {
+      navigator.locks.request('crediminka-campo', { ifAvailable: true }, (l) => { ok(!!l); return l ? new Promise(() => {}) : undefined; });
+    });
+    if (!libre) { raiz.innerHTML = html`<div class="vacio" style="margin:auto">${icono('info')}<h2>La app ya está abierta</h2><p>Ciérrala en la otra pestaña y vuelve a entrar.</p><button class="boton principal" onclick="">Reintentar</button></div>`; $('button', raiz).onclick = () => location.reload(); return; }
+  }
+  await cofre.conectar();
+  publico = await cofre.publico();
+  if (publico) { S.pin = { modo: 'abrir', digitos: '', mensaje: '' }; reiniciar('pin'); contar(); } else reiniciar('bienvenida');
+}
+
+if ('serviceWorker' in navigator) {
+  const habia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('../sw.js').then((r) => {
+    const ofrecer = (w) => avisar('Hay una versión nueva de la app.', false, { texto: 'Actualizar', hacer: () => w.postMessage('activar') });
+    if (r.waiting && habia) ofrecer(r.waiting);
+    r.addEventListener('updatefound', () => { const w = r.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && habia) ofrecer(w); }); });
+  }).catch((e) => console.warn('Sin modo sin conexión:', e));
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia) location.reload(); });
+}
+arrancar().catch((e) => { raiz.innerHTML = html`<div class="vacio" style="margin:auto">${icono('alerta')}<h2>No se pudo abrir la app</h2><p>${!globalThis.crypto?.subtle ? 'Debe abrirse con https:// para poder cifrar tus datos.' : e.message}</p></div>`; });

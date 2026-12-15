@@ -1,0 +1,64 @@
+# Crediminka · App de campo (PWA)
+
+HTML, CSS y JavaScript puros. Sin librerías, sin compilar y sin servidor de datos.
+
+| Carpeta | Qué es |
+|---|---|
+| `campo/` | La app del celular (PWA). Funciona sin internet. |
+| `agencia/` | Pantalla de escritorio: carga el Excel del Core, crea las listas `.enc` y recibe las gestiones. Reemplaza por ahora al Servidor y a la App Gerencia. |
+| `nucleo/` | Lo que comparten: reglas de mora, cifrado, formato `.enc`, lector de Excel. |
+| `pruebas/` | Pruebas automáticas del núcleo. |
+
+## Probar en esta PC
+
+```powershell
+node C:\CREDIMINKA\web\servidor.mjs
+```
+
+- App de campo: http://localhost:8080/campo/ → "Probar con datos inventados"
+- Agencia: http://localhost:8080/agencia/ → "Llenar con datos inventados para probar"
+
+## Probar en un celular Android, por cable
+
+La cámara, el GPS, el cifrado y la instalación solo funcionan con `https://` o en `localhost`. Por eso **no** sirve abrir `http://192.168.x.x` desde el celular. Con cable USB sí:
+
+1. En el celular: activar *Opciones de desarrollador → Depuración USB* y conectarlo.
+2. En la PC, Chrome: `chrome://inspect/#devices` → *Port forwarding* → `8080` → `localhost:8080` → activar.
+3. En el Chrome del celular: `http://localhost:8080/campo/`.
+
+## Uso diario
+
+1. **Agencia**: cargar el Excel del día en *Cartera del Core*.
+2. **Agencia**: *Entregar y recibir* → *Crear todas* → pasar a cada quien su archivo `.enc` (USB, correo o WhatsApp: va cifrado).
+3. **Celular**: *Sincronizar* → *Abrir lista .enc*.
+4. **Celular**: trabajar el día, con o sin señal.
+5. **Celular**: *Sincronizar* → *Preparar archivo .enc* → llevarlo a la agencia.
+6. **Agencia**: soltar esos archivos en *Recibir gestiones*. La siguiente lista confirma al celular lo que llegó.
+7. **Agencia**: *Copia y ajustes* → descargar la copia cifrada a un USB.
+
+Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en persona. Ese código es la llave: **nunca** por WhatsApp ni en foto.
+
+## Después de cambiar cualquier archivo
+
+```powershell
+node C:\CREDIMINKA\web\version.mjs
+```
+
+Sin ese paso los celulares siguen usando la versión anterior. Para correr las pruebas: `node --test` dentro de esta carpeta.
+
+## Publicar en GitHub Pages
+
+Se sube el **contenido** de esta carpeta. Es solo código: ningún dato de socios pasa por GitHub.
+
+- Nunca subir el Excel, los `.enc`, las copias ni el CSV (`.gitignore` ya los excluye).
+- Usar una cuenta u organización solo para esto. En `usuario.github.io` todos los proyectos de la misma cuenta comparten el almacenamiento del navegador.
+- Elegir la dirección definitiva antes de entregarla: si cambia, cada celular empieza vacío y hay que vincularlo otra vez.
+
+## Límites que el equipo debe conocer
+
+- **Borrar los datos de navegación de Chrome borra la app y lo que no se haya entregado.** Instalarla y entregar cada día lo reduce; no lo elimina.
+- **El PIN protege contra quien toma el celular, no contra un laboratorio.** Con el teléfono desbloqueado y herramientas técnicas, 6 números se pueden probar por fuera de la app. El bloqueo de pantalla del celular es obligatorio. Una app nativa usaría el chip de seguridad del teléfono; una PWA no puede.
+- **Escanear el QR funciona en Chrome de Android.** En iPhone se escribe el código a mano.
+- **No hay envío por WiFi.** Una página `https://` no puede hablar con un servidor `http://` de la red local sin configurar certificados. El medio es el archivo `.enc`.
+- **La pantalla de agencia guarda todo en un navegador de una PC.** Sirve para empezar y para el piloto. Cuando exista el servidor, los paquetes `.enc` serán los mismos.
+- La hora y el GPS los da el celular: un usuario con conocimientos puede falsearlos.

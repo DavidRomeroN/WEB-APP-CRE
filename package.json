@@ -1,0 +1,10 @@
+{
+  "name": "crediminka-campo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "inicio": "node servidor.mjs",
+    "pruebas": "node --test",
+    "version": "node version.mjs"
+  }
+}

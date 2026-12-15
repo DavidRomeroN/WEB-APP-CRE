@@ -1,0 +1,7 @@
+# Datos: nunca deben llegar a GitHub
+*.enc
+*.cmka
+*.xlsx
+*.xls
+*.csv
+node_modules/

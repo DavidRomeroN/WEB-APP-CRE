@@ -1,0 +1,31 @@
+/* Escritorio de la agencia. Usa los colores y piezas de ../campo/app.css */
+html, body { overscroll-behavior: auto; }
+.marco { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.lado { background: var(--rojo); color: #fff; padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+.lado .logo { padding: 0 8px 18px; } .lado .logo svg { width: 50px; } .lado .logo b { font-size: 17px; }
+.lado button { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 13px; border-radius: 13px; font-weight: 700; width: 100%; }
+.lado button svg { font-size: 18px; }
+.lado button[aria-current] { background: #fff; color: var(--rojo-osc); }
+.lado .fin { margin-top: auto; }
+.hoja-trabajo { padding: 28px 32px 60px; display: flex; flex-direction: column; gap: 18px; max-width: 1240px; min-width: 0; }
+.hoja-trabajo h1 { font-size: 25px; } .hoja-trabajo > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.boton.corto { width: auto; min-height: 44px; border-radius: 13px; font-size: 14px; flex: none; }
+.tarjeta { padding: 18px; gap: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; } .kpis .tarjeta { gap: 2px; } .kpis b { font-size: 27px; }
+.envoltura { overflow-x: auto; margin: 0 -18px -18px; border-top: 1px solid var(--linea); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--gris); font-weight: 700; padding: 10px 14px; background: var(--fondo); white-space: nowrap; }
+td { padding: 11px 14px; border-top: 1px solid var(--linea); vertical-align: top; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:first-child td { border-top: 0; }
+.formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; }
+select { width: 100%; min-height: 48px; border: 1.5px solid var(--linea); border-radius: 13px; background: #fff; padding: 0 11px; }
+select:focus { outline: none; border-color: var(--rojo); box-shadow: 0 0 0 3px var(--rojo-s); }
+.persona { display: flex; align-items: center; gap: 13px; padding: 12px 0; border-top: 1px solid var(--linea); } .persona:first-child { border-top: 0; } .persona.baja { opacity: .55; } .persona .practicante { margin-left: 30px; }
+.soltar { border: 2px dashed var(--linea); border-radius: 16px; padding: 26px; text-align: center; display: grid; gap: 8px; justify-items: center; cursor: pointer; font-weight: 600; } .soltar:focus-within, .soltar.encima { border-color: var(--rojo); background: var(--rojo-s); } .soltar svg { font-size: 28px; color: var(--rojo); }
+.ventana { margin: auto; border: 0; border-radius: 22px; padding: 26px; width: min(480px, calc(100vw - 32px)); max-height: 92vh; overflow-y: auto; color: var(--tinta); } .ventana[open] { display: flex; flex-direction: column; gap: 14px; } .ventana::backdrop { background: rgb(30 10 8 / .5); }
+.ventana .qr { width: 264px; margin: auto; } .ventana img { width: 100%; border-radius: 14px; }
+.letras { font: 700 18px/1.7 ui-monospace, Consolas, monospace; text-align: center; letter-spacing: .05em; background: var(--fondo); border-radius: 13px; padding: 10px; }
+.puerta { min-height: 100vh; display: grid; place-items: center; background: var(--rojo); padding: 20px; } .puerta .tarjeta { width: min(430px, 100%); padding: 28px; }
+.puerta .logo { color: var(--tinta); background: var(--rojo); color: #fff; border-radius: 15px; padding: 14px; }
+.avisos { bottom: 24px; }
+@media (max-width: 900px) { .marco { grid-template-columns: 1fr; } .lado { position: static; height: auto; flex-flow: row wrap; } .lado .logo { width: 100%; padding-bottom: 6px; } .lado button { width: auto; } .lado .fin { margin: 0; } .kpis { grid-template-columns: 1fr 1fr; } .hoja-trabajo { padding: 18px 16px; } }
