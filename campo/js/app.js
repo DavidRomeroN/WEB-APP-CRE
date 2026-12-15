@@ -2,7 +2,7 @@
 import { html, icono, descargar, leerArchivo } from '../../nucleo/vista.js';
 import { secretoDeCodigo } from '../../nucleo/bytes.js';
 import { ErrorClave } from '../../nucleo/cofre.js';
-import { nuevaGestion, pasosDe, validarPaso, datosDeGestion } from '../../nucleo/dominio.js';
+import { nuevaGestion, pasosDe, validarPaso, datosDeGestion, metros } from '../../nucleo/dominio.js';
 import * as D from './estado.js';
 import * as P from './pantallas.js';
 
@@ -152,7 +152,7 @@ function contar() {
 async function bloquear() {
   if (hoja.open) hoja.close();
   D.soltarFotos(); D.vaciar(); pararGps();
-  Object.assign(S, { paquete: null, aqui: null, texto: '', filtro: 'todos', ocupado: '' });
+  Object.assign(S, { paquete: null, envio: null, gps: null, aqui: null, texto: '', filtro: 'todos', ocupado: '' });
   S.equipo = { practicante: null, marcados: new Set(), texto: '' };
   publico = await cofre.publico();
   S.pin = { modo: 'abrir', digitos: '', mensaje: '' };
@@ -205,24 +205,65 @@ async function usarCodigo(texto) {
 }
 
 // ---------- Ubicación ----------
-let vigia = null;
-function pararGps() { if (vigia != null) navigator.geolocation.clearWatch(vigia); vigia = null; clearTimeout(pararGps.t); }
+const LECTURA_VALE = 60_000, FOTO_VALE = 10 * 60_000;
+let medicion = null, lectura = null;
+const pararGps = () => medicion?.fin();
 const motivoGps = (e) => ({ 1: 'La app no tiene permiso de ubicación. Actívalo en los ajustes del celular.', 2: 'El celular no encuentra su ubicación. Revisa que el GPS esté prendido.', 3: 'La ubicación está tardando demasiado.' }[e?.code] || 'Este celular no da su ubicación.');
 function pintarGps() { const c = $('#gps'), g = E.borrador; if (c && g) c.innerHTML = P.cajaGps(g, D.socio(g.socio_codigo)); }
-/** Toma la lectura más precisa durante 20 segundos, o antes si ya es buena. */
+/**
+ * Toma la lectura más precisa durante 20 segundos, o antes si ya es buena, y la pone en las fotos que la esperan.
+ * Si ya hay una medición en curso para esta gestión, le da 20 segundos más.
+ */
 function buscarGps() {
-  pararGps();
-  if (!navigator.geolocation) { S.gps = { estado: 'error', mensaje: motivoGps() }; pintarGps(); return; }
-  S.gps = { estado: 'buscando' }; pintarGps();
   const g = E.borrador;
-  const fin = (mensaje) => { pararGps(); S.gps = g.gps ? null : { estado: 'error', mensaje }; if (E.borrador === g) pintarGps(); };
+  if (medicion?.g === g && !medicion.lista) { medicion.alargar(); return medicion.promesa; }
+  pararGps();
+  if (!navigator.geolocation) { S.gps = { estado: 'error', mensaje: motivoGps() }; pintarGps(); return Promise.resolve(); }
+  S.gps = { estado: 'buscando' }; pintarGps();
+  let mejor = null, vigia, reloj, avisarFin;
+  const m = medicion = {
+    g, lista: false,
+    fin(mensaje) {
+      if (m.lista) return;
+      m.lista = true;
+      navigator.geolocation.clearWatch(vigia); clearTimeout(reloj);
+      if (mejor) lectura = { ...mejor, g, t: Date.now() };
+      S.gps = mejor ? null : { estado: 'error', mensaje };
+      avisarFin();
+    },
+    alargar() { clearTimeout(reloj); reloj = setTimeout(() => m.fin(motivoGps({ code: 3 })), 20_000); },
+  };
+  m.promesa = new Promise((ok) => { avisarFin = ok; }).then(async () => {
+    if (E.borrador !== g) return;
+    // Si el borrador se retomó en otro sitio, la ubicación anterior ya no es la de esta visita.
+    if (mejor && g.gps && metros(g.gps, mejor) > 150 + g.gps.precision_m + mejor.precision_m) { g.gps = mejor; D.guardarBorrador(g); }
+    if (mejor) await ubicarFotos(g, mejor);
+  }).catch(fallo).finally(() => { if (medicion === m) medicion = null; if (E.borrador === g) pintarGps(); });
+  m.alargar();
   vigia = navigator.geolocation.watchPosition(({ coords: c }) => {
-    if (E.borrador !== g) { pararGps(); return; }
+    if (m.lista) return;
+    if (E.borrador !== g) { m.fin(); return; }
     S.aqui = { lat: c.latitude, lon: c.longitude };
-    if (!g.gps || c.accuracy < g.gps.precision_m) { g.gps = { lat: c.latitude, lon: c.longitude, precision_m: Math.round(c.accuracy) }; D.guardarBorrador(g); pintarGps(); }
-    if (c.accuracy <= 12) fin();
-  }, (e) => fin(motivoGps(e)), { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 });
-  pararGps.t = setTimeout(() => fin(motivoGps({ code: 3 })), 20_000);
+    const r = { lat: c.latitude, lon: c.longitude, precision_m: Math.round(c.accuracy) };
+    if (!mejor || r.precision_m < mejor.precision_m) mejor = r;
+    if (!g.gps || r.precision_m < g.gps.precision_m) { g.gps = r; D.guardarBorrador(g); pintarGps(); }
+    if (c.accuracy <= 12) m.fin();
+  }, (e) => m.fin(motivoGps(e)), { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 });
+  return m.promesa;
+}
+/** Solo las fotos recién tomadas: a una de hace horas no se le pone el lugar de ahora. */
+async function ubicarFotos(g, gps) {
+  for (const f of g.fotos.filter((x) => x.base && Date.now() - x.tomada < FOTO_VALE)) {
+    const nueva = await D.ponerUbicacion(f, gps);
+    if (E.borrador !== g) return;
+    if (!g.fotos.includes(f)) { await D.quitarFotos([nueva]); continue; }
+    const vieja = { ...f };
+    Object.assign(f, nueva); delete f.base;
+    await D.guardarBorrador(g);
+    await D.quitarFotos([vieja]);
+    for (const n of raiz.querySelectorAll(`[data-v="${vieja.sha256}"]`)) n.dataset.v = f.sha256;
+    for (const n of raiz.querySelectorAll(`[data-foto="${vieja.sha256}"]`)) { n.dataset.foto = f.sha256; n.src = await D.urlFoto(f.sha256); }
+  }
 }
 function ubicarme() {
   if (!navigator.geolocation) return;
@@ -257,15 +298,28 @@ function revisar(paso) {
 }
 async function guardar() {
   if (S.ocupado) return;
+  const g = E.borrador;
+  if (medicion?.g === g && (!g.gps || g.fotos.some((f) => f.base))) { const { promesa } = medicion; await ocupado('Esperando la ubicación…', () => promesa); pintar(); }
+  if (!g || E.borrador !== g) return;
   const pasos = pasosDe(E.borrador), mal = pasos.findIndex((p) => Object.keys(validarPaso(E.borrador, p)).length);
   if (mal >= 0) { if (mal === pasos.length - 1) revisar(pasos[mal]); else { ir('registro', mal); revisar(pasos[mal]); } return; }
   pararGps();
   const codigo = E.borrador.socio_codigo;
-  await ocupado('Guardando…', () => D.confirmarGestion(datosDeGestion(E.borrador)));
+  const a = await ocupado('Guardando…', () => D.confirmarGestion(datosDeGestion(E.borrador)));
   S.paquete = null;
-  avisar('Gestión guardada en el celular');
+  if (a.datos.tipo !== 'visita') avisar('Gestión guardada en el celular');
   salirDelRegistro();
   if (actual().v === 'socio' && actual().p !== codigo) pintar(true);
+  if (a.datos.tipo === 'visita') await ofrecerEnvio(a, true);
+}
+
+// ---------- Aviso por WhatsApp: la gestión ya está guardada y en cola, se envíe o no ----------
+async function ofrecerEnvio(a, recien = false) {
+  // La foto de la notificación lleva el nombre y la deuda del socio: esa no se ofrece.
+  const fotos = await Promise.all(a.adjuntos.filter((f) => f.rol === 'lugar').map((f) => cofre.leer('adjuntos', f.sha256)));
+  const archivos = fotos.filter(Boolean).map((b, i) => new File([b], `visita_${a.datos.socio_codigo}_${i + 1}.jpg`, { type: 'image/jpeg' }));
+  S.envio = { archivos, compartible: archivos.length > 0 && !!navigator.canShare?.({ files: archivos }) };
+  abrirHoja(P.hojaEnviar(a, recien));
 }
 
 // ---------- Archivos ----------
@@ -277,12 +331,14 @@ const ARCHIVO = {
     reiniciar('hoy');
   },
   async foto(f, rol) {
-    const x = await ocupado('Guardando foto…', () => D.guardarFoto(f)), g = E.borrador;
-    if (!g) return;
+    const g = E.borrador, gps = lectura?.g === g && Date.now() - lectura.t < LECTURA_VALE ? lectura : null;
+    const x = await ocupado('Guardando foto…', () => D.guardarFoto(f, gps));
+    if (!g || E.borrador !== g) return;
     if (!g.fotos.some((y) => y.sha256 === x.sha256)) g.fotos.push({ ...x, rol });
     await D.guardarBorrador(g);
     S.errores = {};
     pintar();
+    if (x.base) buscarGps();
   },
 };
 
@@ -325,9 +381,14 @@ const A = {
   frase: (v) => { const t = E.borrador.informe.trim(); poner('informe', t ? `${t}. ${v}` : v); S.errores = {}; pintar(); },
   notificacion: (v) => { poner('notificacion', v === 'si'); S.errores = {}; pintar(); },
   'quitar-foto': async (v) => { const g = E.borrador, f = g.fotos.filter((x) => x.sha256 === v); g.fotos = g.fotos.filter((x) => x.sha256 !== v); await D.guardarBorrador(g); await D.quitarFotos(f); pintar(); },
-  gps: buscarGps, ubicarme,
+  'ver-foto': (v) => abrirHoja(P.hojaFoto(v)),
+  gps: () => { buscarGps(); }, ubicarme,
   siguiente: () => { if (revisar(nombrePaso())) ir('registro', actual().p + 1); },
   guardar,
+  enviar: (v) => ofrecerEnvio(E.acciones.find((a) => a.id === v)),
+  // whatsapp:// abre la app directo, también sin señal; ahí se elige a quién y WhatsApp lo envía al recuperar la conexión.
+  whatsapp: () => { location.href = `whatsapp://send?text=${encodeURIComponent($('#texto-envio').value)}`; },
+  'enviar-foto': async () => { try { await navigator.share({ files: S.envio.archivos, text: $('#texto-envio').value }); cerrarHoja(); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir la foto. Envía solo el mensaje.', true); } },
   practicante: (v) => { S.equipo.practicante = v; S.equipo.marcados.clear(); pintar(); },
   marcar: (v) => { const m = S.equipo.marcados; if (m.has(v)) m.delete(v); else m.add(v); pintar(); },
   asignar: async () => {

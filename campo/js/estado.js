@@ -3,7 +3,7 @@ import { marca } from '../../nucleo/nodo.js';
 import { Cofre } from '../../nucleo/cofre.js';
 import { aleatorio, derivarDispositivo, hex, sha256hex, uuidv7 } from '../../nucleo/bytes.js';
 import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJson } from '../../nucleo/paquete.js';
-import { vigentes, aHistorial, fechaLocal, isoLocal, diasMora, tramoDe, compromisoActivo, sumarDias, TRAMOS_BASE } from '../../nucleo/dominio.js';
+import { vigentes, aHistorial, fechaLocal, isoLocal, diasMora, tramoDe, compromisoActivo, sumarDias, lineasSello, TRAMOS_BASE } from '../../nucleo/dominio.js';
 import { SOCIOS_EJEMPLO } from '../../nucleo/ejemplo.js';
 
 export const cofre = new Cofre('crediminka-campo');
@@ -85,31 +85,63 @@ export async function descartarBorrador() {
   await quitarFotos(fotos);
 }
 export async function quitarFotos(fotos) {
-  const enUso = new Set([...E.acciones.flatMap((a) => a.adjuntos), ...(E.borrador?.fotos || [])].map((f) => f.sha256));
-  const b = fotos.filter((f) => !enUso.has(f.sha256)).map((f) => ({ en: 'adjuntos', id: f.sha256 }));
+  const claves = (l) => l.flatMap((f) => [f.sha256, f.base]).filter(Boolean);
+  const enUso = new Set(claves([...E.acciones.flatMap((a) => a.adjuntos), ...(E.borrador?.fotos || [])]));
+  const b = claves(fotos).filter((id) => !enUso.has(id)).map((id) => ({ en: 'adjuntos', id }));
   if (b.length) await cofre.escribir([], b);
 }
 export async function confirmarGestion(datos) {
   await colaBorrador;
-  const adjuntos = (E.borrador.fotos || []).map(({ sha256, bytes, rol }) => ({ sha256, bytes, mime: 'image/jpeg', rol }));
-  await registrar('gestion.registrada', datos, { adjuntos, borrar: [{ en: 'docs', id: 'borrador' }] });
+  const fotos = E.borrador.fotos || [];
+  const adjuntos = fotos.map(({ sha256, bytes, rol }) => ({ sha256, bytes, mime: 'image/jpeg', rol }));
+  const sinSello = fotos.filter((f) => f.base).map((f) => ({ en: 'adjuntos', id: f.base }));
+  const a = await registrar('gestion.registrada', datos, { adjuntos, borrar: [{ en: 'docs', id: 'borrador' }, ...sinSello] });
   E.borrador = null;
+  return a;
 }
 
 // ---------- Fotos ----------
-/** Reduce a 1280 px y JPEG 70 %. Al redibujarla se pierden los datos ocultos (EXIF) de la foto. */
-export async function guardarFoto(archivo) {
-  const img = await createImageBitmap(archivo, { imageOrientation: 'from-image' });
+async function aLienzo(imagen) {
+  const img = await createImageBitmap(imagen, { imageOrientation: 'from-image' });
   const k = Math.min(1, 1280 / Math.max(img.width, img.height));
   const c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   img.close();
-  const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.7));
+  return c;
+}
+async function aJpeg(c, calidad) {
+  const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', calidad));
   if (!blob) throw new Error('No se pudo procesar la foto.');
-  const b = new Uint8Array(await blob.arrayBuffer()), sha256 = await sha256hex(b);
-  await cofre.escribir([{ en: 'adjuntos', id: sha256, valor: b }]);
-  return { sha256, bytes: b.length };
+  const b = new Uint8Array(await blob.arrayBuffer());
+  return { id: await sha256hex(b), valor: b, en: 'adjuntos' };
+}
+/** Escribe la fecha, la hora y la ubicación en la parte baja de la imagen. Quedan en la foto misma. */
+function sellar(c, lineas) {
+  const x = c.getContext('2d'), borde = Math.round(Math.min(c.width, c.height) * 0.03);
+  let t = Math.max(12, Math.round(Math.min(c.width, c.height) * 0.042));
+  const letra = () => { x.font = `700 ${t}px system-ui, Roboto, sans-serif`; };
+  for (letra(); t > 8 && Math.max(...lineas.map((l) => x.measureText(l).width)) > c.width - 2 * borde; letra()) t--;
+  const alto = Math.round(t * 1.35), franja = lineas.length * alto + borde;
+  x.fillStyle = 'rgb(0 0 0 / .62)'; x.fillRect(0, c.height - franja, c.width, franja);
+  x.fillStyle = '#fff'; x.textBaseline = 'middle';
+  lineas.forEach((l, i) => x.fillText(l, borde, c.height - franja + borde / 2 + alto * (i + 0.5)));
+}
+/**
+ * Reduce a 1280 px y JPEG 70 %, con el sello encima. Al redibujarla se pierden los datos ocultos (EXIF).
+ * Sin ubicación todavía, guarda también la foto limpia (`base`) para sellarla de nuevo cuando el GPS responda.
+ */
+export async function guardarFoto(archivo, gps, tomada = Date.now()) {
+  const c = await aLienzo(archivo), base = gps ? null : await aJpeg(c, 0.9);
+  sellar(c, lineasSello(tomada, gps));
+  const f = await aJpeg(c, 0.7);
+  await cofre.escribir([f, ...(base ? [base] : [])]);
+  return { sha256: f.id, bytes: f.valor.length, tomada, ...(base && { base: base.id }) };
+}
+/** La misma foto y la misma hora, ahora con su ubicación. */
+export async function ponerUbicacion({ base, tomada }, gps) {
+  const { base: _, ...f } = await guardarFoto(new Blob([await cofre.leer('adjuntos', base)], { type: 'image/jpeg' }), gps, tomada);
+  return f;
 }
 const urls = new Map();
 export async function urlFoto(sha) {

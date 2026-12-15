@@ -135,6 +135,29 @@ export function contarAtencion(d) {
   return `${TIPOS[d.tipo]} · ${{ socio: 'atendió el titular', tercero: 'atendió un tercero', nadie: 'no atendió nadie' }[d.atendio]}`;
 }
 
+// ---------- Sello de la foto y mensaje para WhatsApp ----------
+const fechaHora = (d) => `${SEM[d.getDay()]} ${dd(d.getDate())}/${dd(d.getMonth() + 1)}/${d.getFullYear()}, ${dd(d.getHours())}:${dd(d.getMinutes())}`;
+
+/** Lo que se escribe sobre la foto. Sin datos del socio: la foto puede salir del celular. */
+export const lineasSello = (tomada, gps) => [
+  fechaHora(new Date(tomada)),
+  gps ? `${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)} (±${Math.round(gps.precision_m)} m)` : 'Sin ubicación',
+];
+
+/** Aviso de una visita. Identifica al socio solo por su código: ni nombre, ni celular, ni saldo, ni lo que se anotó de él. */
+export function mensajeVisita(a, analista) {
+  const d = a.datos;
+  return [
+    '*Crediminka · Visita registrada*',
+    `Socio: cód. ${d.socio_codigo}`,
+    `Fecha: ${fechaHora(new Date(a.creada_en_dispositivo))}`,
+    `Atendió: ${{ socio: 'el titular', tercero: 'un tercero', nadie: 'nadie' }[d.atendio]}`,
+    `Resultado: ${contarResultado(d)}`,
+    d.gps ? `Ubicación: https://maps.google.com/?q=${d.gps.lat.toFixed(6)},${d.gps.lon.toFixed(6)}` : 'Ubicación: no se pudo tomar',
+    `Registró: ${analista}`,
+  ].join('\n');
+}
+
 /** Manda el compromiso de la última gestión donde alguien respondió. */
 export function compromisoActivo(historial, hoy = fechaLocal()) {
   const g = historial.filter((h) => !['mensaje_enviado', 'sin_contacto'].includes(h.resultado))

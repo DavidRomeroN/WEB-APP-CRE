@@ -2,13 +2,13 @@
 import { html, icono, MARCA, tamano } from '../../nucleo/vista.js';
 import {
   TRAMO, rangoTramo, TIPOS, RELACIONES, RESULTADOS, MODALIDADES, HOSTIL, soles, fechaCorta, fechaRelativa, fechaLocal, sumarDias, proximo,
-  diasEntre, iniciales, contarResultado, contarAtencion, metros, distancia, rumbo, ordenarRuta, pasosDe, pideNotificacion, aCentimos,
+  diasEntre, iniciales, contarResultado, contarAtencion, mensajeVisita, metros, distancia, rumbo, ordenarRuta, pasosDe, pideNotificacion, aCentimos,
 } from '../../nucleo/dominio.js';
 import { E, socios, socio, porEnviar, esTitular } from './estado.js';
 
 export const S = {
   pin: null, filtro: 'todos', texto: '', limite: 40, errores: {}, aqui: null, gps: null, errorUbicacion: '',
-  equipo: { practicante: null, marcados: new Set(), texto: '' }, paquete: null, ocupado: '', actualizar: null,
+  equipo: { practicante: null, marcados: new Set(), texto: '' }, paquete: null, envio: null, ocupado: '', actualizar: null,
 };
 
 const color = (t) => TRAMO[t].color;
@@ -190,17 +190,20 @@ function pasoResultado(g) {
     ${g.resultado === 'hostil' && html`<section class="tarjeta"><h3>¿Qué ocurrió?</h3><div class="envuelve">${HOSTIL.map((t) => html`<button class="chip" data-a="alternar" data-c="hostil" data-v="${t}" aria-pressed="${g.hostil.includes(t)}">${t}</button>`)}</div>${err('hostil')}<div class="nota f-rojo">${icono('alerta')}<span>Si hay amenazas o agresión, retírate y avisa a la agencia. Registra después.</span></div></section>`}
     ${g.resultado && html`<section class="tarjeta"><label class="campo"><span>${g.resultado === 'sin_acuerdo' ? '¿Por qué no hubo acuerdo?' : 'Nota (opcional)'}</span><textarea data-campo="nota">${g.nota}</textarea></label>${err('nota')}</section>`}`;
 }
-const fotos = (g, rol, t) => html`<div class="fotos">${g.fotos.filter((f) => f.rol === rol).map((f) => html`<div><img data-foto="${f.sha256}" alt="Foto tomada"><button class="quitar" data-a="quitar-foto" data-v="${f.sha256}" aria-label="Quitar foto">${icono('x')}</button></div>`)}
+const fotos = (g, rol, t) => html`<div class="fotos">${g.fotos.filter((f) => f.rol === rol).map((f) => html`<div><button class="ver" data-a="ver-foto" data-v="${f.sha256}" aria-label="Ver foto"><img data-foto="${f.sha256}" alt="Foto tomada"></button><button class="quitar" data-a="quitar-foto" data-v="${f.sha256}" aria-label="Quitar foto">${icono('x')}</button></div>`)}
   <label class="agregar">${icono('camara')}${t}<input type="file" class="solo-lector" accept="image/*" capture="environment" data-archivo="foto" data-rol="${rol}"></label></div>`;
 
 export function cajaGps(g, s) {
+  const falta = g.gps && g.fotos.some((f) => f.base) && (S.gps?.estado === 'buscando'
+    ? html`<div class="nota f-azul">${icono('camara')}<span>Poniendo la ubicación en la foto…</span></div>`
+    : html`<div class="nota f-ambar">${icono('alerta')}<span>Una foto quedó sin ubicación. Reintenta, o quítala y tómala otra vez.</span></div><button class="boton" data-a="gps">${icono('pin')} Reintentar</button>`);
   if (!g.gps) {
     if (S.gps?.estado === 'buscando') return html`<div class="nota f-azul">${icono('pin')}<span>Buscando tu ubicación… Acércate a una ventana o sal a la calle.</span></div>`;
     return html`<section class="tarjeta"><div class="nota f-ambar">${icono('alerta')}<span>${S.gps?.mensaje || 'Todavía no hay ubicación.'}</span></div><button class="boton" data-a="gps">${icono('pin')} Reintentar</button>
       <label class="campo"><span>Si no se puede, ¿por qué?</span><input data-campo="sin_gps" value="${g.sin_gps}" placeholder="Ej.: el GPS no responde" autocomplete="off"></label>${err('gps')}</section>`;
   }
   const m = s.lat != null ? metros(g.gps, s) : null, lejos = m != null && m > 150 + g.gps.precision_m;
-  return html`<div class="nota ${lejos ? 'f-ambar' : 'f-verde'}">${icono(lejos ? 'alerta' : 'escudo')}<span>${m == null ? 'Ubicación tomada' : lejos ? `Estás a ${distancia(m)} del domicilio guardado` : 'Estás en el domicilio guardado'} · precisión ±${Math.round(g.gps.precision_m)} m</span></div>
+  return html`${falta}<div class="nota ${lejos ? 'f-ambar' : 'f-verde'}">${icono(lejos ? 'alerta' : 'escudo')}<span>${m == null ? 'Ubicación tomada' : lejos ? `Estás a ${distancia(m)} del domicilio guardado` : 'Estás en el domicilio guardado'} · precisión ±${Math.round(g.gps.precision_m)} m</span></div>
     ${(m == null || lejos) && html`<label class="marca"><input type="checkbox" data-casilla="punto_domicilio" ${g.punto_domicilio ? html`checked` : ''}>Guardar este punto como domicilio del socio</label>`}`;
 }
 function resumen(g) {
@@ -337,7 +340,19 @@ export function hojaLlegar(s) {
 }
 export const hojaGestion = (a) => html`<h2>${contarResultado(a.datos)}</h2><p class="gris chico">${fechaCorta(a.creada_en_dispositivo)}, ${a.creada_en_dispositivo.slice(11, 16)} · ${contarAtencion(a.datos)}</p>
   ${a.adjuntos.map((f) => html`<img class="grande" data-foto="${f.sha256}" alt="${f.rol === 'notificacion' ? 'Notificación entregada' : 'Foto del lugar'}">`)}
+  ${a.datos.tipo === 'visita' && html`<button class="boton" data-a="enviar" data-v="${a.id}">${icono('mensaje')} Enviar por WhatsApp</button>`}
   <form data-form="anular" data-v="${a.id}" style="display:grid;gap:12px"><label class="campo"><span>¿Te equivocaste? Escribe el motivo para anularla</span><input name="motivo" autocomplete="off" placeholder="Ej.: era otro socio"></label><button class="boton peligro">Anular esta gestión</button></form><button class="enlace" data-a="cerrar">Cerrar</button>`;
+export const hojaFoto = (sha) => html`<img class="grande" data-foto="${sha}" alt="Foto tomada"><button class="boton" data-a="cerrar">Cerrar</button>`;
+export function hojaEnviar(a, recien) {
+  const n = porEnviar().length, cola = a._estado !== 'confirmada';
+  return html`<h2>${recien ? 'Visita guardada' : 'Enviar por WhatsApp'}</h2>
+  ${cola && html`<div class="nota f-verde">${icono('check')}<span>Está en cola para la agencia${n > 1 ? `, junto con ${n - 1} más` : ''}. Entrégala en Sincronizar, la envíes o no por WhatsApp.</span></div>`}
+  <label class="campo"><span>Mensaje (puedes cambiarlo)</span><textarea id="texto-envio" rows="8">${mensajeVisita(a, E.lista.usuario.nombre)}</textarea></label>
+  <p class="min gris">Envíalo solo a personas de Crediminka. No agregues el nombre, el celular ni la deuda del socio.</p>
+  <button class="boton principal" data-a="whatsapp" autofocus>${icono('mensaje')} Abrir WhatsApp</button>
+  ${S.envio?.compartible && html`<button class="boton" data-a="enviar-foto">${icono('camara')} Enviar con la foto</button>`}
+  <button class="enlace" data-a="cerrar">${recien ? 'Ahora no' : 'Cerrar'}</button>`;
+}
 export const hojaOtra = (otro, codigo, tipo) => html`<h2>Tienes una gestión sin terminar</h2><p>Es de <b>${otro}</b>. Termínala o descártala antes de empezar otra.</p>
   <button class="boton principal" data-a="seguir">Continuar la pendiente</button><button class="boton peligro" data-a="descartar-y" data-v="${codigo}" data-p="${tipo}">Descartarla y empezar esta</button><button class="enlace" data-a="cerrar">Cerrar</button>`;
 export const hojaDescartar = () => html`<h2>¿Descartar esta gestión?</h2><p>Se borra lo que llenaste y las fotos que tomaste.</p><button class="boton peligro" data-a="descartar-si">Sí, descartar</button><button class="boton principal" data-a="cerrar">Seguir llenando</button>`;

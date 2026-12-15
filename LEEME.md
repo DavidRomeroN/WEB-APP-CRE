@@ -38,6 +38,13 @@ La cámara, el GPS, el cifrado y la instalación solo funcionan con `https://` o
 
 Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en persona. Ese código es la llave: **nunca** por WhatsApp ni en foto.
 
+## Foto y aviso por WhatsApp
+
+- Cada foto lleva escritas la fecha, la hora y las coordenadas. Si el GPS demora, la ubicación se agrega sola al llegar; si falla, la foto dice "Sin ubicación".
+- Al guardar una visita se puede abrir WhatsApp con el mensaje lleno y elegir a quién enviarlo. También desde el historial del socio.
+- El mensaje identifica al socio solo por su código. La foto de la notificación no se ofrece para enviar porque muestra su nombre y su deuda.
+- WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo `.enc`.
+
 ## Después de cambiar cualquier archivo
 
 ```powershell

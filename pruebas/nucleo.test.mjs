@@ -202,6 +202,18 @@ test('excel del Core: xlsx con celdas vacías, textos con formato y segunda hoja
   assert.deepEqual([s.codigo, s.nombre, s.dias_mora, s.analista], ['77', 'José & Cía', 8, '']);
 });
 
+test('sello de la foto y mensaje de WhatsApp sin datos personales', () => {
+  const t = new Date(2026, 11, 15, 9, 5).getTime(), gps = { lat: -15.4935, lon: -70.1357, precision_m: 8 };
+  assert.deepEqual(D.lineasSello(t, gps), ['mar 15/12/2026, 09:05', '-15.493500, -70.135700 (±8 m)']);
+  assert.equal(D.lineasSello(t, null)[1], 'Sin ubicación');
+  const a = { creada_en_dispositivo: '2026-12-15T09:05:00-05:00', datos: {
+    socio_codigo: '004512', tipo: 'visita', dias_mora: 34, atendio: 'tercero', tercero: { nombre: 'Pedro Ramos', relacion: 'Hijo(a)' },
+    informe: 'Está en Arequipa', nota: 'Llamar a su hija', resultado: 'compromiso', monto_centimos: 32000, fecha_compromiso: '2026-12-18', gps } };
+  const m = D.mensajeVisita(a, 'Carlos Apaza');
+  assert.match(m, /cód\. 004512/); assert.match(m, /Pagará S\/ 320 el vie 18\/12/); assert.match(m, /q=-15\.493500,-70\.135700/);
+  assert.doesNotMatch(m, /Pedro|Arequipa|hija|34/);
+});
+
 test('ruta y compromisos', () => {
   const r = D.ordenarRuta({ lat: 0, lon: 0 }, [{ lat: 0, lon: 3 }, { lat: 0, lon: 1 }, { lat: null }, { lat: 0, lon: 2 }]);
   assert.deepEqual(r.conPunto.map((s) => s.lon), [1, 2, 3]);
