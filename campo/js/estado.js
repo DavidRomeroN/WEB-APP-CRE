@@ -5,6 +5,7 @@ import { aleatorio, derivarDispositivo, hex, sha256hex, uuidv7 } from '../../nuc
 import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJson } from '../../nucleo/paquete.js';
 import { vigentes, aHistorial, fechaLocal, isoLocal, diasMora, tramoDe, compromisoActivo, sumarDias, lineasSello, TRAMOS_BASE } from '../../nucleo/dominio.js';
 import { SOCIOS_EJEMPLO } from '../../nucleo/ejemplo.js';
+import { lugar } from './lugar.js';
 
 export const cofre = new Cofre('crediminka-campo');
 const DIAS_GUARDADAS = 45;
@@ -116,16 +117,62 @@ async function aJpeg(c, calidad) {
   const b = new Uint8Array(await blob.arrayBuffer());
   return { id: await sha256hex(b), valor: b, en: 'adjuntos' };
 }
-/** Escribe la fecha, la hora y la ubicación en la parte baja de la imagen. Quedan en la foto misma. */
-function sellar(c, lineas) {
-  const x = c.getContext('2d'), borde = Math.round(Math.min(c.width, c.height) * 0.03);
-  let t = Math.max(12, Math.round(Math.min(c.width, c.height) * 0.042));
-  const letra = () => { x.font = `700 ${t}px system-ui, Roboto, sans-serif`; };
-  for (letra(); t > 8 && Math.max(...lineas.map((l) => x.measureText(l).width)) > c.width - 2 * borde; letra()) t--;
-  const alto = Math.round(t * 1.35), franja = lineas.length * alto + borde;
-  x.fillStyle = 'rgb(0 0 0 / .62)'; x.fillRect(0, c.height - franja, c.width, franja);
-  x.fillStyle = '#fff'; x.textBaseline = 'middle';
-  lineas.forEach((l, i) => x.fillText(l, borde, c.height - franja + borde / 2 + alto * (i + 0.5)));
+/** Parte una línea en varias para que quepa en el ancho. */
+function partir(x, linea, ancho) {
+  if (x.measureText(linea).width <= ancho) return [linea];
+  const sal = []; let l = '';
+  for (const p of linea.split(' ')) {
+    const prueba = l ? `${l} ${p}` : p;
+    if (l && x.measureText(prueba).width > ancho) { sal.push(l); l = p; } else l = prueba;
+  }
+  return l ? [...sal, l] : sal;
+}
+/**
+ * Marca la foto como las cámaras con GPS: abajo a la derecha la fecha, la hora, la dirección y las coordenadas;
+ * abajo a la izquierda el mapa con el punto. Todo queda en la foto misma.
+ */
+function sellar(c, lineas, mapa) {
+  const x = c.getContext('2d'), corto = Math.min(c.width, c.height), borde = Math.round(corto * 0.03);
+  const lado = mapa ? Math.round(corto * 0.32) : 0, ancho = c.width - 2 * borde - (lado && lado + borde);
+  let t = Math.round(corto * 0.042), filas;
+  const letra = () => { x.font = `600 ${t}px system-ui, Roboto, sans-serif`; };
+  for (letra(); ; t--, letra()) {                 // achica la letra hasta que entre, sin bajar de un mínimo legible
+    filas = lineas.flatMap((l) => partir(x, l, ancho));
+    if (t <= corto * 0.026 || (filas.length <= lineas.length && filas.every((l) => x.measureText(l).width <= ancho))) break;
+  }
+  const alto = Math.round(t * 1.28), bloque = filas.length * alto, base = c.height - borde;
+  const tope = base - Math.max(bloque, lado) - borde * 2;
+  const g = x.createLinearGradient(0, tope, 0, c.height);
+  g.addColorStop(0, 'rgb(0 0 0 / 0)'); g.addColorStop(0.35, 'rgb(0 0 0 / .45)'); g.addColorStop(1, 'rgb(0 0 0 / .62)');
+  x.fillStyle = g; x.fillRect(0, tope, c.width, c.height - tope);
+
+  x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+  x.shadowColor = 'rgb(0 0 0 / .85)'; x.shadowBlur = Math.max(2, t * 0.18); x.shadowOffsetY = Math.max(1, t * 0.05);
+  filas.forEach((l, i) => x.fillText(l, c.width - borde, base - (filas.length - 1 - i) * alto - t * 0.22));
+  x.shadowColor = 'transparent';
+
+  if (mapa) {
+    const mx = borde, my = base - lado, r = Math.round(lado * 0.06), b = Math.max(2, Math.round(lado * 0.014));
+    x.save();
+    x.beginPath(); x.roundRect(mx - b, my - b, lado + 2 * b, lado + 2 * b, r + b); x.fillStyle = '#fff'; x.fill();
+    x.beginPath(); x.roundRect(mx, my, lado, lado, r); x.clip();
+    x.drawImage(mapa, mx, my, lado, lado);
+    // Punto exacto: alfiler rojo con la punta en el centro del mapa.
+    const cx = mx + lado / 2, cy = my + lado / 2, p = lado * 0.075;
+    x.fillStyle = 'rgb(254 46 36 / .22)'; x.beginPath(); x.arc(cx, cy, p * 1.15, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#e3261c'; x.strokeStyle = '#fff'; x.lineWidth = Math.max(2, p * 0.16);
+    x.beginPath(); x.moveTo(cx, cy); x.bezierCurveTo(cx - p * 0.35, cy - p * 0.9, cx - p, cy - p * 1.25, cx - p, cy - p * 1.9);
+    x.arc(cx, cy - p * 1.9, p, Math.PI, 0); x.bezierCurveTo(cx + p, cy - p * 1.25, cx + p * 0.35, cy - p * 0.9, cx, cy);
+    x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy - p * 1.9, p * 0.38, 0, Math.PI * 2); x.fill();
+    // Crédito que pide OpenStreetMap.
+    const fc = Math.max(9, Math.round(lado * 0.045));
+    x.font = `500 ${fc}px system-ui, Roboto, sans-serif`; x.textAlign = 'right';
+    const w = x.measureText('© OpenStreetMap').width + fc * 0.8;
+    x.fillStyle = 'rgb(255 255 255 / .8)'; x.fillRect(mx + lado - w, my + lado - fc * 1.45, w, fc * 1.45);
+    x.fillStyle = '#333'; x.fillText('© OpenStreetMap', mx + lado - fc * 0.4, my + lado - fc * 0.4);
+    x.restore();
+  }
 }
 /**
  * Reduce a 1280 px y JPEG 70 %, con el sello encima. Al redibujarla se pierden los datos ocultos (EXIF).
@@ -133,7 +180,8 @@ function sellar(c, lineas) {
  */
 export async function guardarFoto(archivo, gps, tomada = Date.now()) {
   const c = await aLienzo(archivo), base = gps ? null : await aJpeg(c, 0.9);
-  sellar(c, lineasSello(tomada, gps));
+  const l = await lugar(gps);
+  sellar(c, lineasSello(tomada, gps, l.direccion), l.mapa);
   const f = await aJpeg(c, 0.7);
   await cofre.escribir([f, ...(base ? [base] : [])]);
   return { sha256: f.id, bytes: f.valor.length, tomada, ...(base && { base: base.id }) };

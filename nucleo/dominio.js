@@ -138,10 +138,21 @@ export function contarAtencion(d) {
 // ---------- Sello de la foto y mensaje para WhatsApp ----------
 const fechaHora = (d) => `${SEM[d.getDay()]} ${dd(d.getDate())}/${dd(d.getMonth() + 1)}/${d.getFullYear()}, ${dd(d.getHours())}:${dd(d.getMinutes())}`;
 
-/** Lo que se escribe sobre la foto. Sin datos del socio: la foto puede salir del celular. */
-export const lineasSello = (tomada, gps) => [
-  fechaHora(new Date(tomada)),
-  gps ? `${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)} (±${Math.round(gps.precision_m)} m)` : 'Sin ubicación',
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+/** «15 dic 2026 7:00:12 p. m.» */
+export function fechaSello(d) {
+  const h = d.getHours(), h12 = h % 12 || 12;
+  return `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()} ${h12}:${dd(d.getMinutes())}:${dd(d.getSeconds())} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+}
+
+/**
+ * Lo que se escribe sobre la foto: fecha y hora, la dirección del lugar (si hubo internet) y las coordenadas.
+ * Sin datos del socio: la foto puede salir del celular.
+ */
+export const lineasSello = (tomada, gps, direccion = []) => [
+  fechaSello(new Date(tomada)),
+  ...(gps ? direccion : []),
+  gps ? `Lat ${gps.lat.toFixed(6)}  Long ${gps.lon.toFixed(6)}  ±${Math.round(gps.precision_m)} m` : 'Sin ubicación',
 ];
 
 /** Aviso de una visita. Identifica al socio solo por su código: ni nombre, ni celular, ni saldo, ni lo que se anotó de él. */

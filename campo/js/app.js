@@ -5,6 +5,7 @@ import { ErrorClave } from '../../nucleo/cofre.js';
 import { nuevaGestion, pasosDe, validarPaso, datosDeGestion, metros } from '../../nucleo/dominio.js';
 import * as D from './estado.js';
 import * as P from './pantallas.js';
+import { prepararLugar } from './lugar.js';
 
 const { E, cofre } = D;
 const { S } = P;
@@ -227,7 +228,7 @@ function buscarGps() {
       if (m.lista) return;
       m.lista = true;
       navigator.geolocation.clearWatch(vigia); clearTimeout(reloj);
-      if (mejor) lectura = { ...mejor, g, t: Date.now() };
+      if (mejor) { lectura = { ...mejor, g, t: Date.now() }; prepararLugar(mejor); }
       S.gps = mejor ? null : { estado: 'error', mensaje };
       avisarFin();
     },

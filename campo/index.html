@@ -7,8 +7,9 @@
   <meta name="description" content="Registro de gestiones de campo de Crediminka. Funciona sin internet.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <!-- La app no puede hablar con ningún otro sitio: los datos solo salen dentro del archivo .enc -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+  <!-- Los datos solo salen dentro del archivo .enc. La única excepción son las coordenadas de la foto, que van a
+       OpenStreetMap para poner el mapa y la dirección en la foto: sin nombre, código ni nada del socio. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://tile.openstreetmap.org; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
   <meta name="theme-color" content="#fe2e24">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">

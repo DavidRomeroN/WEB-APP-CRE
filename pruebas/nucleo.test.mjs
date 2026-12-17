@@ -204,7 +204,9 @@ test('excel del Core: xlsx con celdas vacías, textos con formato y segunda hoja
 
 test('sello de la foto y mensaje de WhatsApp sin datos personales', () => {
   const t = new Date(2026, 11, 15, 9, 5).getTime(), gps = { lat: -15.4935, lon: -70.1357, precision_m: 8 };
-  assert.deepEqual(D.lineasSello(t, gps), ['mar 15/12/2026, 09:05', '-15.493500, -70.135700 (±8 m)']);
+  assert.deepEqual(D.lineasSello(t, gps), ['15 dic 2026 9:05:00 a. m.', 'Lat -15.493500  Long -70.135700  ±8 m']);
+  assert.deepEqual(D.lineasSello(t, gps, ['Jr. San Martín 729', 'Juliaca']), ['15 dic 2026 9:05:00 a. m.', 'Jr. San Martín 729', 'Juliaca', 'Lat -15.493500  Long -70.135700  ±8 m']);
+  assert.equal(D.fechaSello(new Date(2026, 11, 15, 19, 0, 12)), '15 dic 2026 7:00:12 p. m.');
   assert.equal(D.lineasSello(t, null)[1], 'Sin ubicación');
   const a = { creada_en_dispositivo: '2026-12-15T09:05:00-05:00', datos: {
     socio_codigo: '004512', tipo: 'visita', dias_mora: 34, atendio: 'tercero', tercero: { nombre: 'Pedro Ramos', relacion: 'Hijo(a)' },
@@ -231,4 +233,14 @@ test('un celular borrado que repite números no hace pasar por recibido lo que f
   const a = acuse([vieja], 'd');
   assert.equal(a.recibidas.includes(marca(vieja.id)), true);
   assert.equal(a.recibidas.includes(marca(nueva.id)), false);
+});
+
+test('dirección de la foto: calle, barrio, ciudad, provincia y región, sin repetir', async () => {
+  const { lineasDireccion } = await import('../campo/js/lugar.js');
+  assert.deepEqual(lineasDireccion({ house_number: '350', road: 'Jirón Manuel Gonzales Prada', suburb: 'Cercado', city: 'Juliaca', region: 'San Román', state: 'Puno', country: 'Perú' }),
+    ['350 Jirón Manuel Gonzales Prada', 'Cercado', 'Juliaca', 'San Román', 'Puno']);
+  assert.deepEqual(lineasDireccion({ square: 'Plaza de Armas', neighbourhood: 'Urbanización Santa Cruz', city: 'Juliaca', region: 'San Román', state: 'Puno' }),
+    ['Plaza de Armas', 'Urbanización Santa Cruz', 'Juliaca', 'San Román', 'Puno']);
+  assert.deepEqual(lineasDireccion({ city: 'Puno', region: 'Puno', state: 'Puno' }), ['Puno']);
+  assert.deepEqual(lineasDireccion(undefined), []);
 });

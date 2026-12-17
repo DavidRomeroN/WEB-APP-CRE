@@ -432,8 +432,8 @@ async function capturar() {
     ['.pie .boton', '', 'Guardar gestión', 'La guarda en el celular, en cola para la agencia.'],
   ]);
   await C.toca('.fotos .ver', '', 700);
-  await C.foto('c-foto', 'La foto con fecha, hora y ubicación', [
-    ['#hoja img.grande', '', 'Sello', 'Abajo queda escrito el día, la hora y las coordenadas con su precisión. Si el GPS demora, se agrega solo en unos segundos; si falla, dice «Sin ubicación».'],
+  await C.foto('c-foto', 'La foto con fecha, hora, dirección y mapa', [
+    ['#hoja img.grande', '', 'Sello', 'Abajo a la derecha: día y hora, la dirección del lugar (calle, barrio, ciudad, provincia y región) y las coordenadas con su precisión. Abajo a la izquierda: el mapa con el punto rojo donde se tomó la foto.'],
   ]);
   await C.toca('#hoja [data-a=cerrar]');
   await C.js('navigator.canShare = () => true; navigator.share = async () => {};');

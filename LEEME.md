@@ -40,7 +40,8 @@ Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en pe
 
 ## Foto y aviso por WhatsApp
 
-- Cada foto lleva escritas la fecha, la hora y las coordenadas. Si el GPS demora, la ubicación se agrega sola al llegar; si falla, la foto dice "Sin ubicación".
+- Cada foto lleva escritas la fecha, la hora, la dirección, las coordenadas y un mapa pequeño del punto. Si el GPS demora, la ubicación se agrega sola al llegar; si falla, la foto dice "Sin ubicación".
+- El mapa y la dirección vienen de OpenStreetMap (`campo/js/lugar.js`): es lo único que sale del celular por internet, y lleva solo las coordenadas. Sin señal, la foto se marca sin mapa ni dirección.
 - Al guardar una visita se puede enviar por WhatsApp la foto del lugar con el mensaje lleno (menú de compartir → WhatsApp → contacto), o solo el mensaje. También desde el historial del socio.
 - El mensaje identifica al socio solo por su código. La foto de la notificación no se ofrece para enviar porque muestra su nombre y su deuda.
 - WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo `.enc`.

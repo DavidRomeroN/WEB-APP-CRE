@@ -702,7 +702,7 @@
   ]
  },
  "c-foto": {
-  "titulo": "La foto con fecha, hora y ubicación",
+  "titulo": "La foto con fecha, hora, dirección y mapa",
   "tipo": "movil",
   "ancho": 390,
   "alto": 969,
@@ -710,7 +710,7 @@
    {
     "n": 1,
     "titulo": "Sello",
-    "texto": "Abajo queda escrito el día, la hora y las coordenadas con su precisión. Si el GPS demora, se agrega solo en unos segundos; si falla, dice «Sin ubicación»."
+    "texto": "Abajo a la derecha: día y hora, la dirección del lugar (calle, barrio, ciudad, provincia y región) y las coordenadas con su precisión. Abajo a la izquierda: el mapa con el punto rojo donde se tomó la foto."
    }
   ]
  },
