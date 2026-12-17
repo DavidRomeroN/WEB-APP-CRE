@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuario · Crediminka Campo y Agencia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../campo/iconos/icono.svg" type="image/svg+xml">
+<!-- Generado por manual/generar.mjs a partir de manual/plantilla.html. Editar la plantilla, no este archivo. -->
+<style>
+:root { --rojo: #fe2e24; --rojo-osc: #d81f16; --rojo-s: #ffeceb; --amarillo: #ffc20e; --amarillo-s: #fff6d6; --ambar: #8a5a00;
+  --tinta: #1e1a1a; --gris: #6f6664; --fondo: #f7f4f2; --linea: #e6dfdb; --azul: #1d4ed8; --azul-s: #eaf0ff; --verde: #0b7d3c; --verde-s: #e6f7ee;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--tinta); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--fondo); }
+body { margin: 0; font-size: 16px; line-height: 1.6; }
+main { max-width: 940px; margin: 0 auto; padding: 0 20px 80px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 30px; margin: 0 0 8px; }
+h3 { font-size: 21px; margin: 44px 0 10px; padding-top: 8px; }
+h4 { font-size: 17px; margin: 26px 0 6px; }
+p, li { text-wrap: pretty; }
+a { color: var(--rojo-osc); }
+b, strong { font-weight: 700; }
+.gris { color: var(--gris); }
+code, kbd { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #fff; border: 1px solid var(--linea); border-radius: 6px; padding: 1px 6px; }
+
+/* Portada */
+.portada { background: var(--rojo); color: #fff; position: relative; overflow: hidden; }
+.portada::after { content: ''; position: absolute; width: 420px; height: 420px; right: -140px; top: -160px; border-radius: 50%; background: rgb(255 194 14 / .25); }
+.portada > div { max-width: 940px; margin: 0 auto; padding: 56px 20px 48px; position: relative; z-index: 1; }
+.marca { display: flex; align-items: center; gap: 14px; } .marca svg { width: 70px; } .marca b { font-size: 24px; display: block; line-height: 1.1; } .marca small { color: #ffe9a8; font-weight: 600; }
+.portada h1 { font-size: 46px; margin: 34px 0 8px; }
+.portada .sub { font-size: 20px; margin: 0 0 22px; color: #fff3f2; }
+.portada .datos { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: #ffe2df; }
+
+/* Índice */
+.indice { background: #fff; border-radius: 20px; padding: 22px 26px; margin: -26px 0 10px; position: relative; z-index: 2; box-shadow: 0 6px 22px rgb(90 25 15 / .08); }
+.indice h2 { font-size: 20px; }
+.indice ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 36px; } .indice li { break-inside: avoid; margin-bottom: 4px; }
+.indice ol ol { columns: 1; padding-left: 18px; font-size: 14.5px; }
+
+.parte { margin-top: 64px; padding: 26px 0 0; border-top: 6px solid var(--rojo); }
+.parte .etiqueta { display: inline-block; background: var(--rojo); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .06em; padding: 4px 12px; border-radius: 99px; margin-bottom: 12px; }
+
+/* Cajas de aviso */
+.nota { border-radius: 14px; padding: 14px 16px; margin: 16px 0; display: flex; gap: 12px; align-items: flex-start; break-inside: avoid; }
+.nota::before { flex: none; font-weight: 800; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: #fff; }
+.nota p { margin: 0; } .nota p + p { margin-top: 6px; }
+.consejo { background: var(--azul-s); } .consejo::before { content: 'i'; background: var(--azul); }
+.cuidado { background: var(--amarillo-s); } .cuidado::before { content: '!'; background: var(--ambar); }
+.peligro { background: var(--rojo-s); } .peligro::before { content: '!'; background: var(--rojo-osc); }
+
+/* Pasos */
+ol.pasos { list-style: none; counter-reset: p; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+ol.pasos > li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #fff; border-radius: 14px; padding: 12px 14px; break-inside: avoid; }
+ol.pasos > li::before { content: counter(p); width: 30px; height: 30px; border-radius: 9px; background: var(--rojo-s); color: var(--rojo-osc); font-weight: 800; display: grid; place-items: center; }
+
+/* Figuras */
+.fig { margin: 22px 0 30px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 4px 16px rgb(90 25 15 / .06); break-inside: avoid; }
+.fig.movil { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 26px; align-items: start; }
+.fig .marco-img { border-radius: 16px; overflow: hidden; border: 1px solid var(--linea); background: var(--fondo); }
+.fig.movil .marco-img { position: sticky; top: 16px; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig.recorte { display: grid; gap: 14px; } .fig.recorte .marco-img { max-width: 420px; }
+.fig.pc figcaption { margin-top: 16px; }
+.titulo-fig { font-weight: 800; font-size: 17px; margin: 0 0 10px; }
+ol.marcas { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.fig.pc ol.marcas { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+ol.marcas li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+ol.marcas .n { width: 27px; height: 27px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: -2px; }
+
+/* Flujo de los datos */
+.flujo { display: grid; grid-template-columns: repeat(5, auto); align-items: center; justify-content: center; gap: 10px; margin: 20px 0; text-align: center; font-size: 14px; }
+.flujo .caja { background: #fff; border-radius: 16px; padding: 14px 12px; box-shadow: 0 4px 14px rgb(90 25 15 / .07); min-width: 150px; }
+.flujo .caja b { display: block; font-size: 15px; }
+.flujo .flecha { color: var(--rojo-osc); font-weight: 800; font-size: 13px; line-height: 1.3; }
+.flujo .flecha::after { content: '⟶'; display: block; font-size: 24px; line-height: 1; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; margin: 14px 0; font-size: 15px; break-inside: avoid; }
+th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--linea); vertical-align: top; }
+th { background: var(--fondo); font-size: 13px; color: var(--gris); border-top: 0; }
+.color { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+
+dl.glosario { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; background: #fff; border-radius: 16px; padding: 18px 20px; }
+dl.glosario dt { font-weight: 800; } dl.glosario dd { margin: 0; }
+.problema { background: #fff; border-radius: 14px; padding: 14px 16px; margin: 10px 0; break-inside: avoid; }
+.problema b:first-child { display: block; margin-bottom: 4px; }
+.problema p { margin: 0; }
+footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 20px 50px; }
+
+@media (max-width: 720px) {
+  h2 { font-size: 25px; } .portada h1 { font-size: 34px; }
+  .indice ol { columns: 1; }
+  .fig.movil { grid-template-columns: 1fr; } .fig.movil .marco-img { position: static; max-width: 320px; margin: 0 auto; width: 100%; }
+  .fig.pc ol.marcas { grid-template-columns: 1fr; }
+  .flujo { grid-template-columns: 1fr; } .flujo .flecha::after { content: '↓'; }
+}
+@page { size: A4; margin: 12mm 13mm 14mm; }
+@media print {
+  html, body { background: #fff; } body { font-size: 10.5pt; }
+  main { max-width: none; padding: 0; }
+  .portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: page; min-height: 268mm; display: flex; align-items: center; }
+  .portada > div { padding: 0 14mm; }
+  .indice { box-shadow: none; margin: 0; padding: 0; break-after: page; }
+  .parte { break-before: page; margin-top: 0; }
+  h3 { break-after: avoid; margin-top: 24px; } h4 { break-after: avoid; }
+  .fig { box-shadow: none; border: 1px solid var(--linea); padding: 12px; margin: 12px 0 16px; }
+  .fig.movil { grid-template-columns: 62mm 1fr; gap: 16px; }
+  .fig.movil img { max-height: 238mm; width: auto; max-width: 100%; margin: 0 auto; }
+  .fig.movil .marco-img { position: static; display: flex; justify-content: center; }
+  .fig.pc img { max-height: 160mm; width: auto; max-width: 100%; margin: 0 auto; }
+  ol.marcas li { font-size: 9.5pt; }
+  .nota, .fig, table, ol.pasos > li, .problema { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  footer { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="portada"><div>
+  <div class="marca"><svg viewBox="0 0 360 290" aria-hidden="true"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></svg><div><b>CREDIMINKA</b><small>COOPAC · Agencia Juliaca</small></div></div>
+  <h1>Manual de usuario</h1>
+  <p class="sub">App de campo para analistas y practicantes, y escritorio de la agencia.</p>
+  <div class="datos"><span>Actualizado el {{fecha}}</span><span>Todas las capturas usan datos inventados</span></div>
+</div></header>
+
+<main>
+
+<nav class="indice" aria-label="Contenido">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#como-leer">Cómo leer este manual</a></li>
+    <li><a href="#como-funciona">Cómo funciona el sistema</a></li>
+    <li><a href="#campo">App de campo</a>
+      <ol>
+        <li><a href="#instalar">Abrir e instalar la app</a></li>
+        <li><a href="#vincular">Vincular el celular</a></li>
+        <li><a href="#pin">El PIN</a></li>
+        <li><a href="#lista">Recibir la lista de socios</a></li>
+        <li><a href="#hoy">La pantalla Hoy</a></li>
+        <li><a href="#ficha">Ficha del socio</a></li>
+        <li><a href="#registrar">Registrar una gestión</a></li>
+        <li><a href="#whatsapp">Avisar por WhatsApp</a></li>
+        <li><a href="#ruta">Ruta</a></li>
+        <li><a href="#equipo">Mi equipo</a></li>
+        <li><a href="#sincronizar">Sincronizar</a></li>
+        <li><a href="#perfil">Mi perfil</a></li>
+        <li><a href="#problemas-campo">Problemas frecuentes</a></li>
+      </ol></li>
+    <li><a href="#agencia">Escritorio de la agencia</a>
+      <ol>
+        <li><a href="#entrar">Entrar</a></li>
+        <li><a href="#menu">El menú</a></li>
+        <li><a href="#cartera">Cartera del Core</a></li>
+        <li><a href="#analistas">Analistas</a></li>
+        <li><a href="#visitas">Visitas grupales</a></li>
+        <li><a href="#entregar">Entregar y recibir</a></li>
+        <li><a href="#gestiones">Gestiones</a></li>
+        <li><a href="#ajustes">Copia y ajustes</a></li>
+      </ol></li>
+    <li><a href="#rutina">La rutina de cada día</a></li>
+    <li><a href="#seguridad">Reglas de seguridad</a></li>
+    <li><a href="#glosario">Palabras que se usan</a></li>
+  </ol>
+</nav>
+
+<section id="como-leer">
+  <h3>Cómo leer este manual</h3>
+  <p>Cada pantalla tiene números azules encima. Cada número marca algo que se puede tocar o que conviene mirar, y al lado de la captura está la explicación con el mismo número.</p>
+  <div class="nota consejo"><p>Todas las personas, códigos, montos y direcciones de las capturas son inventados. Para practicar sin riesgo, la app tiene un modo de prueba: <b>Probar con datos inventados</b> en el celular y <b>Llenar con datos inventados</b> en la agencia.</p></div>
+</section>
+
+<section id="como-funciona">
+  <h3>Cómo funciona el sistema</h3>
+  <p>Hay dos partes. La <b>app de campo</b> va en el celular de cada analista y practicante; la usan en la calle, con o sin internet. El <b>escritorio de la agencia</b> va en una PC de la agencia; ahí se carga el Excel del Core y se reciben las gestiones.</p>
+  <div class="flujo" role="img" aria-label="Recorrido de los datos: del Excel del Core al escritorio, del escritorio al celular con la lista, y del celular al escritorio con las gestiones">
+    <div class="caja"><b>Excel del Core</b>Socios en mora</div>
+    <div class="flecha">se carga en</div>
+    <div class="caja"><b>Escritorio de la agencia</b>Arma una lista por analista</div>
+    <div class="flecha">lista .enc</div>
+    <div class="caja"><b>Celular</b>Visitas, llamadas, fotos</div>
+  </div>
+  <div class="flujo" role="img" aria-label="Y de vuelta: el celular entrega sus gestiones a la agencia">
+    <div class="caja"><b>Celular</b>Gestiones del día</div>
+    <div class="flecha">gestiones .enc</div>
+    <div class="caja"><b>Escritorio de la agencia</b>Reportes y evidencia</div>
+    <div class="flecha">lista nueva</div>
+    <div class="caja"><b>Celular</b>Confirma lo recibido</div>
+  </div>
+  <p>La información viaja en archivos <b>.enc</b>, que van cifrados: solo los abren el celular y la agencia a los que pertenecen. Por eso se pueden pasar por WhatsApp, cable USB o correo sin riesgo. Ningún dato de socios pasa por internet ni por un servidor externo.</p>
+</section>
+
+<!-- ======================================================= CAMPO -->
+<section class="parte" id="campo">
+  <span class="etiqueta">PARTE 1</span>
+  <h2>App de campo</h2>
+  <p class="gris">Para analistas titulares y practicantes.</p>
+
+  <h3 id="instalar">Abrir e instalar la app</h3>
+  <ol class="pasos">
+    <li><span>En el celular, abre <b>Chrome</b> y entra a <b>https://davidromeron.github.io/WEB-APP-CRE/campo/</b>. La primera vez se necesita internet; después funciona sin señal.</span></li>
+    <li><span>En el menú <b>⋮</b> de Chrome toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>. Si la app ya está abierta, también sale el botón <b>Instalar en este celular</b> en <a href="#perfil">Mi perfil</a>.</span></li>
+    <li><span>Desde ahora ábrela con su ícono, como cualquier otra app.</span></li>
+  </ol>
+  <div class="nota cuidado"><p><b>Instálala siempre.</b> Instalada, el celular protege sus datos contra la limpieza automática. Y nunca borres los datos de navegación de Chrome: eso borra la app y lo que no hayas entregado.</p></div>
+  <div class="nota consejo"><p>Cuando haya una versión nueva aparecerá abajo el aviso <b>Hay una versión nueva de la app</b>. Toca <b>Actualizar</b>. Tus datos y tu PIN se conservan.</p></div>
+
+  <h3 id="vincular">Vincular el celular</h3>
+  <p>Se hace una sola vez, en la agencia y en persona. El encargado abre tu código en <a href="#analistas">Analistas</a> y tú lo escaneas.</p>
+  <!-- fig:c-bienvenida -->
+  <!-- fig:c-escanear -->
+  <!-- fig:c-codigo -->
+  <div class="nota peligro"><p>El código de vinculación es la llave de toda tu información. <b>Nunca</b> se envía por WhatsApp, ni se fotografía, ni se copia en un papel que quede por ahí.</p></div>
+
+  <h3 id="pin">El PIN</h3>
+  <p>Después de vincular, creas un PIN de 6 números. Con él abres la app cada vez y protege los datos que quedan guardados en el celular.</p>
+  <!-- fig:c-pin-crear -->
+  <p>La app se bloquea sola después de <b>5 minutos sin uso</b>, aunque haya quedado abierta. Para volver, escribe tu PIN.</p>
+  <!-- fig:c-pin-abrir -->
+  <table>
+    <thead><tr><th>Si te equivocas de PIN</th><th>Qué pasa</th></tr></thead>
+    <tbody>
+      <tr><td>1 a 4 veces</td><td>Puedes volver a intentar enseguida.</td></tr>
+      <tr><td>5 a 7 veces</td><td>Hay que esperar 30 segundos entre intentos.</td></tr>
+      <tr><td>8 o 9 veces</td><td>Hay que esperar 5 minutos.</td></tr>
+      <tr><td>10 veces</td><td>Queda bloqueado. Se desbloquea con el código de la agencia (<b>Olvidé mi PIN</b>). No se pierde nada.</td></tr>
+    </tbody>
+  </table>
+  <!-- fig:c-olvide -->
+  <p>Para <b>cambiar el PIN</b>: toca tus iniciales en la pantalla Hoy → <b>Cambiar PIN</b> → escribe el actual → escribe el nuevo dos veces.</p>
+
+  <h3 id="lista">Recibir la lista de socios</h3>
+  <p>La agencia te entrega un archivo con los socios que te tocan, llamado <code>LISTA_Tu-Nombre_N1_fecha.enc</code>. Te lo pasa por WhatsApp, cable o correo. Guárdalo en el celular y ábrelo en la app.</p>
+  <!-- fig:c-sin-lista -->
+  <p>Las listas siguientes se abren desde <a href="#sincronizar">Sincronizar</a>, con el botón <b>Abrir lista .enc</b>.</p>
+
+  <h3 id="hoy">La pantalla Hoy</h3>
+  <p>Es la pantalla principal: tus socios del día, ordenados de más a menos urgente.</p>
+  <!-- fig:c-hoy -->
+  <h4>Cómo leer la tarjeta de un socio</h4>
+  <ul>
+    <li><b>El color del borde y de las iniciales</b> dice qué gestión le toca según sus días de mora:
+      <span class="color" style="background:#2563eb"></span>azul, llamar;
+      <span class="color" style="background:#b07800"></span>ámbar, visitar;
+      <span class="color" style="background:#d81f16"></span>rojo, visitar y dejar notificación escrita.</li>
+    <li><b>Arriba a la derecha</b>, los días de mora contados hasta hoy, no hasta la fecha del Excel.</li>
+    <li><b>Debajo del nombre</b>, el código de socio, el estado del crédito y la dirección.</li>
+    <li><b>Abajo a la izquierda</b>, lo que toca hacer. Si tiene un compromiso de pago, sale además la fecha en que debe pagar; en rojo si ya pasó.</li>
+    <li><b>Cuando ya lo gestionaste hoy</b>, la tarjeta se aclara, baja al final y muestra el resultado en verde.</li>
+    <li><b>Abajo a la derecha</b>, el saldo vencido.</li>
+  </ul>
+  <p>Si sales de un registro sin terminarlo, la app lo guarda y en la pantalla Hoy aparece este aviso:</p>
+  <!-- fig:c-pendiente -->
+
+  <h3 id="ficha">Ficha del socio</h3>
+  <p>Toca un socio en Hoy o en Ruta para ver todo sobre él.</p>
+  <!-- fig:c-ficha -->
+  <!-- fig:c-llegar -->
+  <div class="nota consejo"><p><b>Mensaje</b> abre los SMS con este texto ya escrito: «Buen día, le saluda (tu nombre) de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.» Al volver a la app, el registro del mensaje ya está empezado.</p></div>
+
+  <h3 id="registrar">Registrar una gestión</h3>
+  <p>En la ficha del socio toca el botón rojo de abajo (<b>Registrar visita</b>, <b>Registrar llamada</b>…). Una visita tiene tres pasos; la app solo pide lo que corresponde a lo que vas respondiendo.</p>
+  <h4>Paso 1: quién atendió</h4>
+  <!-- fig:c-reg-1 -->
+  <h4>Paso 2: resultado</h4>
+  <p>Este paso no aparece si no atendió nadie.</p>
+  <!-- fig:c-reg-2 -->
+  <table>
+    <thead><tr><th>Resultado</th><th>Cuándo se usa</th><th>Qué pide</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pago en campo</b></td><td>El socio te pagó en el momento.</td><td>Monto y número de recibo si diste uno. El pago vale cuando caja lo registra en el Core.</td></tr>
+      <tr><td><b>Compromiso de pago</b></td><td>Promete pagar en una fecha.</td><td>Monto, fecha y, si atendió un tercero, quién se compromete.</td></tr>
+      <tr><td><b>Reestructuración</b></td><td>Pide cambiar las condiciones del crédito.</td><td>Refinanciamiento o reprogramación.</td></tr>
+      <tr><td><b>Hostil</b></td><td>Se negó a pagar o hubo insultos, amenazas o agresión.</td><td>Marcar lo que ocurrió. Si hay amenazas o agresión, retírate y avisa a la agencia; registra después.</td></tr>
+      <tr><td><b>Sin acuerdo</b></td><td>Conversaron, pero no quedó en nada.</td><td>El motivo.</td></tr>
+    </tbody>
+  </table>
+  <h4>Paso 3: evidencia (solo en visitas)</h4>
+  <!-- fig:c-reg-3 -->
+  <p>Cada foto queda con el día, la hora y la ubicación escritos encima. No hay que hacer nada: la app lo agrega sola.</p>
+  <!-- fig:c-foto -->
+  <div class="nota cuidado"><p>Si la ubicación no llega, revisa que el GPS esté prendido, acércate a una ventana o sal a la calle y toca <b>Reintentar</b>. Si aun así no funciona, escribe por qué en <b>Si no se puede, ¿por qué?</b>. La app no deja guardar una visita sin ubicación y sin motivo.</p></div>
+  <h4>Llamadas y mensajes</h4>
+  <p>Una <b>llamada</b> tiene los mismos pasos que una visita, sin fotos ni ubicación: quién contestó, resultado y guardar. Un <b>mensaje</b> se registra en un solo paso: confirmas que lo enviaste y, si quieres, agregas una nota.</p>
+  <h4>Descartar un registro</h4>
+  <p>La <b>X</b> de arriba a la derecha descarta lo que llevas llenado.</p>
+  <!-- fig:c-descartar -->
+
+  <h3 id="whatsapp">Avisar por WhatsApp</h3>
+  <p>Al guardar una visita, la app ofrece enviar un aviso con la foto. Es opcional: la visita ya quedó guardada y se entregará a la agencia de todas formas.</p>
+  <!-- fig:c-enviar -->
+  <ol class="pasos">
+    <li><span>Toca <b>Enviar foto y mensaje</b>.</span></li>
+    <li><span>En el menú que se abre, elige <b>WhatsApp</b>.</span></li>
+    <li><span>Elige el contacto o grupo y envía. Si no tienes señal, WhatsApp lo envía solo cuando vuelva.</span></li>
+    <li><span>Si el texto no aparece junto a la foto, mantén presionado el cuadro de mensaje y toca <b>Pegar</b>: la app ya lo había copiado.</span></li>
+  </ol>
+  <div class="nota peligro"><p>El mensaje lleva el <b>código</b> del socio, no su nombre, ni su celular, ni su deuda. No los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
+  <h4>Ver, reenviar o anular una gestión</h4>
+  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Por enviar</b>, <b>Enviada, sin confirmar</b> o <b>En la agencia</b>.</p>
+  <!-- fig:c-ver-gestion -->
+
+  <h3 id="ruta">Ruta</h3>
+  <p>Ordena las visitas pendientes de la más cercana a la más lejana, empezando desde donde estás. Los socios aparecen en la ruta cuando ya tienen un punto guardado: se guarda en la primera visita, con la casilla <b>Guardar este punto como domicilio del socio</b>.</p>
+  <!-- fig:c-ruta -->
+
+  <h3 id="equipo">Mi equipo</h3>
+  <p>Solo la ve el <b>analista titular</b>. Gerencia le asigna sus practicantes en la agencia; el titular les reparte sus socios desde aquí.</p>
+  <!-- fig:c-equipo -->
+  <div class="nota consejo"><p>El practicante recibe los socios asignados en su próxima lista. Para eso, el titular tiene que entregar antes su archivo en la agencia, porque ahí viajan las asignaciones.</p></div>
+
+  <h3 id="sincronizar">Sincronizar</h3>
+  <p>Al terminar el día, o cuando pase por la agencia, el analista entrega sus gestiones y recibe la lista nueva.</p>
+  <!-- fig:c-sincronizar -->
+  <!-- fig:c-sincronizar-listo -->
+  <p>Las gestiones <b>siguen en el celular</b> hasta que la agencia confirma que las recibió. Esa confirmación llega con la lista siguiente:</p>
+  <!-- fig:c-confirmado -->
+  <div class="nota cuidado"><p>Si preparas el archivo y luego registras más gestiones, prepara otro. Cada archivo lleva todo lo que la agencia aún no confirmó, así que no se pierde nada aunque un archivo se repita o se extravíe.</p></div>
+
+  <h3 id="perfil">Mi perfil</h3>
+  <p>Toca tus iniciales, arriba a la izquierda de la pantalla Hoy.</p>
+  <!-- fig:c-perfil -->
+  <!-- fig:c-borrar -->
+
+  <h3 id="problemas-campo">Problemas frecuentes</h3>
+  <div class="problema"><b>«Esa lista es para otro celular»</b><p>El archivo es de otra persona, o tu celular se volvió a vincular. Pide tu lista en la agencia.</p></div>
+  <div class="problema"><b>«Esa lista ya está cargada» o «es más antigua»</b><p>Ya abriste ese archivo o uno más nuevo. No hay que hacer nada.</p></div>
+  <div class="problema"><b>La banda de arriba dice «Tu lista es del…: pide una nueva»</b><p>La lista ya tiene días. Pide una nueva para no visitar a quien ya pagó.</p></div>
+  <div class="problema"><b>La cámara no lee el QR</b><p>Limpia la cámara, sube el brillo de la pantalla de la agencia o usa <b>Escribir el código</b>. En iPhone siempre se escribe a mano.</p></div>
+  <div class="problema"><b>La ubicación dice «Sin ubicación» o tarda mucho</b><p>Prende el GPS y dale permiso de ubicación a la app en los ajustes del celular. Cerca de una ventana o en la calle se toma más rápido.</p></div>
+  <div class="problema"><b>«La app ya está abierta»</b><p>Está abierta en otra pestaña de Chrome. Ciérrala y vuelve a entrar.</p></div>
+  <div class="problema"><b>Cambié de celular o lo perdí</b><p>Avisa en la agencia: crearán un código nuevo y el celular anterior deja de servir. Lo que no se haya entregado desde el celular perdido no se puede recuperar.</p></div>
+</section>
+
+<!-- ======================================================= AGENCIA -->
+<section class="parte" id="agencia">
+  <span class="etiqueta">PARTE 2</span>
+  <h2>Escritorio de la agencia</h2>
+  <p class="gris">Para gerencia y el encargado de la agencia. Se abre en el navegador de una PC fija: <b>https://davidromeron.github.io/WEB-APP-CRE/agencia/</b>.</p>
+  <div class="nota cuidado"><p>Todo se guarda en el navegador de esa PC. Usa siempre la misma PC y el mismo navegador, no borres sus datos de navegación y <a href="#ajustes">haz una copia</a> cada día.</p></div>
+
+  <h3 id="entrar">Entrar</h3>
+  <p>La primera vez se crea la clave de la PC. Que la conozca también Gerencia: <b>si se olvida, no hay forma de recuperarla</b>; solo queda restaurar una copia con su clave.</p>
+  <!-- fig:a-clave-crear -->
+  <!-- fig:a-clave-abrir -->
+
+  <h3 id="menu">El menú</h3>
+  <p>A la izquierda está siempre el menú con las seis secciones. La primera vez, la pantalla de inicio explica por dónde empezar.</p>
+  <!-- fig:a-inicio-vacio -->
+
+  <h3 id="cartera">Cartera del Core</h3>
+  <p>Cada mañana se carga el Excel del día con los socios en mora. El Excel se lee en la PC y no se envía a ningún lado.</p>
+  <!-- fig:a-columnas -->
+  <!-- fig:a-cartera -->
+  <div class="nota consejo"><p>La primera vez revisa con calma las columnas. Las siguientes veces, si el Excel del Core sale con el mismo formato, se reconocen solas.</p></div>
+
+  <h3 id="analistas">Analistas</h3>
+  <p>Primero se registra a cada titular y luego a sus practicantes.</p>
+  <!-- fig:a-analistas -->
+  <!-- fig:a-codigo -->
+  <!-- fig:a-opciones -->
+
+  <h3 id="visitas">Visitas grupales</h3>
+  <!-- fig:a-visitas -->
+
+  <h3 id="entregar">Entregar y recibir</h3>
+  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. Así cada lista nueva confirma al celular lo que ya llegó.</p>
+  <!-- fig:a-inicio -->
+  <!-- fig:a-recibido -->
+  <table>
+    <thead><tr><th>Si el aviso dice</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Viene de un celular que no está vinculado</td><td>Es de otra agencia, o de un celular que se reemplazó. Pide al analista que use el celular vinculado.</td></tr>
+      <tr><td>Está dado de baja</td><td>Esa persona se dio de baja en Analistas. Si es un error, vuelve a activarla en Opciones.</td></tr>
+      <tr><td>Faltan los registros…</td><td>Falta un archivo anterior. No hay que hacer nada: la próxima lista se los pide al celular, y él los manda en su siguiente archivo.</td></tr>
+      <tr><td>La hora de su celular está adelantada</td><td>Pide al analista que corrija la fecha y hora del celular. Esas gestiones se marcan con «Revisar hora».</td></tr>
+      <tr><td>Este archivo no trae gestiones</td><td>Es una lista o una copia, no un archivo de gestiones.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="gestiones">Gestiones</h3>
+  <!-- fig:a-gestiones -->
+  <!-- fig:a-evidencia -->
+
+  <h3 id="ajustes">Copia y ajustes</h3>
+  <!-- fig:a-ajustes -->
+  <h4>Restaurar una copia</h4>
+  <ol class="pasos">
+    <li><span>Abre el escritorio en la PC nueva (o después de que se borraron los datos). Aparecerá <b>Crea la clave de esta PC</b>.</span></li>
+    <li><span>Toca <b>Restaurar una copia de seguridad</b> y elige el archivo <code>COPIA_CREDIMINKA_fecha.cmka</code> del USB.</span></li>
+    <li><span>Escribe la clave que tenía la PC cuando se hizo esa copia y toca <b>Restaurar</b>.</span></li>
+  </ol>
+</section>
+
+<!-- ======================================================= RUTINA -->
+<section class="parte" id="rutina">
+  <span class="etiqueta">RESUMEN</span>
+  <h2>La rutina de cada día</h2>
+  <h4>En la agencia, por la mañana</h4>
+  <ol class="pasos">
+    <li><span><b>Cartera del Core</b>: cargar el Excel del día.</span></li>
+    <li><span><b>Entregar y recibir</b>: soltar los archivos de gestiones que quedaron del día anterior.</span></li>
+    <li><span><b>Crear todas</b> las listas y pasar a cada analista su archivo <code>LISTA_…enc</code>.</span></li>
+  </ol>
+  <h4>En el celular, durante el día</h4>
+  <ol class="pasos">
+    <li><span><b>Sincronizar → Abrir lista .enc</b> con la lista del día.</span></li>
+    <li><span>Trabajar desde <b>Hoy</b> y <b>Ruta</b>. Registrar cada gestión en el momento, con su foto en las visitas.</span></li>
+    <li><span>Al terminar: <b>Sincronizar → Preparar archivo .enc</b> y entregarlo a la agencia.</span></li>
+  </ol>
+  <h4>En la agencia, al cierre</h4>
+  <ol class="pasos">
+    <li><span><b>Entregar y recibir</b>: soltar los archivos que llegaron y revisar que todos salgan en verde.</span></li>
+    <li><span><b>Gestiones</b>: revisar el resumen del día y exportar a Excel si hace falta.</span></li>
+    <li><span><b>Copia y ajustes</b>: descargar la copia cifrada al USB de la agencia.</span></li>
+  </ol>
+</section>
+
+<section class="parte" id="seguridad">
+  <span class="etiqueta">IMPORTANTE</span>
+  <h2>Reglas de seguridad</h2>
+  <ol class="pasos">
+    <li><span>El <b>código de vinculación</b> se muestra solo en persona. Nunca por WhatsApp, nunca en foto ni en captura.</span></li>
+    <li><span>Tu <b>PIN</b> es solo tuyo. No uses tu fecha de nacimiento ni números seguidos. El celular debe tener además su propio bloqueo de pantalla.</span></li>
+    <li><span>El <b>Excel del Core</b> no sale de la PC de la agencia: no va a laptops, correos, USB personales ni a GitHub.</span></li>
+    <li><span>Por <b>WhatsApp</b> solo va el aviso que arma la app, con el código del socio. Nunca su nombre, celular o deuda.</span></li>
+    <li><span><b>No borres los datos de Chrome</b> ni en el celular ni en la PC: se pierde lo que no se haya entregado o copiado.</span></li>
+    <li><span>Entrega tus gestiones <b>cada día</b>, y la agencia hace su <b>copia cada día</b>.</span></li>
+    <li><span>Si pierdes el celular, <b>avisa de inmediato</b> en la agencia para que lo den de baja.</span></li>
+  </ol>
+</section>
+
+<section class="parte" id="glosario">
+  <span class="etiqueta">GLOSARIO</span>
+  <h2>Palabras que se usan</h2>
+  <dl class="glosario">
+    <dt>Archivo .enc</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular) o las gestiones (del celular a la agencia). Solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Copia .cmka</dt><dd>Copia de seguridad de todo el escritorio de la agencia, cifrada con su clave.</dd>
+    <dt>Vincular</dt><dd>Unir un celular con una persona de la agencia, escaneando su código. Se hace una vez.</dd>
+    <dt>Tramo</dt><dd>Grupo según los días de mora: llamar, visitar, o visitar y notificar. Los límites se cambian en Copia y ajustes.</dd>
+    <dt>Gestión</dt><dd>Cada visita, llamada o mensaje registrado.</dd>
+    <dt>Compromiso</dt><dd>Promesa de pago con monto y fecha. La app avisa el día que vence y si no se cumplió.</dd>
+    <dt>Por enviar</dt><dd>Gestión guardada en el celular que aún no se entregó a la agencia.</dd>
+    <dt>Confirmada / En la agencia</dt><dd>Gestión que la agencia ya recibió. El celular lo sabe al abrir la lista siguiente.</dd>
+    <dt>Anular</dt><dd>Dejar sin efecto una gestión por un error. No se borra: queda el registro y el motivo.</dd>
+    <dt>Titular y practicante</dt><dd>El titular tiene su cartera en el Core; el practicante lo acompaña y gestiona los socios que el titular le asigna.</dd>
+  </dl>
+</section>
+
+</main>
+<footer>Crediminka · Manual de usuario · {{fecha}}</footer>
+</body>
+</html>

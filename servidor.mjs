@@ -8,7 +8,7 @@ const RAIZ = fileURLToPath(new URL('.', import.meta.url));
 const PUERTO = Number(process.env.PORT) || 8080;
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf', '.json': 'application/json',
 };
 
 createServer(async (req, res) => {

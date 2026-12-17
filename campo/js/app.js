@@ -388,7 +388,8 @@ const A = {
   enviar: (v) => ofrecerEnvio(E.acciones.find((a) => a.id === v)),
   // whatsapp:// abre la app directo, también sin señal; ahí se elige a quién y WhatsApp lo envía al recuperar la conexión.
   whatsapp: () => { location.href = `whatsapp://send?text=${encodeURIComponent($('#texto-envio').value)}`; },
-  'enviar-foto': async () => { try { await navigator.share({ files: S.envio.archivos, text: $('#texto-envio').value }); cerrarHoja(); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir la foto. Envía solo el mensaje.', true); } },
+  // El enlace de WhatsApp no admite fotos: van por el menú de compartir. Se copia el texto por si WhatsApp no lo pone al pie de la foto.
+  'enviar-foto': async () => { const text = $('#texto-envio').value; navigator.clipboard?.writeText(text).catch(() => {}); try { await navigator.share({ files: S.envio.archivos, text }); cerrarHoja(); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir la foto. Envía solo el mensaje.', true); } },
   practicante: (v) => { S.equipo.practicante = v; S.equipo.marcados.clear(); pintar(); },
   marcar: (v) => { const m = S.equipo.marcados; if (m.has(v)) m.delete(v); else m.add(v); pintar(); },
   asignar: async () => {

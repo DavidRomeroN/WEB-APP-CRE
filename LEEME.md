@@ -41,7 +41,7 @@ Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en pe
 ## Foto y aviso por WhatsApp
 
 - Cada foto lleva escritas la fecha, la hora y las coordenadas. Si el GPS demora, la ubicación se agrega sola al llegar; si falla, la foto dice "Sin ubicación".
-- Al guardar una visita se puede abrir WhatsApp con el mensaje lleno y elegir a quién enviarlo. También desde el historial del socio.
+- Al guardar una visita se puede enviar por WhatsApp la foto del lugar con el mensaje lleno (menú de compartir → WhatsApp → contacto), o solo el mensaje. También desde el historial del socio.
 - El mensaje identifica al socio solo por su código. La foto de la notificación no se ofrece para enviar porque muestra su nombre y su deuda.
 - WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo `.enc`.
 
@@ -60,6 +60,18 @@ Se sube el **contenido** de esta carpeta. Es solo código: ningún dato de socio
 - Nunca subir el Excel, los `.enc`, las copias ni el CSV (`.gitignore` ya los excluye).
 - Usar una cuenta u organización solo para esto. En `usuario.github.io` todos los proyectos de la misma cuenta comparten el almacenamiento del navegador.
 - Elegir la dirección definitiva antes de entregarla: si cambia, cada celular empieza vacío y hay que vincularlo otra vez.
+
+## Manual de usuario
+
+- En la web: `manual/` (por ejemplo http://localhost:8080/manual/). En PDF: `manual/Manual-Crediminka.pdf`.
+- El texto está en `manual/plantilla.html`. Las capturas y sus números se hacen solas con datos inventados:
+
+```powershell
+node C:\CREDIMINKA\web\servidor.mjs
+node C:\CREDIMINKA\web\manual\generar.mjs
+```
+
+- Rehacerlo después de cambiar pantallas. Si solo cambió el texto: `node manual/generar.mjs --solo-armar`.
 
 ## Límites que el equipo debe conocer
 

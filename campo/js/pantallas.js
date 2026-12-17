@@ -349,8 +349,10 @@ export function hojaEnviar(a, recien) {
   ${cola && html`<div class="nota f-verde">${icono('check')}<span>Está en cola para la agencia${n > 1 ? `, junto con ${n - 1} más` : ''}. Entrégala en Sincronizar, la envíes o no por WhatsApp.</span></div>`}
   <label class="campo"><span>Mensaje (puedes cambiarlo)</span><textarea id="texto-envio" rows="8">${mensajeVisita(a, E.lista.usuario.nombre)}</textarea></label>
   <p class="min gris">Envíalo solo a personas de Crediminka. No agregues el nombre, el celular ni la deuda del socio.</p>
-  <button class="boton principal" data-a="whatsapp" autofocus>${icono('mensaje')} Abrir WhatsApp</button>
-  ${S.envio?.compartible && html`<button class="boton" data-a="enviar-foto">${icono('camara')} Enviar con la foto</button>`}
+  ${S.envio?.compartible ? html`<button class="boton principal" data-a="enviar-foto" autofocus>${icono('camara')} Enviar foto y mensaje</button>
+    <p class="min gris">Elige WhatsApp y luego a quién. El mensaje también queda copiado: si no sale junto a la foto, pégalo.</p>
+    <button class="boton" data-a="whatsapp">${icono('mensaje')} Enviar solo el mensaje</button>`
+    : html`<button class="boton principal" data-a="whatsapp" autofocus>${icono('mensaje')} Abrir WhatsApp</button>`}
   <button class="enlace" data-a="cerrar">${recien ? 'Ahora no' : 'Cerrar'}</button>`;
 }
 export const hojaOtra = (otro, codigo, tipo) => html`<h2>Tienes una gestión sin terminar</h2><p>Es de <b>${otro}</b>. Termínala o descártala antes de empezar otra.</p>

@@ -1,0 +1,1189 @@
+{
+ "a-clave-crear": {
+  "titulo": "Primera vez: crear la clave de la PC",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Clave",
+    "texto": "Escribe una clave de al menos 10 caracteres. Protege todo lo que se guarda en esta PC."
+   },
+   {
+    "n": 2,
+    "titulo": "Repítela",
+    "texto": "Vuelve a escribirla igual, para confirmar que no hubo un error."
+   },
+   {
+    "n": 3,
+    "titulo": "Crear y entrar",
+    "texto": "Guarda la clave y abre el escritorio."
+   },
+   {
+    "n": 4,
+    "titulo": "Restaurar una copia de seguridad",
+    "texto": "Solo si la PC se cambió o se borró: carga el archivo .cmka de la última copia y escribe la clave que tenía."
+   }
+  ]
+ },
+ "a-inicio-vacio": {
+  "titulo": "El escritorio la primera vez",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Entregar y recibir",
+    "texto": "La pantalla del día a día: recibir los archivos de los analistas y crear sus listas."
+   },
+   {
+    "n": 2,
+    "titulo": "Cartera del Core",
+    "texto": "Para cargar el Excel con los socios en mora."
+   },
+   {
+    "n": 3,
+    "titulo": "Analistas",
+    "texto": "Para registrar a los analistas y practicantes, y vincular sus celulares."
+   },
+   {
+    "n": 4,
+    "titulo": "Visitas grupales",
+    "texto": "Para programar visitas en grupo; aparecen en los celulares del equipo."
+   },
+   {
+    "n": 5,
+    "titulo": "Gestiones",
+    "texto": "Todo lo que informaron los analistas, con fotos y ubicación."
+   },
+   {
+    "n": 6,
+    "titulo": "Copia y ajustes",
+    "texto": "Copia de seguridad y reglas de días de mora."
+   },
+   {
+    "n": 7,
+    "titulo": "Bloquear",
+    "texto": "Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso."
+   },
+   {
+    "n": 8,
+    "titulo": "Llenar con datos inventados",
+    "texto": "Solo para practicar: carga socios y analistas de mentira. No lo uses con la cartera real."
+   }
+  ]
+ },
+ "a-columnas": {
+  "titulo": "Revisar las columnas del Excel",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 1056,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Columnas",
+    "texto": "La pantalla adivina qué columna del Excel es cada dato. Revisa cada lista; si alguna está mal, elige la correcta. Las que tienen * son obligatorias."
+   },
+   {
+    "n": 2,
+    "titulo": "Fecha del reporte",
+    "texto": "El día en que se sacó el Excel del Core. Con ella se calculan los días de mora de hoy."
+   },
+   {
+    "n": 3,
+    "titulo": "Vista previa",
+    "texto": "Las primeras filas, para comprobar que los datos se leen bien."
+   },
+   {
+    "n": 4,
+    "titulo": "Cargar",
+    "texto": "Reemplaza la cartera anterior por la de este Excel."
+   },
+   {
+    "n": 5,
+    "titulo": "Cancelar",
+    "texto": "Descarta este archivo sin cambiar nada."
+   }
+  ]
+ },
+ "a-cartera": {
+  "titulo": "Cartera del Core",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 960,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Cargar el Excel",
+    "texto": "Haz clic para elegir el archivo, o arrástralo hasta este recuadro. Acepta .xlsx y .csv."
+   },
+   {
+    "n": 2,
+    "titulo": "Resumen",
+    "texto": "Cuántos socios se cargaron y de qué fecha es el reporte."
+   },
+   {
+    "n": 3,
+    "titulo": "Tabla de socios",
+    "texto": "Ordenada por días de mora. La columna «Toca» dice qué gestión le corresponde a cada uno."
+   }
+  ]
+ },
+ "a-analistas": {
+  "titulo": "Analistas",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Nombre completo",
+    "texto": "Como se le conoce en la agencia."
+   },
+   {
+    "n": 2,
+    "titulo": "Es",
+    "texto": "Analista titular o practicante."
+   },
+   {
+    "n": 3,
+    "titulo": "Su nombre en el Excel del Core",
+    "texto": "Solo titulares: escríbelo igual que en la columna de analista del Excel. Así se le asignan sus socios. Al practicante se le pide a qué titular acompaña."
+   },
+   {
+    "n": 4,
+    "titulo": "Registrar",
+    "texto": "Lo guarda y muestra de inmediato el código para vincular su celular."
+   },
+   {
+    "n": 5,
+    "titulo": "Titular",
+    "texto": "Cada titular, con sus practicantes debajo."
+   },
+   {
+    "n": 6,
+    "titulo": "Código",
+    "texto": "Muestra el código QR de su celular. Se usa para vincularlo o si olvidó su PIN."
+   },
+   {
+    "n": 7,
+    "titulo": "Opciones",
+    "texto": "Corregir el nombre del Core, cambiar de titular, cambio de celular o dar de baja."
+   }
+  ]
+ },
+ "a-codigo": {
+  "titulo": "Código para vincular un celular",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Código QR",
+    "texto": "El analista lo escanea con la app, en persona, frente a esta pantalla."
+   },
+   {
+    "n": 2,
+    "titulo": "Código en letras",
+    "texto": "El mismo código para escribirlo a mano si la cámara no lo lee."
+   },
+   {
+    "n": 3,
+    "titulo": "Advertencia",
+    "texto": "Ese código abre toda la información del celular: nunca por WhatsApp, ni en foto, ni en captura."
+   },
+   {
+    "n": 4,
+    "titulo": "Listo",
+    "texto": "Cierra la ventana cuando el celular ya quedó vinculado."
+   }
+  ]
+ },
+ "a-opciones": {
+  "titulo": "Opciones de un analista",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Nombre en el Core",
+    "texto": "Corrígelo si en el Excel figura distinto. Al practicante se le muestra «Acompaña a»."
+   },
+   {
+    "n": 2,
+    "titulo": "Guardar",
+    "texto": "Guarda la corrección."
+   },
+   {
+    "n": 3,
+    "titulo": "Cambió de celular",
+    "texto": "Crea un código nuevo. El celular anterior deja de servir: recibe antes sus gestiones pendientes."
+   },
+   {
+    "n": 4,
+    "titulo": "Dar de baja",
+    "texto": "Ya no recibe lista y no se aceptan sus archivos. Se puede volver a activar."
+   }
+  ]
+ },
+ "a-visitas": {
+  "titulo": "Visitas grupales",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Fecha",
+    "texto": "Día de la visita."
+   },
+   {
+    "n": 2,
+    "titulo": "Hora",
+    "texto": "Hora de encuentro."
+   },
+   {
+    "n": 3,
+    "titulo": "Lugar",
+    "texto": "Dónde se reúnen."
+   },
+   {
+    "n": 4,
+    "titulo": "Equipo",
+    "texto": "Un titular con sus practicantes, o todos."
+   },
+   {
+    "n": 5,
+    "titulo": "Programar",
+    "texto": "La visita llega a los celulares con la próxima lista."
+   },
+   {
+    "n": 6,
+    "titulo": "Quitar",
+    "texto": "Borra una visita programada."
+   }
+  ]
+ },
+ "a-inicio": {
+  "titulo": "Entregar y recibir",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Recibir gestiones",
+    "texto": "Haz clic o arrastra aquí los archivos .enc que traen los analistas. Puedes soltar varios a la vez."
+   },
+   {
+    "n": 2,
+    "titulo": "Crear todas",
+    "texto": "Crea de una vez la lista de cada analista activo. Quedan en la carpeta Descargas."
+   },
+   {
+    "n": 3,
+    "titulo": "Cada analista",
+    "texto": "Cuántos socios le tocan y el número de su última lista."
+   },
+   {
+    "n": 4,
+    "titulo": "Crear lista .enc",
+    "texto": "Crea solo la lista de esa persona."
+   }
+  ]
+ },
+ "c-bienvenida": {
+  "titulo": "Vincular el celular",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Escanear código",
+    "texto": "Abre la cámara para leer el código QR que te muestran en la agencia."
+   },
+   {
+    "n": 2,
+    "titulo": "Escribir el código",
+    "texto": "Si la cámara no lo lee, lo escribes a mano."
+   },
+   {
+    "n": 3,
+    "titulo": "Probar con datos inventados",
+    "texto": "Para practicar sin la agencia. Todo es de mentira y se nota con una franja amarilla."
+   }
+  ]
+ },
+ "c-escanear": {
+  "titulo": "Escanear el código",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Atrás",
+    "texto": "Vuelve a la pantalla anterior."
+   },
+   {
+    "n": 2,
+    "titulo": "Cámara",
+    "texto": "Apunta al código QR de la pantalla de la agencia. Se lee solo, sin tocar nada."
+   },
+   {
+    "n": 3,
+    "titulo": "Escribirlo a mano",
+    "texto": "Si no lo lee o el celular no tiene la función."
+   }
+  ]
+ },
+ "c-codigo": {
+  "titulo": "Escribir el código",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Código",
+    "texto": "Las 32 letras y números de la pantalla de la agencia. Los espacios no importan."
+   },
+   {
+    "n": 2,
+    "titulo": "Cuidado",
+    "texto": "Copia el código mirando la pantalla. No lo pidas por WhatsApp ni le tomes foto."
+   },
+   {
+    "n": 3,
+    "titulo": "Continuar",
+    "texto": "Comprueba el código y pasa a crear tu PIN."
+   }
+  ]
+ },
+ "c-pin-crear": {
+  "titulo": "Crear tu PIN",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Casillas",
+    "texto": "Se llenan a medida que escribes. Son 6 números."
+   },
+   {
+    "n": 2,
+    "titulo": "Teclado",
+    "texto": "Toca los números. No uses fechas ni números fáciles como 123456 o 111111: la app no los acepta."
+   },
+   {
+    "n": 3,
+    "titulo": "Volver",
+    "texto": "Regresa al paso anterior."
+   },
+   {
+    "n": 4,
+    "titulo": "Borrar",
+    "texto": "Borra el último número."
+   }
+  ]
+ },
+ "c-sin-lista": {
+  "titulo": "Recibir la primera lista",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Mi perfil",
+    "texto": "Cambiar PIN, bloquear o borrar los datos."
+   },
+   {
+    "n": 2,
+    "titulo": "Abrir lista .enc",
+    "texto": "Elige el archivo LISTA_…enc que te pasó la agencia (por WhatsApp, cable o correo)."
+   }
+  ]
+ },
+ "c-hoy": {
+  "titulo": "La pantalla Hoy",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Mi perfil",
+    "texto": "Toca tus iniciales para cambiar el PIN, bloquear la app o borrar los datos."
+   },
+   {
+    "n": 2,
+    "titulo": "Fecha de la lista",
+    "texto": "De qué día es la lista y cuántos socios trae. Si ya tiene días, lo avisa: pide una nueva."
+   },
+   {
+    "n": 3,
+    "titulo": "Visita grupal",
+    "texto": "La próxima visita grupal de tu equipo, si hay."
+   },
+   {
+    "n": 4,
+    "titulo": "Llamar",
+    "texto": "Socios con pocos días de mora (azul). Toca para ver solo esos."
+   },
+   {
+    "n": 5,
+    "titulo": "Visitar",
+    "texto": "Socios a visitar (ámbar). Toca para filtrar."
+   },
+   {
+    "n": 6,
+    "titulo": "Visita + notificación",
+    "texto": "Los de más días de mora (rojo): se visitan y se deja notificación escrita."
+   },
+   {
+    "n": 7,
+    "titulo": "Avance del día",
+    "texto": "Cuántos de tus socios ya gestionaste hoy."
+   },
+   {
+    "n": 8,
+    "titulo": "Buscar",
+    "texto": "Por nombre, código o dirección."
+   },
+   {
+    "n": 9,
+    "titulo": "Filtros",
+    "texto": "Todos, compromisos de pago, los que tienen tus practicantes y los ya gestionados."
+   },
+   {
+    "n": 10,
+    "titulo": "Socio",
+    "texto": "Toca la tarjeta para abrir su ficha. Arriba salen los más urgentes."
+   },
+   {
+    "n": 11,
+    "titulo": "Hoy",
+    "texto": "Esta pantalla."
+   },
+   {
+    "n": 12,
+    "titulo": "Ruta",
+    "texto": "Orden de visitas desde donde estás."
+   },
+   {
+    "n": 13,
+    "titulo": "Equipo",
+    "texto": "Solo titulares: repartir socios a tus practicantes."
+   },
+   {
+    "n": 14,
+    "titulo": "Sincronizar",
+    "texto": "Entregar tus gestiones y recibir la lista nueva."
+   }
+  ]
+ },
+ "c-ficha": {
+  "titulo": "Ficha del socio",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Atrás",
+    "texto": "Vuelve a la lista."
+   },
+   {
+    "n": 2,
+    "titulo": "Estado y mora",
+    "texto": "Estado del crédito y días de mora de hoy."
+   },
+   {
+    "n": 3,
+    "titulo": "Qué toca",
+    "texto": "La gestión que corresponde según los días de mora. La barra marca en qué tramo está."
+   },
+   {
+    "n": 4,
+    "titulo": "Deuda",
+    "texto": "Saldo vencido, cuotas vencidas y último pago."
+   },
+   {
+    "n": 5,
+    "titulo": "Llamar",
+    "texto": "Abre el teléfono con su número. Al volver a la app, el registro de la llamada ya está empezado."
+   },
+   {
+    "n": 6,
+    "titulo": "Mensaje",
+    "texto": "Abre los SMS con un texto de cobranza ya escrito."
+   },
+   {
+    "n": 7,
+    "titulo": "Cómo llegar",
+    "texto": "Abre la app de mapas en su domicilio, si ya hay un punto guardado."
+   },
+   {
+    "n": 8,
+    "titulo": "Dirección",
+    "texto": "Dirección, referencia y si ya tiene ubicación guardada."
+   },
+   {
+    "n": 9,
+    "titulo": "Historial",
+    "texto": "Todas las gestiones anteriores con este socio, tuyas y de la agencia."
+   },
+   {
+    "n": 10,
+    "titulo": "Registrar",
+    "texto": "Empieza a registrar la gestión que toca."
+   }
+  ]
+ },
+ "c-reg-1": {
+  "titulo": "Registrar: quién atendió",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 957,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Descartar",
+    "texto": "Borra lo llenado y las fotos de esta gestión."
+   },
+   {
+    "n": 2,
+    "titulo": "Tipo",
+    "texto": "Visita, llamada o mensaje. Puedes cambiarlo aquí."
+   },
+   {
+    "n": 3,
+    "titulo": "Pasos",
+    "texto": "En qué paso vas. Cambian según lo que respondas."
+   },
+   {
+    "n": 4,
+    "titulo": "Socio titular",
+    "texto": "Hablaste con el socio en persona."
+   },
+   {
+    "n": 5,
+    "titulo": "Tercero",
+    "texto": "Atendió un familiar, vecino u otra persona."
+   },
+   {
+    "n": 6,
+    "titulo": "Nadie",
+    "texto": "No había nadie o no contestó."
+   },
+   {
+    "n": 7,
+    "titulo": "Datos del tercero",
+    "texto": "Su nombre si lo dio y su relación con el socio."
+   },
+   {
+    "n": 8,
+    "titulo": "Qué informó",
+    "texto": "Lo que dijo del socio. Es obligatorio cuando no atendió el titular."
+   },
+   {
+    "n": 9,
+    "titulo": "Siguiente",
+    "texto": "Pasa al siguiente paso. Si falta algo, la app lo marca en rojo."
+   }
+  ]
+ },
+ "c-reg-2": {
+  "titulo": "Registrar: resultado",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1145,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Resultado",
+    "texto": "Pago en campo, compromiso de pago, reestructuración u hostil."
+   },
+   {
+    "n": 2,
+    "titulo": "Sin acuerdo",
+    "texto": "Conversaron pero no quedó en nada. Se pide el motivo."
+   },
+   {
+    "n": 3,
+    "titulo": "Monto",
+    "texto": "Cuánto pagará (o cuánto pagó, si fue pago en campo)."
+   },
+   {
+    "n": 4,
+    "titulo": "Fecha rápida",
+    "texto": "Mañana, el viernes, el lunes o en 15 días."
+   },
+   {
+    "n": 5,
+    "titulo": "Otra fecha",
+    "texto": "Para elegir cualquier otro día."
+   },
+   {
+    "n": 6,
+    "titulo": "Quién se compromete",
+    "texto": "Solo si atendió un tercero: el socio o esa persona."
+   },
+   {
+    "n": 7,
+    "titulo": "Nota",
+    "texto": "Cualquier detalle útil. Opcional, salvo en «Sin acuerdo»."
+   },
+   {
+    "n": 8,
+    "titulo": "Siguiente",
+    "texto": "Pasa a la evidencia."
+   }
+  ]
+ },
+ "c-reg-3": {
+  "titulo": "Registrar: evidencia",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 969,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Foto tomada",
+    "texto": "Toca la miniatura para verla en grande con su fecha, hora y ubicación."
+   },
+   {
+    "n": 2,
+    "titulo": "Quitar foto",
+    "texto": "Bórrala si salió mal."
+   },
+   {
+    "n": 3,
+    "titulo": "Tomar foto u Otra",
+    "texto": "Abre la cámara. Puedes tomar varias."
+   },
+   {
+    "n": 4,
+    "titulo": "Ubicación",
+    "texto": "La app la toma sola. Dice si estás en el domicilio guardado y con qué precisión."
+   },
+   {
+    "n": 5,
+    "titulo": "Guardar punto",
+    "texto": "Guarda este lugar como domicilio del socio, para la ruta y para la próxima visita."
+   },
+   {
+    "n": 6,
+    "titulo": "Notificación",
+    "texto": "Solo en mora alta: ¿dejaste la notificación escrita? Sí pide foto del cargo; No pide el motivo."
+   },
+   {
+    "n": 7,
+    "titulo": "Foto del cargo",
+    "texto": "La notificación firmada."
+   },
+   {
+    "n": 8,
+    "titulo": "Resumen",
+    "texto": "Revisa lo que vas a guardar."
+   },
+   {
+    "n": 9,
+    "titulo": "Guardar gestión",
+    "texto": "La guarda en el celular, en cola para la agencia."
+   }
+  ]
+ },
+ "c-foto": {
+  "titulo": "La foto con fecha, hora y ubicación",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 969,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Sello",
+    "texto": "Abajo queda escrito el día, la hora y las coordenadas con su precisión. Si el GPS demora, se agrega solo en unos segundos; si falla, dice «Sin ubicación»."
+   }
+  ]
+ },
+ "c-enviar": {
+  "titulo": "Visita guardada: enviar por WhatsApp",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 930,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "En cola",
+    "texto": "La visita ya está guardada y se entregará a la agencia. Enviarla por WhatsApp es solo un aviso."
+   },
+   {
+    "n": 2,
+    "titulo": "Mensaje",
+    "texto": "Se llena solo. Lleva el código del socio, no su nombre. Puedes cambiarlo."
+   },
+   {
+    "n": 3,
+    "titulo": "Enviar foto y mensaje",
+    "texto": "Abre el menú de compartir: elige WhatsApp y luego a quién. El mensaje también queda copiado por si hay que pegarlo."
+   },
+   {
+    "n": 4,
+    "titulo": "Enviar solo el mensaje",
+    "texto": "Abre WhatsApp directo con el texto, sin foto."
+   },
+   {
+    "n": 5,
+    "titulo": "Ahora no",
+    "texto": "Cierra sin enviar. Se puede enviar después desde el historial."
+   }
+  ]
+ },
+ "c-ver-gestion": {
+  "titulo": "Ver o anular una gestión",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1240,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Fotos",
+    "texto": "Las fotos que guardaste."
+   },
+   {
+    "n": 2,
+    "titulo": "Enviar por WhatsApp",
+    "texto": "Para avisar más tarde."
+   },
+   {
+    "n": 3,
+    "titulo": "Motivo",
+    "texto": "Si te equivocaste, escribe por qué."
+   },
+   {
+    "n": 4,
+    "titulo": "Anular",
+    "texto": "La deja sin efecto. No se borra: la agencia ve que se anuló y el motivo."
+   },
+   {
+    "n": 5,
+    "titulo": "Cerrar",
+    "texto": "Vuelve a la ficha."
+   }
+  ]
+ },
+ "c-pendiente": {
+  "titulo": "Una gestión sin terminar",
+  "tipo": "recorte",
+  "ancho": 394,
+  "alto": 93,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Gestión sin terminar",
+    "texto": "Si saliste a la mitad, la app la guarda. Toca para continuar donde te quedaste."
+   }
+  ]
+ },
+ "c-descartar": {
+  "titulo": "Descartar una gestión",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Sí, descartar",
+    "texto": "Borra lo que llenaste. No se puede recuperar."
+   },
+   {
+    "n": 2,
+    "titulo": "Seguir llenando",
+    "texto": "Vuelve sin borrar nada."
+   }
+  ]
+ },
+ "c-equipo": {
+  "titulo": "Mi equipo (solo titulares)",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1112,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Visitas grupales",
+    "texto": "Las que programó la agencia para tu equipo."
+   },
+   {
+    "n": 2,
+    "titulo": "Practicantes",
+    "texto": "Elige a quién le vas a asignar socios. El número dice cuántos tiene."
+   },
+   {
+    "n": 3,
+    "titulo": "Buscar",
+    "texto": "Por nombre, código o dirección."
+   },
+   {
+    "n": 4,
+    "titulo": "Marcar socios",
+    "texto": "Toca para marcar o desmarcar. Los que ya tiene salen con un check azul y se pueden quitar."
+   },
+   {
+    "n": 5,
+    "titulo": "Asignar",
+    "texto": "Se los pasa. El practicante los recibe en su próxima lista, cuando entregues tus gestiones."
+   }
+  ]
+ },
+ "c-sincronizar": {
+  "titulo": "Sincronizar",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Entregar mis gestiones",
+    "texto": "Cuántas tienes sin enviar y por confirmar, y cuántas fotos."
+   },
+   {
+    "n": 2,
+    "titulo": "Preparar archivo .enc",
+    "texto": "Junta todo en un archivo cifrado para la agencia."
+   },
+   {
+    "n": 3,
+    "titulo": "Recibir mi lista",
+    "texto": "Qué lista tienes ahora."
+   },
+   {
+    "n": 4,
+    "titulo": "Abrir lista .enc",
+    "texto": "Carga la lista nueva que te da la agencia."
+   },
+   {
+    "n": 5,
+    "titulo": "Pendientes",
+    "texto": "El número amarillo dice cuántas gestiones faltan entregar."
+   }
+  ]
+ },
+ "c-sincronizar-listo": {
+  "titulo": "Archivo listo para la agencia",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Archivo listo",
+    "texto": "Nombre y tamaño del archivo cifrado."
+   },
+   {
+    "n": 2,
+    "titulo": "Compartir archivo",
+    "texto": "Envíalo a la agencia por WhatsApp, correo o Bluetooth. Va cifrado: nadie más lo puede abrir."
+   },
+   {
+    "n": 3,
+    "titulo": "Guardar en el celular",
+    "texto": "Lo deja en Descargas para pasarlo por cable."
+   }
+  ]
+ },
+ "c-perfil": {
+  "titulo": "Mi perfil",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1687,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Datos",
+    "texto": "Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática."
+   },
+   {
+    "n": 2,
+    "titulo": "Cambiar PIN",
+    "texto": "Pide el PIN actual y luego el nuevo."
+   },
+   {
+    "n": 3,
+    "titulo": "Bloquear ahora",
+    "texto": "Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso."
+   },
+   {
+    "n": 4,
+    "titulo": "Borrar los datos",
+    "texto": "Solo si dejas de usar este celular. Avisa si hay gestiones sin entregar."
+   }
+  ]
+ },
+ "c-borrar": {
+  "titulo": "Borrar los datos del celular",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1687,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Aviso",
+    "texto": "Cuántos registros se perderían porque la agencia aún no los confirmó."
+   },
+   {
+    "n": 2,
+    "titulo": "Sí, borrar todo",
+    "texto": "Borra la lista, el historial y las fotos. No se puede deshacer."
+   },
+   {
+    "n": 3,
+    "titulo": "No, volver",
+    "texto": "Cierra sin borrar."
+   }
+  ]
+ },
+ "c-pin-abrir": {
+  "titulo": "Abrir la app con tu PIN",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Saludo",
+    "texto": "Tu nombre y agencia: confirma que es tu celular."
+   },
+   {
+    "n": 2,
+    "titulo": "Mensaje",
+    "texto": "Aquí avisa si el PIN es incorrecto y cuántos intentos van. Tras varios errores hay que esperar, y a los 10 se bloquea."
+   },
+   {
+    "n": 3,
+    "titulo": "Olvidé mi PIN",
+    "texto": "Para poner uno nuevo con el código de la agencia, sin perder nada."
+   }
+  ]
+ },
+ "c-olvide": {
+  "titulo": "Si olvidaste tu PIN",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Escanear código",
+    "texto": "Pide en la agencia que te muestren otra vez el QR de tu celular."
+   },
+   {
+    "n": 2,
+    "titulo": "Escribir el código",
+    "texto": "O escríbelo a mano. Después creas un PIN nuevo y conservas todas tus gestiones."
+   }
+  ]
+ },
+ "a-recibido": {
+  "titulo": "Gestiones recibidas",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Resultado",
+    "texto": "Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué."
+   }
+  ]
+ },
+ "a-gestiones": {
+  "titulo": "Gestiones",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Exportar a Excel",
+    "texto": "Descarga lo que se ve (con los filtros puestos) como archivo para Excel."
+   },
+   {
+    "n": 2,
+    "titulo": "Resumen del día",
+    "texto": "Gestiones de hoy, pagos informados, quiénes prometieron pagar hoy y casos hostiles."
+   },
+   {
+    "n": 3,
+    "titulo": "Filtrar por analista",
+    "texto": "Ver solo las de una persona."
+   },
+   {
+    "n": 4,
+    "titulo": "Filtrar por resultado",
+    "texto": "Ver solo pagos, compromisos, hostiles, etc."
+   },
+   {
+    "n": 5,
+    "titulo": "Gestión",
+    "texto": "Fecha y hora, socio, analista, quién atendió y el resultado."
+   },
+   {
+    "n": 6,
+    "titulo": "Ver evidencia",
+    "texto": "Fotos y ubicación de la visita."
+   }
+  ]
+ },
+ "a-evidencia": {
+  "titulo": "Evidencia de una visita",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 1212,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Foto del lugar",
+    "texto": "Con la fecha, hora y ubicación escritas en la foto."
+   },
+   {
+    "n": 2,
+    "titulo": "Foto del cargo",
+    "texto": "La notificación entregada."
+   },
+   {
+    "n": 3,
+    "titulo": "Ubicación",
+    "texto": "Coordenadas tomadas por el celular y su precisión."
+   }
+  ]
+ },
+ "c-confirmado": {
+  "titulo": "La agencia confirmó lo recibido",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Confirmación",
+    "texto": "Al abrir la lista nueva, el celular sabe qué gestiones ya están en la agencia y libera sus fotos."
+   }
+  ]
+ },
+ "a-ajustes": {
+  "titulo": "Copia y ajustes",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Última copia",
+    "texto": "Rojo si nunca se hizo o tiene más de un día."
+   },
+   {
+    "n": 2,
+    "titulo": "Tu clave",
+    "texto": "La misma con la que abres el escritorio. La copia queda cifrada con ella."
+   },
+   {
+    "n": 3,
+    "titulo": "Descargar copia cifrada",
+    "texto": "Baja un archivo .cmka. Guárdalo en un USB de la agencia, cada día."
+   },
+   {
+    "n": 4,
+    "titulo": "Agencia",
+    "texto": "Nombre que ven los celulares."
+   },
+   {
+    "n": 5,
+    "titulo": "Llamada hasta",
+    "texto": "Hasta cuántos días de mora se llama."
+   },
+   {
+    "n": 6,
+    "titulo": "Visita hasta",
+    "texto": "Hasta cuántos días se visita. Desde el día siguiente, visita con notificación."
+   },
+   {
+    "n": 7,
+    "titulo": "Guardar",
+    "texto": "Los cambios llegan a los celulares con la próxima lista."
+   }
+  ]
+ },
+ "a-clave-abrir": {
+  "titulo": "Entrar al escritorio",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 820,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Clave",
+    "texto": "La clave de esta PC. Tras varios errores hay que esperar."
+   },
+   {
+    "n": 2,
+    "titulo": "Entrar",
+    "texto": "Abre el escritorio."
+   }
+  ]
+ },
+ "c-ruta": {
+  "titulo": "Ruta",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Croquis",
+    "texto": "Tu posición (azul) y las visitas pendientes en orden (rojo). Se dibuja en el celular, sin mapas de internet."
+   },
+   {
+    "n": 2,
+    "titulo": "Desde mi ubicación",
+    "texto": "Vuelve a ordenar la ruta desde donde estás ahora."
+   },
+   {
+    "n": 3,
+    "titulo": "Parada",
+    "texto": "Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha."
+   },
+   {
+    "n": 4,
+    "titulo": "Sin ubicación guardada",
+    "texto": "Socios que aún no tienen punto: se guarda en la primera visita."
+   }
+  ]
+ },
+ "c-llegar": {
+  "titulo": "Cómo llegar",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 867,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Distancia",
+    "texto": "A cuántos metros está y en qué dirección, en línea recta."
+   },
+   {
+    "n": 2,
+    "titulo": "Abrir en la app de mapas",
+    "texto": "Abre Google Maps u otra app en ese punto. Solo se le pasa el punto, sin nombre ni deuda."
+   }
+  ]
+ }
+}

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuario · Crediminka Campo y Agencia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../campo/iconos/icono.svg" type="image/svg+xml">
+<!-- Generado por manual/generar.mjs a partir de manual/plantilla.html. Editar la plantilla, no este archivo. -->
+<style>
+:root { --rojo: #fe2e24; --rojo-osc: #d81f16; --rojo-s: #ffeceb; --amarillo: #ffc20e; --amarillo-s: #fff6d6; --ambar: #8a5a00;
+  --tinta: #1e1a1a; --gris: #6f6664; --fondo: #f7f4f2; --linea: #e6dfdb; --azul: #1d4ed8; --azul-s: #eaf0ff; --verde: #0b7d3c; --verde-s: #e6f7ee;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--tinta); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--fondo); }
+body { margin: 0; font-size: 16px; line-height: 1.6; }
+main { max-width: 940px; margin: 0 auto; padding: 0 20px 80px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 30px; margin: 0 0 8px; }
+h3 { font-size: 21px; margin: 44px 0 10px; padding-top: 8px; }
+h4 { font-size: 17px; margin: 26px 0 6px; }
+p, li { text-wrap: pretty; }
+a { color: var(--rojo-osc); }
+b, strong { font-weight: 700; }
+.gris { color: var(--gris); }
+code, kbd { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #fff; border: 1px solid var(--linea); border-radius: 6px; padding: 1px 6px; }
+
+/* Portada */
+.portada { background: var(--rojo); color: #fff; position: relative; overflow: hidden; }
+.portada::after { content: ''; position: absolute; width: 420px; height: 420px; right: -140px; top: -160px; border-radius: 50%; background: rgb(255 194 14 / .25); }
+.portada > div { max-width: 940px; margin: 0 auto; padding: 56px 20px 48px; position: relative; z-index: 1; }
+.marca { display: flex; align-items: center; gap: 14px; } .marca svg { width: 70px; } .marca b { font-size: 24px; display: block; line-height: 1.1; } .marca small { color: #ffe9a8; font-weight: 600; }
+.portada h1 { font-size: 46px; margin: 34px 0 8px; }
+.portada .sub { font-size: 20px; margin: 0 0 22px; color: #fff3f2; }
+.portada .datos { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: #ffe2df; }
+
+/* Índice */
+.indice { background: #fff; border-radius: 20px; padding: 22px 26px; margin: -26px 0 10px; position: relative; z-index: 2; box-shadow: 0 6px 22px rgb(90 25 15 / .08); }
+.indice h2 { font-size: 20px; }
+.indice ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 36px; } .indice li { break-inside: avoid; margin-bottom: 4px; }
+.indice ol ol { columns: 1; padding-left: 18px; font-size: 14.5px; }
+
+.parte { margin-top: 64px; padding: 26px 0 0; border-top: 6px solid var(--rojo); }
+.parte .etiqueta { display: inline-block; background: var(--rojo); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .06em; padding: 4px 12px; border-radius: 99px; margin-bottom: 12px; }
+
+/* Cajas de aviso */
+.nota { border-radius: 14px; padding: 14px 16px; margin: 16px 0; display: flex; gap: 12px; align-items: flex-start; break-inside: avoid; }
+.nota::before { flex: none; font-weight: 800; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: #fff; }
+.nota p { margin: 0; } .nota p + p { margin-top: 6px; }
+.consejo { background: var(--azul-s); } .consejo::before { content: 'i'; background: var(--azul); }
+.cuidado { background: var(--amarillo-s); } .cuidado::before { content: '!'; background: var(--ambar); }
+.peligro { background: var(--rojo-s); } .peligro::before { content: '!'; background: var(--rojo-osc); }
+
+/* Pasos */
+ol.pasos { list-style: none; counter-reset: p; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+ol.pasos > li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #fff; border-radius: 14px; padding: 12px 14px; break-inside: avoid; }
+ol.pasos > li::before { content: counter(p); width: 30px; height: 30px; border-radius: 9px; background: var(--rojo-s); color: var(--rojo-osc); font-weight: 800; display: grid; place-items: center; }
+
+/* Figuras */
+.fig { margin: 22px 0 30px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 4px 16px rgb(90 25 15 / .06); break-inside: avoid; }
+.fig.movil { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 26px; align-items: start; }
+.fig .marco-img { border-radius: 16px; overflow: hidden; border: 1px solid var(--linea); background: var(--fondo); }
+.fig.movil .marco-img { position: sticky; top: 16px; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig.recorte { display: grid; gap: 14px; } .fig.recorte .marco-img { max-width: 420px; }
+.fig.pc figcaption { margin-top: 16px; }
+.titulo-fig { font-weight: 800; font-size: 17px; margin: 0 0 10px; }
+ol.marcas { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.fig.pc ol.marcas { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+ol.marcas li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.45; break-inside: avoid; }
+ol.marcas .n { width: 27px; height: 27px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: -2px; }
+
+/* Flujo de los datos */
+.flujo { display: grid; grid-template-columns: repeat(5, auto); align-items: center; justify-content: center; gap: 10px; margin: 20px 0; text-align: center; font-size: 14px; }
+.flujo .caja { background: #fff; border-radius: 16px; padding: 14px 12px; box-shadow: 0 4px 14px rgb(90 25 15 / .07); min-width: 150px; }
+.flujo .caja b { display: block; font-size: 15px; }
+.flujo .flecha { color: var(--rojo-osc); font-weight: 800; font-size: 13px; line-height: 1.3; }
+.flujo .flecha::after { content: '⟶'; display: block; font-size: 24px; line-height: 1; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; margin: 14px 0; font-size: 15px; break-inside: avoid; }
+th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--linea); vertical-align: top; }
+th { background: var(--fondo); font-size: 13px; color: var(--gris); border-top: 0; }
+.color { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+
+dl.glosario { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; background: #fff; border-radius: 16px; padding: 18px 20px; }
+dl.glosario dt { font-weight: 800; } dl.glosario dd { margin: 0; }
+.problema { background: #fff; border-radius: 14px; padding: 14px 16px; margin: 10px 0; break-inside: avoid; }
+.problema b:first-child { display: block; margin-bottom: 4px; }
+.problema p { margin: 0; }
+footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 20px 50px; }
+
+@media (max-width: 720px) {
+  h2 { font-size: 25px; } .portada h1 { font-size: 34px; }
+  .indice ol { columns: 1; }
+  .fig.movil { grid-template-columns: 1fr; } .fig.movil .marco-img { position: static; max-width: 320px; margin: 0 auto; width: 100%; }
+  .fig.pc ol.marcas { grid-template-columns: 1fr; }
+  .flujo { grid-template-columns: 1fr; } .flujo .flecha::after { content: '↓'; }
+}
+@page { size: A4; margin: 12mm 13mm 14mm; }
+@media print {
+  html, body { background: #fff; } body { font-size: 10.5pt; }
+  main { max-width: none; padding: 0; }
+  .portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: page; min-height: 268mm; display: flex; align-items: center; }
+  .portada > div { padding: 0 14mm; }
+  .indice { box-shadow: none; margin: 0; padding: 0; break-after: page; }
+  .parte { break-before: page; margin-top: 0; }
+  h3 { break-after: avoid; margin-top: 24px; } h4 { break-after: avoid; }
+  .fig { box-shadow: none; border: 1px solid var(--linea); padding: 12px; margin: 12px 0 16px; }
+  .fig.movil { grid-template-columns: 62mm 1fr; gap: 16px; }
+  .fig.movil img { max-height: 238mm; width: auto; max-width: 100%; margin: 0 auto; }
+  .fig.movil .marco-img { position: static; display: flex; justify-content: center; }
+  .fig.pc img { max-height: 160mm; width: auto; max-width: 100%; margin: 0 auto; }
+  ol.marcas li { font-size: 9.5pt; }
+  .nota, .fig, table, ol.pasos > li, .problema { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  footer { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="portada"><div>
+  <div class="marca"><svg viewBox="0 0 360 290" aria-hidden="true"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></svg><div><b>CREDIMINKA</b><small>COOPAC · Agencia Juliaca</small></div></div>
+  <h1>Manual de usuario</h1>
+  <p class="sub">App de campo para analistas y practicantes, y escritorio de la agencia.</p>
+  <div class="datos"><span>Actualizado el 17 de diciembre de 2026</span><span>Todas las capturas usan datos inventados</span></div>
+</div></header>
+
+<main>
+
+<nav class="indice" aria-label="Contenido">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#como-leer">Cómo leer este manual</a></li>
+    <li><a href="#como-funciona">Cómo funciona el sistema</a></li>
+    <li><a href="#campo">App de campo</a>
+      <ol>
+        <li><a href="#instalar">Abrir e instalar la app</a></li>
+        <li><a href="#vincular">Vincular el celular</a></li>
+        <li><a href="#pin">El PIN</a></li>
+        <li><a href="#lista">Recibir la lista de socios</a></li>
+        <li><a href="#hoy">La pantalla Hoy</a></li>
+        <li><a href="#ficha">Ficha del socio</a></li>
+        <li><a href="#registrar">Registrar una gestión</a></li>
+        <li><a href="#whatsapp">Avisar por WhatsApp</a></li>
+        <li><a href="#ruta">Ruta</a></li>
+        <li><a href="#equipo">Mi equipo</a></li>
+        <li><a href="#sincronizar">Sincronizar</a></li>
+        <li><a href="#perfil">Mi perfil</a></li>
+        <li><a href="#problemas-campo">Problemas frecuentes</a></li>
+      </ol></li>
+    <li><a href="#agencia">Escritorio de la agencia</a>
+      <ol>
+        <li><a href="#entrar">Entrar</a></li>
+        <li><a href="#menu">El menú</a></li>
+        <li><a href="#cartera">Cartera del Core</a></li>
+        <li><a href="#analistas">Analistas</a></li>
+        <li><a href="#visitas">Visitas grupales</a></li>
+        <li><a href="#entregar">Entregar y recibir</a></li>
+        <li><a href="#gestiones">Gestiones</a></li>
+        <li><a href="#ajustes">Copia y ajustes</a></li>
+      </ol></li>
+    <li><a href="#rutina">La rutina de cada día</a></li>
+    <li><a href="#seguridad">Reglas de seguridad</a></li>
+    <li><a href="#glosario">Palabras que se usan</a></li>
+  </ol>
+</nav>
+
+<section id="como-leer">
+  <h3>Cómo leer este manual</h3>
+  <p>Cada pantalla tiene números azules encima. Cada número marca algo que se puede tocar o que conviene mirar, y al lado de la captura está la explicación con el mismo número.</p>
+  <div class="nota consejo"><p>Todas las personas, códigos, montos y direcciones de las capturas son inventados. Para practicar sin riesgo, la app tiene un modo de prueba: <b>Probar con datos inventados</b> en el celular y <b>Llenar con datos inventados</b> en la agencia.</p></div>
+</section>
+
+<section id="como-funciona">
+  <h3>Cómo funciona el sistema</h3>
+  <p>Hay dos partes. La <b>app de campo</b> va en el celular de cada analista y practicante; la usan en la calle, con o sin internet. El <b>escritorio de la agencia</b> va en una PC de la agencia; ahí se carga el Excel del Core y se reciben las gestiones.</p>
+  <div class="flujo" role="img" aria-label="Recorrido de los datos: del Excel del Core al escritorio, del escritorio al celular con la lista, y del celular al escritorio con las gestiones">
+    <div class="caja"><b>Excel del Core</b>Socios en mora</div>
+    <div class="flecha">se carga en</div>
+    <div class="caja"><b>Escritorio de la agencia</b>Arma una lista por analista</div>
+    <div class="flecha">lista .enc</div>
+    <div class="caja"><b>Celular</b>Visitas, llamadas, fotos</div>
+  </div>
+  <div class="flujo" role="img" aria-label="Y de vuelta: el celular entrega sus gestiones a la agencia">
+    <div class="caja"><b>Celular</b>Gestiones del día</div>
+    <div class="flecha">gestiones .enc</div>
+    <div class="caja"><b>Escritorio de la agencia</b>Reportes y evidencia</div>
+    <div class="flecha">lista nueva</div>
+    <div class="caja"><b>Celular</b>Confirma lo recibido</div>
+  </div>
+  <p>La información viaja en archivos <b>.enc</b>, que van cifrados: solo los abren el celular y la agencia a los que pertenecen. Por eso se pueden pasar por WhatsApp, cable USB o correo sin riesgo. Ningún dato de socios pasa por internet ni por un servidor externo.</p>
+</section>
+
+<!-- ======================================================= CAMPO -->
+<section class="parte" id="campo">
+  <span class="etiqueta">PARTE 1</span>
+  <h2>App de campo</h2>
+  <p class="gris">Para analistas titulares y practicantes.</p>
+
+  <h3 id="instalar">Abrir e instalar la app</h3>
+  <ol class="pasos">
+    <li><span>En el celular, abre <b>Chrome</b> y entra a <b>https://davidromeron.github.io/WEB-APP-CRE/campo/</b>. La primera vez se necesita internet; después funciona sin señal.</span></li>
+    <li><span>En el menú <b>⋮</b> de Chrome toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>. Si la app ya está abierta, también sale el botón <b>Instalar en este celular</b> en <a href="#perfil">Mi perfil</a>.</span></li>
+    <li><span>Desde ahora ábrela con su ícono, como cualquier otra app.</span></li>
+  </ol>
+  <div class="nota cuidado"><p><b>Instálala siempre.</b> Instalada, el celular protege sus datos contra la limpieza automática. Y nunca borres los datos de navegación de Chrome: eso borra la app y lo que no hayas entregado.</p></div>
+  <div class="nota consejo"><p>Cuando haya una versión nueva aparecerá abajo el aviso <b>Hay una versión nueva de la app</b>. Toca <b>Actualizar</b>. Tus datos y tu PIN se conservan.</p></div>
+
+  <h3 id="vincular">Vincular el celular</h3>
+  <p>Se hace una sola vez, en la agencia y en persona. El encargado abre tu código en <a href="#analistas">Analistas</a> y tú lo escaneas.</p>
+  <figure class="fig movil" id="fig-c-bienvenida"><div class="marco-img"><img src="img/c-bienvenida.webp" alt="Vincular el celular" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Vincular el celular</p><ol class="marcas"><li><span class="n">1</span><span><b>Escanear código.</b> Abre la cámara para leer el código QR que te muestran en la agencia.</span></li><li><span class="n">2</span><span><b>Escribir el código.</b> Si la cámara no lo lee, lo escribes a mano.</span></li><li><span class="n">3</span><span><b>Probar con datos inventados.</b> Para practicar sin la agencia. Todo es de mentira y se nota con una franja amarilla.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-escanear"><div class="marco-img"><img src="img/c-escanear.webp" alt="Escanear el código" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Escanear el código</p><ol class="marcas"><li><span class="n">1</span><span><b>Atrás.</b> Vuelve a la pantalla anterior.</span></li><li><span class="n">2</span><span><b>Cámara.</b> Apunta al código QR de la pantalla de la agencia. Se lee solo, sin tocar nada.</span></li><li><span class="n">3</span><span><b>Escribirlo a mano.</b> Si no lo lee o el celular no tiene la función.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-codigo"><div class="marco-img"><img src="img/c-codigo.webp" alt="Escribir el código" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Escribir el código</p><ol class="marcas"><li><span class="n">1</span><span><b>Código.</b> Las 32 letras y números de la pantalla de la agencia. Los espacios no importan.</span></li><li><span class="n">2</span><span><b>Cuidado.</b> Copia el código mirando la pantalla. No lo pidas por WhatsApp ni le tomes foto.</span></li><li><span class="n">3</span><span><b>Continuar.</b> Comprueba el código y pasa a crear tu PIN.</span></li></ol></figcaption></figure>
+  <div class="nota peligro"><p>El código de vinculación es la llave de toda tu información. <b>Nunca</b> se envía por WhatsApp, ni se fotografía, ni se copia en un papel que quede por ahí.</p></div>
+
+  <h3 id="pin">El PIN</h3>
+  <p>Después de vincular, creas un PIN de 6 números. Con él abres la app cada vez y protege los datos que quedan guardados en el celular.</p>
+  <figure class="fig movil" id="fig-c-pin-crear"><div class="marco-img"><img src="img/c-pin-crear.webp" alt="Crear tu PIN" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Crear tu PIN</p><ol class="marcas"><li><span class="n">1</span><span><b>Casillas.</b> Se llenan a medida que escribes. Son 6 números.</span></li><li><span class="n">2</span><span><b>Teclado.</b> Toca los números. No uses fechas ni números fáciles como 123456 o 111111: la app no los acepta.</span></li><li><span class="n">3</span><span><b>Volver.</b> Regresa al paso anterior.</span></li><li><span class="n">4</span><span><b>Borrar.</b> Borra el último número.</span></li></ol></figcaption></figure>
+  <p>La app se bloquea sola después de <b>5 minutos sin uso</b>, aunque haya quedado abierta. Para volver, escribe tu PIN.</p>
+  <figure class="fig movil" id="fig-c-pin-abrir"><div class="marco-img"><img src="img/c-pin-abrir.webp" alt="Abrir la app con tu PIN" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Abrir la app con tu PIN</p><ol class="marcas"><li><span class="n">1</span><span><b>Saludo.</b> Tu nombre y agencia: confirma que es tu celular.</span></li><li><span class="n">2</span><span><b>Mensaje.</b> Aquí avisa si el PIN es incorrecto y cuántos intentos van. Tras varios errores hay que esperar, y a los 10 se bloquea.</span></li><li><span class="n">3</span><span><b>Olvidé mi PIN.</b> Para poner uno nuevo con el código de la agencia, sin perder nada.</span></li></ol></figcaption></figure>
+  <table>
+    <thead><tr><th>Si te equivocas de PIN</th><th>Qué pasa</th></tr></thead>
+    <tbody>
+      <tr><td>1 a 4 veces</td><td>Puedes volver a intentar enseguida.</td></tr>
+      <tr><td>5 a 7 veces</td><td>Hay que esperar 30 segundos entre intentos.</td></tr>
+      <tr><td>8 o 9 veces</td><td>Hay que esperar 5 minutos.</td></tr>
+      <tr><td>10 veces</td><td>Queda bloqueado. Se desbloquea con el código de la agencia (<b>Olvidé mi PIN</b>). No se pierde nada.</td></tr>
+    </tbody>
+  </table>
+  <figure class="fig movil" id="fig-c-olvide"><div class="marco-img"><img src="img/c-olvide.webp" alt="Si olvidaste tu PIN" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Si olvidaste tu PIN</p><ol class="marcas"><li><span class="n">1</span><span><b>Escanear código.</b> Pide en la agencia que te muestren otra vez el QR de tu celular.</span></li><li><span class="n">2</span><span><b>Escribir el código.</b> O escríbelo a mano. Después creas un PIN nuevo y conservas todas tus gestiones.</span></li></ol></figcaption></figure>
+  <p>Para <b>cambiar el PIN</b>: toca tus iniciales en la pantalla Hoy → <b>Cambiar PIN</b> → escribe el actual → escribe el nuevo dos veces.</p>
+
+  <h3 id="lista">Recibir la lista de socios</h3>
+  <p>La agencia te entrega un archivo con los socios que te tocan, llamado <code>LISTA_Tu-Nombre_N1_fecha.enc</code>. Te lo pasa por WhatsApp, cable o correo. Guárdalo en el celular y ábrelo en la app.</p>
+  <figure class="fig movil" id="fig-c-sin-lista"><div class="marco-img"><img src="img/c-sin-lista.webp" alt="Recibir la primera lista" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Recibir la primera lista</p><ol class="marcas"><li><span class="n">1</span><span><b>Mi perfil.</b> Cambiar PIN, bloquear o borrar los datos.</span></li><li><span class="n">2</span><span><b>Abrir lista .enc.</b> Elige el archivo LISTA_…enc que te pasó la agencia (por WhatsApp, cable o correo).</span></li></ol></figcaption></figure>
+  <p>Las listas siguientes se abren desde <a href="#sincronizar">Sincronizar</a>, con el botón <b>Abrir lista .enc</b>.</p>
+
+  <h3 id="hoy">La pantalla Hoy</h3>
+  <p>Es la pantalla principal: tus socios del día, ordenados de más a menos urgente.</p>
+  <figure class="fig movil" id="fig-c-hoy"><div class="marco-img"><img src="img/c-hoy.webp" alt="La pantalla Hoy" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">La pantalla Hoy</p><ol class="marcas"><li><span class="n">1</span><span><b>Mi perfil.</b> Toca tus iniciales para cambiar el PIN, bloquear la app o borrar los datos.</span></li><li><span class="n">2</span><span><b>Fecha de la lista.</b> De qué día es la lista y cuántos socios trae. Si ya tiene días, lo avisa: pide una nueva.</span></li><li><span class="n">3</span><span><b>Visita grupal.</b> La próxima visita grupal de tu equipo, si hay.</span></li><li><span class="n">4</span><span><b>Llamar.</b> Socios con pocos días de mora (azul). Toca para ver solo esos.</span></li><li><span class="n">5</span><span><b>Visitar.</b> Socios a visitar (ámbar). Toca para filtrar.</span></li><li><span class="n">6</span><span><b>Visita + notificación.</b> Los de más días de mora (rojo): se visitan y se deja notificación escrita.</span></li><li><span class="n">7</span><span><b>Avance del día.</b> Cuántos de tus socios ya gestionaste hoy.</span></li><li><span class="n">8</span><span><b>Buscar.</b> Por nombre, código o dirección.</span></li><li><span class="n">9</span><span><b>Filtros.</b> Todos, compromisos de pago, los que tienen tus practicantes y los ya gestionados.</span></li><li><span class="n">10</span><span><b>Socio.</b> Toca la tarjeta para abrir su ficha. Arriba salen los más urgentes.</span></li><li><span class="n">11</span><span><b>Hoy.</b> Esta pantalla.</span></li><li><span class="n">12</span><span><b>Ruta.</b> Orden de visitas desde donde estás.</span></li><li><span class="n">13</span><span><b>Equipo.</b> Solo titulares: repartir socios a tus practicantes.</span></li><li><span class="n">14</span><span><b>Sincronizar.</b> Entregar tus gestiones y recibir la lista nueva.</span></li></ol></figcaption></figure>
+  <h4>Cómo leer la tarjeta de un socio</h4>
+  <ul>
+    <li><b>El color del borde y de las iniciales</b> dice qué gestión le toca según sus días de mora:
+      <span class="color" style="background:#2563eb"></span>azul, llamar;
+      <span class="color" style="background:#b07800"></span>ámbar, visitar;
+      <span class="color" style="background:#d81f16"></span>rojo, visitar y dejar notificación escrita.</li>
+    <li><b>Arriba a la derecha</b>, los días de mora contados hasta hoy, no hasta la fecha del Excel.</li>
+    <li><b>Debajo del nombre</b>, el código de socio, el estado del crédito y la dirección.</li>
+    <li><b>Abajo a la izquierda</b>, lo que toca hacer. Si tiene un compromiso de pago, sale además la fecha en que debe pagar; en rojo si ya pasó.</li>
+    <li><b>Cuando ya lo gestionaste hoy</b>, la tarjeta se aclara, baja al final y muestra el resultado en verde.</li>
+    <li><b>Abajo a la derecha</b>, el saldo vencido.</li>
+  </ul>
+  <p>Si sales de un registro sin terminarlo, la app lo guarda y en la pantalla Hoy aparece este aviso:</p>
+  <figure class="fig recorte" id="fig-c-pendiente"><div class="marco-img"><img src="img/c-pendiente.webp" alt="Una gestión sin terminar" width="394" height="93" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Una gestión sin terminar</p><ol class="marcas"><li><span class="n">1</span><span><b>Gestión sin terminar.</b> Si saliste a la mitad, la app la guarda. Toca para continuar donde te quedaste.</span></li></ol></figcaption></figure>
+
+  <h3 id="ficha">Ficha del socio</h3>
+  <p>Toca un socio en Hoy o en Ruta para ver todo sobre él.</p>
+  <figure class="fig movil" id="fig-c-ficha"><div class="marco-img"><img src="img/c-ficha.webp" alt="Ficha del socio" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Ficha del socio</p><ol class="marcas"><li><span class="n">1</span><span><b>Atrás.</b> Vuelve a la lista.</span></li><li><span class="n">2</span><span><b>Estado y mora.</b> Estado del crédito y días de mora de hoy.</span></li><li><span class="n">3</span><span><b>Qué toca.</b> La gestión que corresponde según los días de mora. La barra marca en qué tramo está.</span></li><li><span class="n">4</span><span><b>Deuda.</b> Saldo vencido, cuotas vencidas y último pago.</span></li><li><span class="n">5</span><span><b>Llamar.</b> Abre el teléfono con su número. Al volver a la app, el registro de la llamada ya está empezado.</span></li><li><span class="n">6</span><span><b>Mensaje.</b> Abre los SMS con un texto de cobranza ya escrito.</span></li><li><span class="n">7</span><span><b>Cómo llegar.</b> Abre la app de mapas en su domicilio, si ya hay un punto guardado.</span></li><li><span class="n">8</span><span><b>Dirección.</b> Dirección, referencia y si ya tiene ubicación guardada.</span></li><li><span class="n">9</span><span><b>Historial.</b> Todas las gestiones anteriores con este socio, tuyas y de la agencia.</span></li><li><span class="n">10</span><span><b>Registrar.</b> Empieza a registrar la gestión que toca.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-llegar"><div class="marco-img"><img src="img/c-llegar.webp" alt="Cómo llegar" width="390" height="867" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Cómo llegar</p><ol class="marcas"><li><span class="n">1</span><span><b>Distancia.</b> A cuántos metros está y en qué dirección, en línea recta.</span></li><li><span class="n">2</span><span><b>Abrir en la app de mapas.</b> Abre Google Maps u otra app en ese punto. Solo se le pasa el punto, sin nombre ni deuda.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p><b>Mensaje</b> abre los SMS con este texto ya escrito: «Buen día, le saluda (tu nombre) de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.» Al volver a la app, el registro del mensaje ya está empezado.</p></div>
+
+  <h3 id="registrar">Registrar una gestión</h3>
+  <p>En la ficha del socio toca el botón rojo de abajo (<b>Registrar visita</b>, <b>Registrar llamada</b>…). Una visita tiene tres pasos; la app solo pide lo que corresponde a lo que vas respondiendo.</p>
+  <h4>Paso 1: quién atendió</h4>
+  <figure class="fig movil" id="fig-c-reg-1"><div class="marco-img"><img src="img/c-reg-1.webp" alt="Registrar: quién atendió" width="390" height="957" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Registrar: quién atendió</p><ol class="marcas"><li><span class="n">1</span><span><b>Descartar.</b> Borra lo llenado y las fotos de esta gestión.</span></li><li><span class="n">2</span><span><b>Tipo.</b> Visita, llamada o mensaje. Puedes cambiarlo aquí.</span></li><li><span class="n">3</span><span><b>Pasos.</b> En qué paso vas. Cambian según lo que respondas.</span></li><li><span class="n">4</span><span><b>Socio titular.</b> Hablaste con el socio en persona.</span></li><li><span class="n">5</span><span><b>Tercero.</b> Atendió un familiar, vecino u otra persona.</span></li><li><span class="n">6</span><span><b>Nadie.</b> No había nadie o no contestó.</span></li><li><span class="n">7</span><span><b>Datos del tercero.</b> Su nombre si lo dio y su relación con el socio.</span></li><li><span class="n">8</span><span><b>Qué informó.</b> Lo que dijo del socio. Es obligatorio cuando no atendió el titular.</span></li><li><span class="n">9</span><span><b>Siguiente.</b> Pasa al siguiente paso. Si falta algo, la app lo marca en rojo.</span></li></ol></figcaption></figure>
+  <h4>Paso 2: resultado</h4>
+  <p>Este paso no aparece si no atendió nadie.</p>
+  <figure class="fig movil" id="fig-c-reg-2"><div class="marco-img"><img src="img/c-reg-2.webp" alt="Registrar: resultado" width="390" height="1145" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Registrar: resultado</p><ol class="marcas"><li><span class="n">1</span><span><b>Resultado.</b> Pago en campo, compromiso de pago, reestructuración u hostil.</span></li><li><span class="n">2</span><span><b>Sin acuerdo.</b> Conversaron pero no quedó en nada. Se pide el motivo.</span></li><li><span class="n">3</span><span><b>Monto.</b> Cuánto pagará (o cuánto pagó, si fue pago en campo).</span></li><li><span class="n">4</span><span><b>Fecha rápida.</b> Mañana, el viernes, el lunes o en 15 días.</span></li><li><span class="n">5</span><span><b>Otra fecha.</b> Para elegir cualquier otro día.</span></li><li><span class="n">6</span><span><b>Quién se compromete.</b> Solo si atendió un tercero: el socio o esa persona.</span></li><li><span class="n">7</span><span><b>Nota.</b> Cualquier detalle útil. Opcional, salvo en «Sin acuerdo».</span></li><li><span class="n">8</span><span><b>Siguiente.</b> Pasa a la evidencia.</span></li></ol></figcaption></figure>
+  <table>
+    <thead><tr><th>Resultado</th><th>Cuándo se usa</th><th>Qué pide</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pago en campo</b></td><td>El socio te pagó en el momento.</td><td>Monto y número de recibo si diste uno. El pago vale cuando caja lo registra en el Core.</td></tr>
+      <tr><td><b>Compromiso de pago</b></td><td>Promete pagar en una fecha.</td><td>Monto, fecha y, si atendió un tercero, quién se compromete.</td></tr>
+      <tr><td><b>Reestructuración</b></td><td>Pide cambiar las condiciones del crédito.</td><td>Refinanciamiento o reprogramación.</td></tr>
+      <tr><td><b>Hostil</b></td><td>Se negó a pagar o hubo insultos, amenazas o agresión.</td><td>Marcar lo que ocurrió. Si hay amenazas o agresión, retírate y avisa a la agencia; registra después.</td></tr>
+      <tr><td><b>Sin acuerdo</b></td><td>Conversaron, pero no quedó en nada.</td><td>El motivo.</td></tr>
+    </tbody>
+  </table>
+  <h4>Paso 3: evidencia (solo en visitas)</h4>
+  <figure class="fig movil" id="fig-c-reg-3"><div class="marco-img"><img src="img/c-reg-3.webp" alt="Registrar: evidencia" width="390" height="969" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Registrar: evidencia</p><ol class="marcas"><li><span class="n">1</span><span><b>Foto tomada.</b> Toca la miniatura para verla en grande con su fecha, hora y ubicación.</span></li><li><span class="n">2</span><span><b>Quitar foto.</b> Bórrala si salió mal.</span></li><li><span class="n">3</span><span><b>Tomar foto u Otra.</b> Abre la cámara. Puedes tomar varias.</span></li><li><span class="n">4</span><span><b>Ubicación.</b> La app la toma sola. Dice si estás en el domicilio guardado y con qué precisión.</span></li><li><span class="n">5</span><span><b>Guardar punto.</b> Guarda este lugar como domicilio del socio, para la ruta y para la próxima visita.</span></li><li><span class="n">6</span><span><b>Notificación.</b> Solo en mora alta: ¿dejaste la notificación escrita? Sí pide foto del cargo; No pide el motivo.</span></li><li><span class="n">7</span><span><b>Foto del cargo.</b> La notificación firmada.</span></li><li><span class="n">8</span><span><b>Resumen.</b> Revisa lo que vas a guardar.</span></li><li><span class="n">9</span><span><b>Guardar gestión.</b> La guarda en el celular, en cola para la agencia.</span></li></ol></figcaption></figure>
+  <p>Cada foto queda con el día, la hora y la ubicación escritos encima. No hay que hacer nada: la app lo agrega sola.</p>
+  <figure class="fig movil" id="fig-c-foto"><div class="marco-img"><img src="img/c-foto.webp" alt="La foto con fecha, hora y ubicación" width="390" height="969" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">La foto con fecha, hora y ubicación</p><ol class="marcas"><li><span class="n">1</span><span><b>Sello.</b> Abajo queda escrito el día, la hora y las coordenadas con su precisión. Si el GPS demora, se agrega solo en unos segundos; si falla, dice «Sin ubicación».</span></li></ol></figcaption></figure>
+  <div class="nota cuidado"><p>Si la ubicación no llega, revisa que el GPS esté prendido, acércate a una ventana o sal a la calle y toca <b>Reintentar</b>. Si aun así no funciona, escribe por qué en <b>Si no se puede, ¿por qué?</b>. La app no deja guardar una visita sin ubicación y sin motivo.</p></div>
+  <h4>Llamadas y mensajes</h4>
+  <p>Una <b>llamada</b> tiene los mismos pasos que una visita, sin fotos ni ubicación: quién contestó, resultado y guardar. Un <b>mensaje</b> se registra en un solo paso: confirmas que lo enviaste y, si quieres, agregas una nota.</p>
+  <h4>Descartar un registro</h4>
+  <p>La <b>X</b> de arriba a la derecha descarta lo que llevas llenado.</p>
+  <figure class="fig movil" id="fig-c-descartar"><div class="marco-img"><img src="img/c-descartar.webp" alt="Descartar una gestión" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Descartar una gestión</p><ol class="marcas"><li><span class="n">1</span><span><b>Sí, descartar.</b> Borra lo que llenaste. No se puede recuperar.</span></li><li><span class="n">2</span><span><b>Seguir llenando.</b> Vuelve sin borrar nada.</span></li></ol></figcaption></figure>
+
+  <h3 id="whatsapp">Avisar por WhatsApp</h3>
+  <p>Al guardar una visita, la app ofrece enviar un aviso con la foto. Es opcional: la visita ya quedó guardada y se entregará a la agencia de todas formas.</p>
+  <figure class="fig movil" id="fig-c-enviar"><div class="marco-img"><img src="img/c-enviar.webp" alt="Visita guardada: enviar por WhatsApp" width="390" height="930" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Visita guardada: enviar por WhatsApp</p><ol class="marcas"><li><span class="n">1</span><span><b>En cola.</b> La visita ya está guardada y se entregará a la agencia. Enviarla por WhatsApp es solo un aviso.</span></li><li><span class="n">2</span><span><b>Mensaje.</b> Se llena solo. Lleva el código del socio, no su nombre. Puedes cambiarlo.</span></li><li><span class="n">3</span><span><b>Enviar foto y mensaje.</b> Abre el menú de compartir: elige WhatsApp y luego a quién. El mensaje también queda copiado por si hay que pegarlo.</span></li><li><span class="n">4</span><span><b>Enviar solo el mensaje.</b> Abre WhatsApp directo con el texto, sin foto.</span></li><li><span class="n">5</span><span><b>Ahora no.</b> Cierra sin enviar. Se puede enviar después desde el historial.</span></li></ol></figcaption></figure>
+  <ol class="pasos">
+    <li><span>Toca <b>Enviar foto y mensaje</b>.</span></li>
+    <li><span>En el menú que se abre, elige <b>WhatsApp</b>.</span></li>
+    <li><span>Elige el contacto o grupo y envía. Si no tienes señal, WhatsApp lo envía solo cuando vuelva.</span></li>
+    <li><span>Si el texto no aparece junto a la foto, mantén presionado el cuadro de mensaje y toca <b>Pegar</b>: la app ya lo había copiado.</span></li>
+  </ol>
+  <div class="nota peligro"><p>El mensaje lleva el <b>código</b> del socio, no su nombre, ni su celular, ni su deuda. No los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
+  <h4>Ver, reenviar o anular una gestión</h4>
+  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Por enviar</b>, <b>Enviada, sin confirmar</b> o <b>En la agencia</b>.</p>
+  <figure class="fig movil" id="fig-c-ver-gestion"><div class="marco-img"><img src="img/c-ver-gestion.webp" alt="Ver o anular una gestión" width="390" height="1240" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Ver o anular una gestión</p><ol class="marcas"><li><span class="n">1</span><span><b>Fotos.</b> Las fotos que guardaste.</span></li><li><span class="n">2</span><span><b>Enviar por WhatsApp.</b> Para avisar más tarde.</span></li><li><span class="n">3</span><span><b>Motivo.</b> Si te equivocaste, escribe por qué.</span></li><li><span class="n">4</span><span><b>Anular.</b> La deja sin efecto. No se borra: la agencia ve que se anuló y el motivo.</span></li><li><span class="n">5</span><span><b>Cerrar.</b> Vuelve a la ficha.</span></li></ol></figcaption></figure>
+
+  <h3 id="ruta">Ruta</h3>
+  <p>Ordena las visitas pendientes de la más cercana a la más lejana, empezando desde donde estás. Los socios aparecen en la ruta cuando ya tienen un punto guardado: se guarda en la primera visita, con la casilla <b>Guardar este punto como domicilio del socio</b>.</p>
+  <figure class="fig movil" id="fig-c-ruta"><div class="marco-img"><img src="img/c-ruta.webp" alt="Ruta" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Ruta</p><ol class="marcas"><li><span class="n">1</span><span><b>Croquis.</b> Tu posición (azul) y las visitas pendientes en orden (rojo). Se dibuja en el celular, sin mapas de internet.</span></li><li><span class="n">2</span><span><b>Desde mi ubicación.</b> Vuelve a ordenar la ruta desde donde estás ahora.</span></li><li><span class="n">3</span><span><b>Parada.</b> Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.</span></li><li><span class="n">4</span><span><b>Sin ubicación guardada.</b> Socios que aún no tienen punto: se guarda en la primera visita.</span></li></ol></figcaption></figure>
+
+  <h3 id="equipo">Mi equipo</h3>
+  <p>Solo la ve el <b>analista titular</b>. Gerencia le asigna sus practicantes en la agencia; el titular les reparte sus socios desde aquí.</p>
+  <figure class="fig movil" id="fig-c-equipo"><div class="marco-img"><img src="img/c-equipo.webp" alt="Mi equipo (solo titulares)" width="390" height="1112" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Mi equipo (solo titulares)</p><ol class="marcas"><li><span class="n">1</span><span><b>Visitas grupales.</b> Las que programó la agencia para tu equipo.</span></li><li><span class="n">2</span><span><b>Practicantes.</b> Elige a quién le vas a asignar socios. El número dice cuántos tiene.</span></li><li><span class="n">3</span><span><b>Buscar.</b> Por nombre, código o dirección.</span></li><li><span class="n">4</span><span><b>Marcar socios.</b> Toca para marcar o desmarcar. Los que ya tiene salen con un check azul y se pueden quitar.</span></li><li><span class="n">5</span><span><b>Asignar.</b> Se los pasa. El practicante los recibe en su próxima lista, cuando entregues tus gestiones.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p>El practicante recibe los socios asignados en su próxima lista. Para eso, el titular tiene que entregar antes su archivo en la agencia, porque ahí viajan las asignaciones.</p></div>
+
+  <h3 id="sincronizar">Sincronizar</h3>
+  <p>Al terminar el día, o cuando pase por la agencia, el analista entrega sus gestiones y recibe la lista nueva.</p>
+  <figure class="fig movil" id="fig-c-sincronizar"><div class="marco-img"><img src="img/c-sincronizar.webp" alt="Sincronizar" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Sincronizar</p><ol class="marcas"><li><span class="n">1</span><span><b>Entregar mis gestiones.</b> Cuántas tienes sin enviar y por confirmar, y cuántas fotos.</span></li><li><span class="n">2</span><span><b>Preparar archivo .enc.</b> Junta todo en un archivo cifrado para la agencia.</span></li><li><span class="n">3</span><span><b>Recibir mi lista.</b> Qué lista tienes ahora.</span></li><li><span class="n">4</span><span><b>Abrir lista .enc.</b> Carga la lista nueva que te da la agencia.</span></li><li><span class="n">5</span><span><b>Pendientes.</b> El número amarillo dice cuántas gestiones faltan entregar.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-sincronizar-listo"><div class="marco-img"><img src="img/c-sincronizar-listo.webp" alt="Archivo listo para la agencia" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Archivo listo para la agencia</p><ol class="marcas"><li><span class="n">1</span><span><b>Archivo listo.</b> Nombre y tamaño del archivo cifrado.</span></li><li><span class="n">2</span><span><b>Compartir archivo.</b> Envíalo a la agencia por WhatsApp, correo o Bluetooth. Va cifrado: nadie más lo puede abrir.</span></li><li><span class="n">3</span><span><b>Guardar en el celular.</b> Lo deja en Descargas para pasarlo por cable.</span></li></ol></figcaption></figure>
+  <p>Las gestiones <b>siguen en el celular</b> hasta que la agencia confirma que las recibió. Esa confirmación llega con la lista siguiente:</p>
+  <figure class="fig movil" id="fig-c-confirmado"><div class="marco-img"><img src="img/c-confirmado.webp" alt="La agencia confirmó lo recibido" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">La agencia confirmó lo recibido</p><ol class="marcas"><li><span class="n">1</span><span><b>Confirmación.</b> Al abrir la lista nueva, el celular sabe qué gestiones ya están en la agencia y libera sus fotos.</span></li></ol></figcaption></figure>
+  <div class="nota cuidado"><p>Si preparas el archivo y luego registras más gestiones, prepara otro. Cada archivo lleva todo lo que la agencia aún no confirmó, así que no se pierde nada aunque un archivo se repita o se extravíe.</p></div>
+
+  <h3 id="perfil">Mi perfil</h3>
+  <p>Toca tus iniciales, arriba a la izquierda de la pantalla Hoy.</p>
+  <figure class="fig movil" id="fig-c-perfil"><div class="marco-img"><img src="img/c-perfil.webp" alt="Mi perfil" width="390" height="1687" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Mi perfil</p><ol class="marcas"><li><span class="n">1</span><span><b>Datos.</b> Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.</span></li><li><span class="n">2</span><span><b>Cambiar PIN.</b> Pide el PIN actual y luego el nuevo.</span></li><li><span class="n">3</span><span><b>Bloquear ahora.</b> Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.</span></li><li><span class="n">4</span><span><b>Borrar los datos.</b> Solo si dejas de usar este celular. Avisa si hay gestiones sin entregar.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-borrar"><div class="marco-img"><img src="img/c-borrar.webp" alt="Borrar los datos del celular" width="390" height="1687" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Borrar los datos del celular</p><ol class="marcas"><li><span class="n">1</span><span><b>Aviso.</b> Cuántos registros se perderían porque la agencia aún no los confirmó.</span></li><li><span class="n">2</span><span><b>Sí, borrar todo.</b> Borra la lista, el historial y las fotos. No se puede deshacer.</span></li><li><span class="n">3</span><span><b>No, volver.</b> Cierra sin borrar.</span></li></ol></figcaption></figure>
+
+  <h3 id="problemas-campo">Problemas frecuentes</h3>
+  <div class="problema"><b>«Esa lista es para otro celular»</b><p>El archivo es de otra persona, o tu celular se volvió a vincular. Pide tu lista en la agencia.</p></div>
+  <div class="problema"><b>«Esa lista ya está cargada» o «es más antigua»</b><p>Ya abriste ese archivo o uno más nuevo. No hay que hacer nada.</p></div>
+  <div class="problema"><b>La banda de arriba dice «Tu lista es del…: pide una nueva»</b><p>La lista ya tiene días. Pide una nueva para no visitar a quien ya pagó.</p></div>
+  <div class="problema"><b>La cámara no lee el QR</b><p>Limpia la cámara, sube el brillo de la pantalla de la agencia o usa <b>Escribir el código</b>. En iPhone siempre se escribe a mano.</p></div>
+  <div class="problema"><b>La ubicación dice «Sin ubicación» o tarda mucho</b><p>Prende el GPS y dale permiso de ubicación a la app en los ajustes del celular. Cerca de una ventana o en la calle se toma más rápido.</p></div>
+  <div class="problema"><b>«La app ya está abierta»</b><p>Está abierta en otra pestaña de Chrome. Ciérrala y vuelve a entrar.</p></div>
+  <div class="problema"><b>Cambié de celular o lo perdí</b><p>Avisa en la agencia: crearán un código nuevo y el celular anterior deja de servir. Lo que no se haya entregado desde el celular perdido no se puede recuperar.</p></div>
+</section>
+
+<!-- ======================================================= AGENCIA -->
+<section class="parte" id="agencia">
+  <span class="etiqueta">PARTE 2</span>
+  <h2>Escritorio de la agencia</h2>
+  <p class="gris">Para gerencia y el encargado de la agencia. Se abre en el navegador de una PC fija: <b>https://davidromeron.github.io/WEB-APP-CRE/agencia/</b>.</p>
+  <div class="nota cuidado"><p>Todo se guarda en el navegador de esa PC. Usa siempre la misma PC y el mismo navegador, no borres sus datos de navegación y <a href="#ajustes">haz una copia</a> cada día.</p></div>
+
+  <h3 id="entrar">Entrar</h3>
+  <p>La primera vez se crea la clave de la PC. Que la conozca también Gerencia: <b>si se olvida, no hay forma de recuperarla</b>; solo queda restaurar una copia con su clave.</p>
+  <figure class="fig pc" id="fig-a-clave-crear"><div class="marco-img"><img src="img/a-clave-crear.webp" alt="Primera vez: crear la clave de la PC" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Primera vez: crear la clave de la PC</p><ol class="marcas"><li><span class="n">1</span><span><b>Clave.</b> Escribe una clave de al menos 10 caracteres. Protege todo lo que se guarda en esta PC.</span></li><li><span class="n">2</span><span><b>Repítela.</b> Vuelve a escribirla igual, para confirmar que no hubo un error.</span></li><li><span class="n">3</span><span><b>Crear y entrar.</b> Guarda la clave y abre el escritorio.</span></li><li><span class="n">4</span><span><b>Restaurar una copia de seguridad.</b> Solo si la PC se cambió o se borró: carga el archivo .cmka de la última copia y escribe la clave que tenía.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-clave-abrir"><div class="marco-img"><img src="img/a-clave-abrir.webp" alt="Entrar al escritorio" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Entrar al escritorio</p><ol class="marcas"><li><span class="n">1</span><span><b>Clave.</b> La clave de esta PC. Tras varios errores hay que esperar.</span></li><li><span class="n">2</span><span><b>Entrar.</b> Abre el escritorio.</span></li></ol></figcaption></figure>
+
+  <h3 id="menu">El menú</h3>
+  <p>A la izquierda está siempre el menú con las seis secciones. La primera vez, la pantalla de inicio explica por dónde empezar.</p>
+  <figure class="fig pc" id="fig-a-inicio-vacio"><div class="marco-img"><img src="img/a-inicio-vacio.webp" alt="El escritorio la primera vez" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">El escritorio la primera vez</p><ol class="marcas"><li><span class="n">1</span><span><b>Entregar y recibir.</b> La pantalla del día a día: recibir los archivos de los analistas y crear sus listas.</span></li><li><span class="n">2</span><span><b>Cartera del Core.</b> Para cargar el Excel con los socios en mora.</span></li><li><span class="n">3</span><span><b>Analistas.</b> Para registrar a los analistas y practicantes, y vincular sus celulares.</span></li><li><span class="n">4</span><span><b>Visitas grupales.</b> Para programar visitas en grupo; aparecen en los celulares del equipo.</span></li><li><span class="n">5</span><span><b>Gestiones.</b> Todo lo que informaron los analistas, con fotos y ubicación.</span></li><li><span class="n">6</span><span><b>Copia y ajustes.</b> Copia de seguridad y reglas de días de mora.</span></li><li><span class="n">7</span><span><b>Bloquear.</b> Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso.</span></li><li><span class="n">8</span><span><b>Llenar con datos inventados.</b> Solo para practicar: carga socios y analistas de mentira. No lo uses con la cartera real.</span></li></ol></figcaption></figure>
+
+  <h3 id="cartera">Cartera del Core</h3>
+  <p>Cada mañana se carga el Excel del día con los socios en mora. El Excel se lee en la PC y no se envía a ningún lado.</p>
+  <figure class="fig pc" id="fig-a-columnas"><div class="marco-img"><img src="img/a-columnas.webp" alt="Revisar las columnas del Excel" width="1280" height="1056" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Revisar las columnas del Excel</p><ol class="marcas"><li><span class="n">1</span><span><b>Columnas.</b> La pantalla adivina qué columna del Excel es cada dato. Revisa cada lista; si alguna está mal, elige la correcta. Las que tienen * son obligatorias.</span></li><li><span class="n">2</span><span><b>Fecha del reporte.</b> El día en que se sacó el Excel del Core. Con ella se calculan los días de mora de hoy.</span></li><li><span class="n">3</span><span><b>Vista previa.</b> Las primeras filas, para comprobar que los datos se leen bien.</span></li><li><span class="n">4</span><span><b>Cargar.</b> Reemplaza la cartera anterior por la de este Excel.</span></li><li><span class="n">5</span><span><b>Cancelar.</b> Descarta este archivo sin cambiar nada.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-cartera"><div class="marco-img"><img src="img/a-cartera.webp" alt="Cartera del Core" width="1280" height="960" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Cartera del Core</p><ol class="marcas"><li><span class="n">1</span><span><b>Cargar el Excel.</b> Haz clic para elegir el archivo, o arrástralo hasta este recuadro. Acepta .xlsx y .csv.</span></li><li><span class="n">2</span><span><b>Resumen.</b> Cuántos socios se cargaron y de qué fecha es el reporte.</span></li><li><span class="n">3</span><span><b>Tabla de socios.</b> Ordenada por días de mora. La columna «Toca» dice qué gestión le corresponde a cada uno.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p>La primera vez revisa con calma las columnas. Las siguientes veces, si el Excel del Core sale con el mismo formato, se reconocen solas.</p></div>
+
+  <h3 id="analistas">Analistas</h3>
+  <p>Primero se registra a cada titular y luego a sus practicantes.</p>
+  <figure class="fig pc" id="fig-a-analistas"><div class="marco-img"><img src="img/a-analistas.webp" alt="Analistas" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Analistas</p><ol class="marcas"><li><span class="n">1</span><span><b>Nombre completo.</b> Como se le conoce en la agencia.</span></li><li><span class="n">2</span><span><b>Es.</b> Analista titular o practicante.</span></li><li><span class="n">3</span><span><b>Su nombre en el Excel del Core.</b> Solo titulares: escríbelo igual que en la columna de analista del Excel. Así se le asignan sus socios. Al practicante se le pide a qué titular acompaña.</span></li><li><span class="n">4</span><span><b>Registrar.</b> Lo guarda y muestra de inmediato el código para vincular su celular.</span></li><li><span class="n">5</span><span><b>Titular.</b> Cada titular, con sus practicantes debajo.</span></li><li><span class="n">6</span><span><b>Código.</b> Muestra el código QR de su celular. Se usa para vincularlo o si olvidó su PIN.</span></li><li><span class="n">7</span><span><b>Opciones.</b> Corregir el nombre del Core, cambiar de titular, cambio de celular o dar de baja.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-codigo"><div class="marco-img"><img src="img/a-codigo.webp" alt="Código para vincular un celular" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Código para vincular un celular</p><ol class="marcas"><li><span class="n">1</span><span><b>Código QR.</b> El analista lo escanea con la app, en persona, frente a esta pantalla.</span></li><li><span class="n">2</span><span><b>Código en letras.</b> El mismo código para escribirlo a mano si la cámara no lo lee.</span></li><li><span class="n">3</span><span><b>Advertencia.</b> Ese código abre toda la información del celular: nunca por WhatsApp, ni en foto, ni en captura.</span></li><li><span class="n">4</span><span><b>Listo.</b> Cierra la ventana cuando el celular ya quedó vinculado.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-opciones"><div class="marco-img"><img src="img/a-opciones.webp" alt="Opciones de un analista" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Opciones de un analista</p><ol class="marcas"><li><span class="n">1</span><span><b>Nombre en el Core.</b> Corrígelo si en el Excel figura distinto. Al practicante se le muestra «Acompaña a».</span></li><li><span class="n">2</span><span><b>Guardar.</b> Guarda la corrección.</span></li><li><span class="n">3</span><span><b>Cambió de celular.</b> Crea un código nuevo. El celular anterior deja de servir: recibe antes sus gestiones pendientes.</span></li><li><span class="n">4</span><span><b>Dar de baja.</b> Ya no recibe lista y no se aceptan sus archivos. Se puede volver a activar.</span></li></ol></figcaption></figure>
+
+  <h3 id="visitas">Visitas grupales</h3>
+  <figure class="fig pc" id="fig-a-visitas"><div class="marco-img"><img src="img/a-visitas.webp" alt="Visitas grupales" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Visitas grupales</p><ol class="marcas"><li><span class="n">1</span><span><b>Fecha.</b> Día de la visita.</span></li><li><span class="n">2</span><span><b>Hora.</b> Hora de encuentro.</span></li><li><span class="n">3</span><span><b>Lugar.</b> Dónde se reúnen.</span></li><li><span class="n">4</span><span><b>Equipo.</b> Un titular con sus practicantes, o todos.</span></li><li><span class="n">5</span><span><b>Programar.</b> La visita llega a los celulares con la próxima lista.</span></li><li><span class="n">6</span><span><b>Quitar.</b> Borra una visita programada.</span></li></ol></figcaption></figure>
+
+  <h3 id="entregar">Entregar y recibir</h3>
+  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. Así cada lista nueva confirma al celular lo que ya llegó.</p>
+  <figure class="fig pc" id="fig-a-inicio"><div class="marco-img"><img src="img/a-inicio.webp" alt="Entregar y recibir" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Entregar y recibir</p><ol class="marcas"><li><span class="n">1</span><span><b>Recibir gestiones.</b> Haz clic o arrastra aquí los archivos .enc que traen los analistas. Puedes soltar varios a la vez.</span></li><li><span class="n">2</span><span><b>Crear todas.</b> Crea de una vez la lista de cada analista activo. Quedan en la carpeta Descargas.</span></li><li><span class="n">3</span><span><b>Cada analista.</b> Cuántos socios le tocan y el número de su última lista.</span></li><li><span class="n">4</span><span><b>Crear lista .enc.</b> Crea solo la lista de esa persona.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-recibido"><div class="marco-img"><img src="img/a-recibido.webp" alt="Gestiones recibidas" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Gestiones recibidas</p><ol class="marcas"><li><span class="n">1</span><span><b>Resultado.</b> Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué.</span></li></ol></figcaption></figure>
+  <table>
+    <thead><tr><th>Si el aviso dice</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Viene de un celular que no está vinculado</td><td>Es de otra agencia, o de un celular que se reemplazó. Pide al analista que use el celular vinculado.</td></tr>
+      <tr><td>Está dado de baja</td><td>Esa persona se dio de baja en Analistas. Si es un error, vuelve a activarla en Opciones.</td></tr>
+      <tr><td>Faltan los registros…</td><td>Falta un archivo anterior. No hay que hacer nada: la próxima lista se los pide al celular, y él los manda en su siguiente archivo.</td></tr>
+      <tr><td>La hora de su celular está adelantada</td><td>Pide al analista que corrija la fecha y hora del celular. Esas gestiones se marcan con «Revisar hora».</td></tr>
+      <tr><td>Este archivo no trae gestiones</td><td>Es una lista o una copia, no un archivo de gestiones.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="gestiones">Gestiones</h3>
+  <figure class="fig pc" id="fig-a-gestiones"><div class="marco-img"><img src="img/a-gestiones.webp" alt="Gestiones" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Gestiones</p><ol class="marcas"><li><span class="n">1</span><span><b>Exportar a Excel.</b> Descarga lo que se ve (con los filtros puestos) como archivo para Excel.</span></li><li><span class="n">2</span><span><b>Resumen del día.</b> Gestiones de hoy, pagos informados, quiénes prometieron pagar hoy y casos hostiles.</span></li><li><span class="n">3</span><span><b>Filtrar por analista.</b> Ver solo las de una persona.</span></li><li><span class="n">4</span><span><b>Filtrar por resultado.</b> Ver solo pagos, compromisos, hostiles, etc.</span></li><li><span class="n">5</span><span><b>Gestión.</b> Fecha y hora, socio, analista, quién atendió y el resultado.</span></li><li><span class="n">6</span><span><b>Ver evidencia.</b> Fotos y ubicación de la visita.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-evidencia"><div class="marco-img"><img src="img/a-evidencia.webp" alt="Evidencia de una visita" width="1280" height="1212" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Evidencia de una visita</p><ol class="marcas"><li><span class="n">1</span><span><b>Foto del lugar.</b> Con la fecha, hora y ubicación escritas en la foto.</span></li><li><span class="n">2</span><span><b>Foto del cargo.</b> La notificación entregada.</span></li><li><span class="n">3</span><span><b>Ubicación.</b> Coordenadas tomadas por el celular y su precisión.</span></li></ol></figcaption></figure>
+
+  <h3 id="ajustes">Copia y ajustes</h3>
+  <figure class="fig pc" id="fig-a-ajustes"><div class="marco-img"><img src="img/a-ajustes.webp" alt="Copia y ajustes" width="1280" height="820" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Copia y ajustes</p><ol class="marcas"><li><span class="n">1</span><span><b>Última copia.</b> Rojo si nunca se hizo o tiene más de un día.</span></li><li><span class="n">2</span><span><b>Tu clave.</b> La misma con la que abres el escritorio. La copia queda cifrada con ella.</span></li><li><span class="n">3</span><span><b>Descargar copia cifrada.</b> Baja un archivo .cmka. Guárdalo en un USB de la agencia, cada día.</span></li><li><span class="n">4</span><span><b>Agencia.</b> Nombre que ven los celulares.</span></li><li><span class="n">5</span><span><b>Llamada hasta.</b> Hasta cuántos días de mora se llama.</span></li><li><span class="n">6</span><span><b>Visita hasta.</b> Hasta cuántos días se visita. Desde el día siguiente, visita con notificación.</span></li><li><span class="n">7</span><span><b>Guardar.</b> Los cambios llegan a los celulares con la próxima lista.</span></li></ol></figcaption></figure>
+  <h4>Restaurar una copia</h4>
+  <ol class="pasos">
+    <li><span>Abre el escritorio en la PC nueva (o después de que se borraron los datos). Aparecerá <b>Crea la clave de esta PC</b>.</span></li>
+    <li><span>Toca <b>Restaurar una copia de seguridad</b> y elige el archivo <code>COPIA_CREDIMINKA_fecha.cmka</code> del USB.</span></li>
+    <li><span>Escribe la clave que tenía la PC cuando se hizo esa copia y toca <b>Restaurar</b>.</span></li>
+  </ol>
+</section>
+
+<!-- ======================================================= RUTINA -->
+<section class="parte" id="rutina">
+  <span class="etiqueta">RESUMEN</span>
+  <h2>La rutina de cada día</h2>
+  <h4>En la agencia, por la mañana</h4>
+  <ol class="pasos">
+    <li><span><b>Cartera del Core</b>: cargar el Excel del día.</span></li>
+    <li><span><b>Entregar y recibir</b>: soltar los archivos de gestiones que quedaron del día anterior.</span></li>
+    <li><span><b>Crear todas</b> las listas y pasar a cada analista su archivo <code>LISTA_…enc</code>.</span></li>
+  </ol>
+  <h4>En el celular, durante el día</h4>
+  <ol class="pasos">
+    <li><span><b>Sincronizar → Abrir lista .enc</b> con la lista del día.</span></li>
+    <li><span>Trabajar desde <b>Hoy</b> y <b>Ruta</b>. Registrar cada gestión en el momento, con su foto en las visitas.</span></li>
+    <li><span>Al terminar: <b>Sincronizar → Preparar archivo .enc</b> y entregarlo a la agencia.</span></li>
+  </ol>
+  <h4>En la agencia, al cierre</h4>
+  <ol class="pasos">
+    <li><span><b>Entregar y recibir</b>: soltar los archivos que llegaron y revisar que todos salgan en verde.</span></li>
+    <li><span><b>Gestiones</b>: revisar el resumen del día y exportar a Excel si hace falta.</span></li>
+    <li><span><b>Copia y ajustes</b>: descargar la copia cifrada al USB de la agencia.</span></li>
+  </ol>
+</section>
+
+<section class="parte" id="seguridad">
+  <span class="etiqueta">IMPORTANTE</span>
+  <h2>Reglas de seguridad</h2>
+  <ol class="pasos">
+    <li><span>El <b>código de vinculación</b> se muestra solo en persona. Nunca por WhatsApp, nunca en foto ni en captura.</span></li>
+    <li><span>Tu <b>PIN</b> es solo tuyo. No uses tu fecha de nacimiento ni números seguidos. El celular debe tener además su propio bloqueo de pantalla.</span></li>
+    <li><span>El <b>Excel del Core</b> no sale de la PC de la agencia: no va a laptops, correos, USB personales ni a GitHub.</span></li>
+    <li><span>Por <b>WhatsApp</b> solo va el aviso que arma la app, con el código del socio. Nunca su nombre, celular o deuda.</span></li>
+    <li><span><b>No borres los datos de Chrome</b> ni en el celular ni en la PC: se pierde lo que no se haya entregado o copiado.</span></li>
+    <li><span>Entrega tus gestiones <b>cada día</b>, y la agencia hace su <b>copia cada día</b>.</span></li>
+    <li><span>Si pierdes el celular, <b>avisa de inmediato</b> en la agencia para que lo den de baja.</span></li>
+  </ol>
+</section>
+
+<section class="parte" id="glosario">
+  <span class="etiqueta">GLOSARIO</span>
+  <h2>Palabras que se usan</h2>
+  <dl class="glosario">
+    <dt>Archivo .enc</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular) o las gestiones (del celular a la agencia). Solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Copia .cmka</dt><dd>Copia de seguridad de todo el escritorio de la agencia, cifrada con su clave.</dd>
+    <dt>Vincular</dt><dd>Unir un celular con una persona de la agencia, escaneando su código. Se hace una vez.</dd>
+    <dt>Tramo</dt><dd>Grupo según los días de mora: llamar, visitar, o visitar y notificar. Los límites se cambian en Copia y ajustes.</dd>
+    <dt>Gestión</dt><dd>Cada visita, llamada o mensaje registrado.</dd>
+    <dt>Compromiso</dt><dd>Promesa de pago con monto y fecha. La app avisa el día que vence y si no se cumplió.</dd>
+    <dt>Por enviar</dt><dd>Gestión guardada en el celular que aún no se entregó a la agencia.</dd>
+    <dt>Confirmada / En la agencia</dt><dd>Gestión que la agencia ya recibió. El celular lo sabe al abrir la lista siguiente.</dd>
+    <dt>Anular</dt><dd>Dejar sin efecto una gestión por un error. No se borra: queda el registro y el motivo.</dd>
+    <dt>Titular y practicante</dt><dd>El titular tiene su cartera en el Core; el practicante lo acompaña y gestiona los socios que el titular le asigna.</dd>
+  </dl>
+</section>
+
+</main>
+<footer>Crediminka · Manual de usuario · 17 de diciembre de 2026</footer>
+</body>
+</html>
