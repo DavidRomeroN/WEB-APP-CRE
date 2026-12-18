@@ -156,3 +156,12 @@ input:focus, textarea:focus { outline: none; border-color: var(--rojo); box-shad
 @media (max-height: 640px) { .acceso .arriba { min-height: 150px; } .tecla { height: 46px; } }
 @media (prefers-reduced-motion: reduce) { *, ::backdrop { animation: none !important; transition: none !important; } }
 
+
+/* Ayuda paso a paso (abrir la lista, mandar el archivo) */
+.ayuda { background: var(--fondo); border-radius: 14px; padding: 11px 12px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.45; }
+.ayuda p { margin: 0; } .ayuda .i { vertical-align: -3px; }
+.estado-sync { font-size: 14px; padding: 13px 14px; } .estado-sync b { display: block; margin-bottom: 2px; }
+details.como summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 28px; }
+details.como summary::after { content: '+'; font-size: 22px; font-weight: 700; color: var(--gris); } details.como[open] summary::after { content: '−'; }
+details.como summary::-webkit-details-marker { display: none; }
+details.como ol { margin: 10px 0 6px; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; } details.como p { margin: 0; }

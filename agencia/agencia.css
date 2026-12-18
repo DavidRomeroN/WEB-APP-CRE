@@ -29,3 +29,6 @@ select:focus { outline: none; border-color: var(--rojo); box-shadow: 0 0 0 3px v
 .puerta .logo { color: var(--tinta); background: var(--rojo); color: #fff; border-radius: 15px; padding: 14px; }
 .avisos { bottom: 24px; }
 @media (max-width: 900px) { .marco { grid-template-columns: 1fr; } .lado { position: static; height: auto; flex-flow: row wrap; } .lado .logo { width: 100%; padding-bottom: 6px; } .lado button { width: auto; } .lado .fin { margin: 0; } .kpis { grid-template-columns: 1fr 1fr; } .hoja-trabajo { padding: 18px 16px; } }
+.soltar small { font-weight: 500; color: var(--gris); font-size: 13px; }
+.persona .ambar, .persona .verde { margin-top: 3px; display: flex; gap: 5px; align-items: center; font-weight: 600; }
+.persona .ambar { color: #8a5a00; } .persona .verde { color: #0b7d3c; }

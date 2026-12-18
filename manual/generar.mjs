@@ -305,14 +305,18 @@ async function capturar() {
   console.log('Agencia: entregar lista');
   await A.toca('.lado [data-v=inicio]');
   await A.foto('a-inicio', 'Entregar y recibir', [
-    ['label.soltar', '', 'Recibir gestiones', 'Haz clic o arrastra aquí los archivos .enc que traen los analistas. Puedes soltar varios a la vez.'],
+    ['label.soltar', '', 'Recibir gestiones', 'Haz clic o arrastra aquí los archivos que mandaron los analistas por WhatsApp (empiezan con «Crediminka_gestiones»). Puedes soltar varios a la vez.'],
     ['[data-a=todas]', '', 'Crear todas', 'Crea de una vez la lista de cada analista activo. Quedan en la carpeta Descargas.'],
     ['.persona', 'Carlos Apaza', 'Cada analista', 'Cuántos socios le tocan y el número de su última lista.'],
-    ['[data-a=lista]', '', 'Crear lista .enc', 'Crea solo la lista de esa persona.'],
+    ['[data-a=lista]', '', 'Crear lista', 'Crea solo la lista de esa persona.'],
   ]);
-  const enLista = esperarDescarga('LISTA_Carlos');
+  const enLista = esperarDescarga('Crediminka_lista_Carlos');
   await A.toca('[data-a=lista]', '', 600);
   const lista1 = await enLista;
+  await A.foto('a-lista-creada', 'Lista creada: mandarla por WhatsApp', [
+    ['.tarjeta .nota.f-azul', '', 'Archivo creado', 'El nombre del archivo que quedó en Descargas, y cómo mandarlo por WhatsApp al celular del analista.'],
+    ['.persona', 'Carlos Apaza', 'Última lista', 'Ahora dice el número de la lista que se le creó. Cuando ya le recibiste gestiones, aquí avisa si le falta su lista nueva.'],
+  ]);
 
   console.log('Celular: vincular');
   await C.ir(`${BASE}campo/`);
@@ -349,7 +353,8 @@ async function capturar() {
   await C.espera('label.boton');
   await C.foto('c-sin-lista', 'Recibir la primera lista', [
     ['[data-a=perfil]', '', 'Mi perfil', 'Cambiar PIN, bloquear o borrar los datos.'],
-    ['label.boton', '', 'Abrir lista .enc', 'Elige el archivo LISTA_…enc que te pasó la agencia (por WhatsApp, cable o correo).'],
+    ['.ayuda', '', 'Si llegó por WhatsApp', 'Lo más fácil: en WhatsApp mantén presionado el archivo, toca Compartir y elige Crediminka. La app se abre y la carga sola.'],
+    ['label.boton', '', 'Buscar el archivo', 'Si Crediminka no aparece al compartir: busca el archivo «Crediminka_lista…» en Descargas o en WhatsApp Documents.'],
   ]);
   await C.archivo('input[data-archivo=lista]', lista1);
   await C.espera('.tramos');
@@ -378,12 +383,19 @@ async function capturar() {
     ['.tarjeta:has(.escala)', '', 'Qué toca', 'La gestión que corresponde según los días de mora. La barra marca en qué tramo está.'],
     ['.tres', '', 'Deuda', 'Saldo vencido, cuotas vencidas y último pago.'],
     ['.acciones3 > *', '', 'Llamar', 'Abre el teléfono con su número. Al volver a la app, el registro de la llamada ya está empezado.', 0],
-    ['.acciones3 > *', '', 'Mensaje', 'Abre los SMS con un texto de cobranza ya escrito.', 1],
+    ['.acciones3 > *', '', 'Mensaje', 'Le escribes al socio por WhatsApp o por SMS, con un texto ya escrito.', 1],
     ['.acciones3 > *', '', 'Cómo llegar', 'Abre la app de mapas en su domicilio, si ya hay un punto guardado.', 2],
     ['.contenido > .tarjeta', 'Mercado', 'Dirección', 'Dirección, referencia y si ya tiene ubicación guardada.'],
     ['.contenido > .tarjeta', 'Historial', 'Historial', 'Todas las gestiones anteriores con este socio, tuyas y de la agencia.'],
     ['.pie .boton', '', 'Registrar', 'Empieza a registrar la gestión que toca.'],
   ]);
+  await C.toca('.acciones3 > *', '', 700, 1);
+  await C.foto('c-mensaje', 'Mensaje al socio', [
+    ['#texto-mensaje', '', 'Mensaje', 'Ya viene escrito, sin montos ni la palabra deuda, por si otra persona ve su celular. Puedes cambiarlo.'],
+    ['[data-p=whatsapp]', '', 'Enviar por WhatsApp', 'Abre WhatsApp en el chat del socio con el mensaje listo; solo toca enviar.'],
+    ['[data-p=sms]', '', 'Enviar por SMS', 'Si el socio no usa WhatsApp.'],
+  ]);
+  await C.toca('#hoja [data-a=cerrar]', '', 500);
   await C.toca('.pie .boton', '', 700);
   await C.toca('.opcion[data-v=tercero]', '', 400);
   await C.toca('.chip[data-v="Hijo(a)"]', '', 300);
@@ -396,10 +408,14 @@ async function capturar() {
     ['.opcion[data-v=tercero]', '', 'Tercero', 'Atendió un familiar, vecino u otra persona.'],
     ['.opcion[data-v=nadie]', '', 'Nadie', 'No había nadie o no contestó.'],
     ['.contenido > .tarjeta', 'Datos del tercero', 'Datos del tercero', 'Su nombre si lo dio y su relación con el socio.'],
-    ['.contenido > .tarjeta', 'informó', 'Qué informó', 'Lo que dijo del socio. Es obligatorio cuando no atendió el titular.'],
+    ['.contenido > .tarjeta', 'informó', 'Qué informó', 'Lo que dijo del socio. Es obligatorio cuando no atendió el titular. Las frases de abajo se tocan en vez de escribirlas.'],
     ['.pie .boton', '', 'Siguiente', 'Pasa al siguiente paso. Si falta algo, la app lo marca en rojo.'],
   ]);
   await C.toca('.pie .boton', '', 600);
+  await C.foto('c-reg-2-tercero', 'Registrar: resultado con un tercero', [
+    ['.opcion[data-v=informacion]', '', 'Solo dio información', 'Lo más común con un tercero: le dejaste el recado y no se acordó nada. Lo que contó ya quedó en el paso 1.'],
+    ['.dos', '', 'Si se llegó a algo', 'Un tercero también puede pagar, comprometerse o negarse: elige lo que pasó.'],
+  ], { completa: false });
   await C.toca('.opcion[data-v=compromiso]', '', 400);
   await C.escribe('input[data-campo=monto]', '320');
   await C.toca('.chip[data-c=fecha_compromiso]', '', 300, 3);
@@ -440,7 +456,7 @@ async function capturar() {
   await C.toca('.pie .boton', '', 1800);
   await C.foto('c-enviar', 'Visita guardada: enviar por WhatsApp', [
     ['#hoja .nota.f-verde', '', 'En cola', 'La visita ya está guardada y se entregará a la agencia. Enviarla por WhatsApp es solo un aviso.'],
-    ['#texto-envio', '', 'Mensaje', 'Se llena solo. Lleva el código del socio, no su nombre. Puedes cambiarlo.'],
+    ['#texto-envio', '', 'Mensaje', 'Se llena solo. Lleva el código del socio; el nombre solo si la agencia lo activó. Puedes cambiarlo.'],
     ['[data-a=enviar-foto]', '', 'Enviar foto y mensaje', 'Abre el menú de compartir: elige WhatsApp y luego a quién. El mensaje también queda copiado por si hay que pegarlo.'],
     ['[data-a=whatsapp]', '', 'Enviar solo el mensaje', 'Abre WhatsApp directo con el texto, sin foto.'],
     ['#hoja .enlace', '', 'Ahora no', 'Cierra sin enviar. Se puede enviar después desde el historial.'],
@@ -488,21 +504,29 @@ async function capturar() {
   await C.toca('.pie .boton', '', 900);
   await C.toca('.nav [data-v=sincronizar]', '', 700);
   await C.foto('c-sincronizar', 'Sincronizar', [
-    ['.contenido > .tarjeta', '1. Entregar', 'Entregar mis gestiones', 'Cuántas tienes sin enviar y por confirmar, y cuántas fotos.'],
-    ['[data-a=exportar]', '', 'Preparar archivo .enc', 'Junta todo en un archivo cifrado para la agencia.'],
-    ['.contenido > .tarjeta', '2. Recibir', 'Recibir mi lista', 'Qué lista tienes ahora.'],
-    ['.contenido label.boton', '', 'Abrir lista .enc', 'Carga la lista nueva que te da la agencia.'],
-    ['.nav [data-v=sincronizar] .punto', '', 'Pendientes', 'El número amarillo dice cuántas gestiones faltan entregar.'],
+    ['.estado-sync', '', 'Cómo estás con la agencia', 'En una frase: sin enviar (ámbar), enviadas esperando confirmación (azul) o al día (verde).'],
+    ['.contenido > .tarjeta', '1. Enviar', 'Enviar mis gestiones', 'Cada gestión con su estado: «Sin enviar» o «Enviada».'],
+    ['[data-a=exportar]', '', 'Preparar archivo', 'Junta todo en un archivo cifrado para la agencia.'],
+    ['.contenido > .tarjeta', '2. Recibir', 'Recibir mi lista', 'Qué lista tienes ahora y cómo abrir la nueva que te mande la agencia.'],
+    ['details.como', '', '¿Cómo sé que llegó?', 'Toca para ver los 3 pasos de la confirmación.'],
+    ['.nav [data-v=sincronizar] .punto', '', 'Pendientes', 'El número amarillo dice cuántas gestiones faltan enviar.'],
   ]);
-  const enGestiones = esperarDescarga('CMKA_');
+  const enGestiones = esperarDescarga('Crediminka_gestiones');
   await C.toca('[data-a=exportar]', '', 2000);
   await C.foto('c-sincronizar-listo', 'Archivo listo para la agencia', [
     ['.tarjeta .nota.f-verde', 'Archivo listo', 'Archivo listo', 'Nombre y tamaño del archivo cifrado.'],
-    ['[data-a=compartir]', '', 'Compartir archivo', 'Envíalo a la agencia por WhatsApp, correo o Bluetooth. Va cifrado: nadie más lo puede abrir.'],
-    ['[data-a=descargar]', '', 'Guardar en el celular', 'Lo deja en Descargas para pasarlo por cable.'],
+    ['[data-a=compartir]', '', 'Enviar por WhatsApp', 'Abre el menú de compartir: elige WhatsApp y el chat de la agencia. Va cifrado: nadie más lo puede abrir.'],
+    ['[data-a=descargar]', '', 'Guardar en Descargas', 'Si prefieres mandarlo después o por cable.'],
   ]);
   await C.toca('[data-a=descargar]', '', 1000);
   const paquete = await enGestiones;
+  await C.toca('details.como summary', '', 400);
+  await C.foto('c-guardado', 'Archivo enviado: falta que la agencia confirme', [
+    ['.estado-sync', '', 'Esperando confirmación', 'Tus gestiones ya salieron. La agencia las confirma con tu próxima lista.'],
+    ['.ficha.f-azul', '', 'Enviada', 'Cada gestión dice si está «Sin enviar», «Enviada» o «En la agencia».'],
+    ['.tarjeta .ayuda', 'Descargas', 'Dónde quedó', 'El nombre exacto del archivo y cómo adjuntarlo en WhatsApp (clip → Documento).'],
+    ['details.como', '', 'Cómo se confirma', 'Mandas el archivo; la agencia lo recibe y te manda tu lista nueva; al abrirla, tus gestiones pasan a «En la agencia».'],
+  ]);
 
   console.log('Celular: perfil y PIN');
   await C.toca('.nav [data-v=hoy]', '', 700);
@@ -511,15 +535,17 @@ async function capturar() {
     ['#hoja .datos', '', 'Datos', 'Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.'],
     ['[data-a=cambiar-pin]', '', 'Cambiar PIN', 'Pide el PIN actual y luego el nuevo.'],
     ['[data-a=bloquear]', '', 'Bloquear ahora', 'Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.'],
-    ['[data-a=borrar-todo]', '', 'Borrar los datos', 'Solo si dejas de usar este celular. Avisa si hay gestiones sin entregar.'],
+    ['[data-a=borrar-todo]', '', 'Borrar los datos', 'Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR.'],
   ]);
   await C.toca('[data-a=borrar-todo]', '', 700);
   await C.foto('c-borrar', 'Borrar los datos del celular', [
-    ['#hoja .nota.f-rojo', '', 'Aviso', 'Cuántos registros se perderían porque la agencia aún no los confirmó.'],
-    ['[data-a=borrar-si]', '', 'Sí, borrar todo', 'Borra la lista, el historial y las fotos. No se puede deshacer.'],
-    ['#hoja .boton.principal', '', 'No, volver', 'Cierra sin borrar.'],
-  ]);
-  await C.toca('#hoja .boton.principal', '', 600);
+    ['#hoja .nota.f-rojo', '', 'Qué se perdería', 'Cuántos registros se perderían porque la agencia aún no los confirmó. Si la agencia ya tiene todo, lo dice en verde.'],
+    ['[data-a=ir-sincronizar]', '', 'Ir a Sincronizar', 'Para mandar primero lo pendiente.'],
+    ['#confirmar-borrar', '', 'Escribe BORRAR', 'Un freno contra el error: sin escribir la palabra, el botón rojo no funciona.'],
+    ['[data-a=borrar-si]', '', 'Sí, borrar todo', 'Se activa solo al escribir BORRAR. Borra la lista, el historial, las fotos y el PIN. No se puede deshacer.'],
+    ['#hoja [data-a=cerrar]', '', 'No, volver', 'Cierra sin borrar.'],
+  ], { completa: false });
+  await C.toca('#hoja [data-a=cerrar]', '', 600);
   await C.toca('button.avatar', '', 700);
   await C.toca('[data-a=bloquear]', '', 1200);
   await C.pin('147092');
@@ -542,6 +568,8 @@ async function capturar() {
   await dormir(1200);
   await A.foto('a-recibido', 'Gestiones recibidas', [
     ['.tarjeta .nota', '', 'Resultado', 'Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué.'],
+    ['.persona .ambar', '', 'Falta su lista', 'El celular aún no sabe que sus gestiones llegaron. Se entera con la lista nueva.'],
+    ['[data-a=lista].principal', '', 'Crear lista', 'Se resalta en rojo para quien la necesita.'],
   ]);
   await A.toca('.lado [data-v=gestiones]', '', 800);
   await A.foto('a-gestiones', 'Gestiones', [
@@ -562,7 +590,7 @@ async function capturar() {
 
   console.log('Celular: lista nueva confirma lo recibido');
   await A.toca('.lado [data-v=inicio]', '', 700);
-  const enLista2 = esperarDescarga('LISTA_Carlos');
+  const enLista2 = esperarDescarga('Crediminka_lista_Carlos');
   await A.toca('[data-a=lista]', '', 600);
   const lista2 = await enLista2;
   await C.toca('.nav [data-v=sincronizar]', '', 700);
@@ -570,6 +598,12 @@ async function capturar() {
   await C.foto('c-confirmado', 'La agencia confirmó lo recibido', [
     ['.aviso', '', 'Confirmación', 'Al abrir la lista nueva, el celular sabe qué gestiones ya están en la agencia y libera sus fotos.'],
   ], { avisos: true, completa: false });
+  await dormir(4500);
+  await C.toca('.nav [data-v=sincronizar]', '', 700);
+  await C.foto('c-al-dia', 'Al día con la agencia', [
+    ['.estado-sync', '', 'Al día', 'La agencia tiene todas tus gestiones, y dice con qué lista lo confirmó.'],
+    ['.contenido > .tarjeta', '1. Enviar', 'Nada pendiente', 'No queda ninguna gestión por enviar ni por confirmar.'],
+  ], { completa: false });
 
   console.log('Agencia: copia y ajustes');
   await A.toca('.lado [data-v=ajustes]', '', 700);
@@ -581,6 +615,7 @@ async function capturar() {
     ['input[name=llamada]', '', 'Llamada hasta', 'Hasta cuántos días de mora se llama.'],
     ['input[name=visita]', '', 'Visita hasta', 'Hasta cuántos días se visita. Desde el día siguiente, visita con notificación.'],
     ['form[data-form=config] .boton', '', 'Guardar', 'Los cambios llegan a los celulares con la próxima lista.'],
+    ['form[data-form=aviso] .marca', '', 'Nombre en el aviso', 'Apagado: el aviso de WhatsApp lleva solo el código del socio. Encendido: también su nombre. Decídanlo con Gerencia.'],
   ]);
   await A.toca('.lado .fin', '', 1000);
   await A.foto('a-clave-abrir', 'Entrar al escritorio', [

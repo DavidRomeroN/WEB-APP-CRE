@@ -277,7 +277,7 @@
    {
     "n": 1,
     "titulo": "Recibir gestiones",
-    "texto": "Haz clic o arrastra aquí los archivos .enc que traen los analistas. Puedes soltar varios a la vez."
+    "texto": "Haz clic o arrastra aquí los archivos que mandaron los analistas por WhatsApp (empiezan con «Crediminka_gestiones»). Puedes soltar varios a la vez."
    },
    {
     "n": 2,
@@ -291,8 +291,26 @@
    },
    {
     "n": 4,
-    "titulo": "Crear lista .enc",
+    "titulo": "Crear lista",
     "texto": "Crea solo la lista de esa persona."
+   }
+  ]
+ },
+ "a-lista-creada": {
+  "titulo": "Lista creada: mandarla por WhatsApp",
+  "tipo": "pc",
+  "ancho": 1280,
+  "alto": 831,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Archivo creado",
+    "texto": "El nombre del archivo que quedó en Descargas, y cómo mandarlo por WhatsApp al celular del analista."
+   },
+   {
+    "n": 2,
+    "titulo": "Última lista",
+    "texto": "Ahora dice el número de la lista que se le creó. Cuando ya le recibiste gestiones, aquí avisa si le falta su lista nueva."
    }
   ]
  },
@@ -406,8 +424,13 @@
    },
    {
     "n": 2,
-    "titulo": "Abrir lista .enc",
-    "texto": "Elige el archivo LISTA_…enc que te pasó la agencia (por WhatsApp, cable o correo)."
+    "titulo": "Si llegó por WhatsApp",
+    "texto": "Lo más fácil: en WhatsApp mantén presionado el archivo, toca Compartir y elige Crediminka. La app se abre y la carga sola."
+   },
+   {
+    "n": 3,
+    "titulo": "Buscar el archivo",
+    "texto": "Si Crediminka no aparece al compartir: busca el archivo «Crediminka_lista…» en Descargas o en WhatsApp Documents."
    }
   ]
  },
@@ -523,7 +546,7 @@
    {
     "n": 6,
     "titulo": "Mensaje",
-    "texto": "Abre los SMS con un texto de cobranza ya escrito."
+    "texto": "Le escribes al socio por WhatsApp o por SMS, con un texto ya escrito."
    },
    {
     "n": 7,
@@ -547,11 +570,34 @@
    }
   ]
  },
+ "c-mensaje": {
+  "titulo": "Mensaje al socio",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Mensaje",
+    "texto": "Ya viene escrito, sin montos ni la palabra deuda, por si otra persona ve su celular. Puedes cambiarlo."
+   },
+   {
+    "n": 2,
+    "titulo": "Enviar por WhatsApp",
+    "texto": "Abre WhatsApp en el chat del socio con el mensaje listo; solo toca enviar."
+   },
+   {
+    "n": 3,
+    "titulo": "Enviar por SMS",
+    "texto": "Si el socio no usa WhatsApp."
+   }
+  ]
+ },
  "c-reg-1": {
   "titulo": "Registrar: quién atendió",
   "tipo": "movil",
   "ancho": 390,
-  "alto": 957,
+  "alto": 1148,
   "marcas": [
    {
     "n": 1,
@@ -591,7 +637,7 @@
    {
     "n": 8,
     "titulo": "Qué informó",
-    "texto": "Lo que dijo del socio. Es obligatorio cuando no atendió el titular."
+    "texto": "Lo que dijo del socio. Es obligatorio cuando no atendió el titular. Las frases de abajo se tocan en vez de escribirlas."
    },
    {
     "n": 9,
@@ -600,11 +646,29 @@
    }
   ]
  },
+ "c-reg-2-tercero": {
+  "titulo": "Registrar: resultado con un tercero",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Solo dio información",
+    "texto": "Lo más común con un tercero: le dejaste el recado y no se acordó nada. Lo que contó ya quedó en el paso 1."
+   },
+   {
+    "n": 2,
+    "titulo": "Si se llegó a algo",
+    "texto": "Un tercero también puede pagar, comprometerse o negarse: elige lo que pasó."
+   }
+  ]
+ },
  "c-reg-2": {
   "titulo": "Registrar: resultado",
   "tipo": "movil",
   "ancho": 390,
-  "alto": 1145,
+  "alto": 1257,
   "marcas": [
    {
     "n": 1,
@@ -728,7 +792,7 @@
    {
     "n": 2,
     "titulo": "Mensaje",
-    "texto": "Se llena solo. Lleva el código del socio, no su nombre. Puedes cambiarlo."
+    "texto": "Se llena solo. Lleva el código del socio; el nombre solo si la agencia lo activó. Puedes cambiarlo."
    },
    {
     "n": 3,
@@ -852,28 +916,33 @@
   "marcas": [
    {
     "n": 1,
-    "titulo": "Entregar mis gestiones",
-    "texto": "Cuántas tienes sin enviar y por confirmar, y cuántas fotos."
+    "titulo": "Cómo estás con la agencia",
+    "texto": "En una frase: sin enviar (ámbar), enviadas esperando confirmación (azul) o al día (verde)."
    },
    {
     "n": 2,
-    "titulo": "Preparar archivo .enc",
-    "texto": "Junta todo en un archivo cifrado para la agencia."
+    "titulo": "Enviar mis gestiones",
+    "texto": "Cada gestión con su estado: «Sin enviar» o «Enviada»."
    },
    {
     "n": 3,
-    "titulo": "Recibir mi lista",
-    "texto": "Qué lista tienes ahora."
+    "titulo": "Preparar archivo",
+    "texto": "Junta todo en un archivo cifrado para la agencia."
    },
    {
     "n": 4,
-    "titulo": "Abrir lista .enc",
-    "texto": "Carga la lista nueva que te da la agencia."
+    "titulo": "Recibir mi lista",
+    "texto": "Qué lista tienes ahora y cómo abrir la nueva que te mande la agencia."
    },
    {
     "n": 5,
+    "titulo": "¿Cómo sé que llegó?",
+    "texto": "Toca para ver los 3 pasos de la confirmación."
+   },
+   {
+    "n": 6,
     "titulo": "Pendientes",
-    "texto": "El número amarillo dice cuántas gestiones faltan entregar."
+    "texto": "El número amarillo dice cuántas gestiones faltan enviar."
    }
   ]
  },
@@ -881,7 +950,7 @@
   "titulo": "Archivo listo para la agencia",
   "tipo": "movil",
   "ancho": 390,
-  "alto": 844,
+  "alto": 1007,
   "marcas": [
    {
     "n": 1,
@@ -890,13 +959,41 @@
    },
    {
     "n": 2,
-    "titulo": "Compartir archivo",
-    "texto": "Envíalo a la agencia por WhatsApp, correo o Bluetooth. Va cifrado: nadie más lo puede abrir."
+    "titulo": "Enviar por WhatsApp",
+    "texto": "Abre el menú de compartir: elige WhatsApp y el chat de la agencia. Va cifrado: nadie más lo puede abrir."
    },
    {
     "n": 3,
-    "titulo": "Guardar en el celular",
-    "texto": "Lo deja en Descargas para pasarlo por cable."
+    "titulo": "Guardar en Descargas",
+    "texto": "Si prefieres mandarlo después o por cable."
+   }
+  ]
+ },
+ "c-guardado": {
+  "titulo": "Archivo enviado: falta que la agencia confirme",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 1394,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Esperando confirmación",
+    "texto": "Tus gestiones ya salieron. La agencia las confirma con tu próxima lista."
+   },
+   {
+    "n": 2,
+    "titulo": "Enviada",
+    "texto": "Cada gestión dice si está «Sin enviar», «Enviada» o «En la agencia»."
+   },
+   {
+    "n": 3,
+    "titulo": "Dónde quedó",
+    "texto": "El nombre exacto del archivo y cómo adjuntarlo en WhatsApp (clip → Documento)."
+   },
+   {
+    "n": 4,
+    "titulo": "Cómo se confirma",
+    "texto": "Mandas el archivo; la agencia lo recibe y te manda tu lista nueva; al abrirla, tus gestiones pasan a «En la agencia»."
    }
   ]
  },
@@ -924,7 +1021,7 @@
    {
     "n": 4,
     "titulo": "Borrar los datos",
-    "texto": "Solo si dejas de usar este celular. Avisa si hay gestiones sin entregar."
+    "texto": "Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR."
    }
   ]
  },
@@ -932,20 +1029,30 @@
   "titulo": "Borrar los datos del celular",
   "tipo": "movil",
   "ancho": 390,
-  "alto": 1687,
+  "alto": 844,
   "marcas": [
    {
     "n": 1,
-    "titulo": "Aviso",
-    "texto": "Cuántos registros se perderían porque la agencia aún no los confirmó."
+    "titulo": "Qué se perdería",
+    "texto": "Cuántos registros se perderían porque la agencia aún no los confirmó. Si la agencia ya tiene todo, lo dice en verde."
    },
    {
     "n": 2,
-    "titulo": "Sí, borrar todo",
-    "texto": "Borra la lista, el historial y las fotos. No se puede deshacer."
+    "titulo": "Ir a Sincronizar",
+    "texto": "Para mandar primero lo pendiente."
    },
    {
     "n": 3,
+    "titulo": "Escribe BORRAR",
+    "texto": "Un freno contra el error: sin escribir la palabra, el botón rojo no funciona."
+   },
+   {
+    "n": 4,
+    "titulo": "Sí, borrar todo",
+    "texto": "Se activa solo al escribir BORRAR. Borra la lista, el historial, las fotos y el PIN. No se puede deshacer."
+   },
+   {
+    "n": 5,
     "titulo": "No, volver",
     "texto": "Cierra sin borrar."
    }
@@ -996,12 +1103,22 @@
   "titulo": "Gestiones recibidas",
   "tipo": "pc",
   "ancho": 1280,
-  "alto": 820,
+  "alto": 916,
   "marcas": [
    {
     "n": 1,
     "titulo": "Resultado",
     "texto": "Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué."
+   },
+   {
+    "n": 2,
+    "titulo": "Falta su lista",
+    "texto": "El celular aún no sabe que sus gestiones llegaron. Se entera con la lista nueva."
+   },
+   {
+    "n": 3,
+    "titulo": "Crear lista",
+    "texto": "Se resalta en rojo para quien la necesita."
    }
   ]
  },
@@ -1079,11 +1196,29 @@
    }
   ]
  },
+ "c-al-dia": {
+  "titulo": "Al día con la agencia",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Al día",
+    "texto": "La agencia tiene todas tus gestiones, y dice con qué lista lo confirmó."
+   },
+   {
+    "n": 2,
+    "titulo": "Nada pendiente",
+    "texto": "No queda ninguna gestión por enviar ni por confirmar."
+   }
+  ]
+ },
  "a-ajustes": {
   "titulo": "Copia y ajustes",
   "tipo": "pc",
   "ancho": 1280,
-  "alto": 820,
+  "alto": 916,
   "marcas": [
    {
     "n": 1,
@@ -1119,6 +1254,11 @@
     "n": 7,
     "titulo": "Guardar",
     "texto": "Los cambios llegan a los celulares con la próxima lista."
+   },
+   {
+    "n": 8,
+    "titulo": "Nombre en el aviso",
+    "texto": "Apagado: el aviso de WhatsApp lleva solo el código del socio. Encendido: también su nombre. Decídanlo con Gerencia."
    }
   ]
  },

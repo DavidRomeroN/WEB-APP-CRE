@@ -2,7 +2,7 @@
 import { marca } from '../../nucleo/nodo.js';
 import { Cofre } from '../../nucleo/cofre.js';
 import { aleatorio, derivarDispositivo, hex, sha256hex, uuidv7 } from '../../nucleo/bytes.js';
-import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJson } from '../../nucleo/paquete.js';
+import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJson, aTexto, deArchivo, paraNombre } from '../../nucleo/paquete.js';
 import { vigentes, aHistorial, fechaLocal, isoLocal, diasMora, tramoDe, compromisoActivo, sumarDias, lineasSello, TRAMOS_BASE } from '../../nucleo/dominio.js';
 import { SOCIOS_EJEMPLO } from '../../nucleo/ejemplo.js';
 import { lugar } from './lugar.js';
@@ -243,7 +243,7 @@ export const socio = (codigo) => socios().find((s) => s.codigo === codigo);
 export const porEnviar = () => E.acciones.filter((a) => a._estado !== 'confirmada');
 export const esTitular = () => E.lista?.usuario.rol === 'titular';
 
-// ---------- Sincronizar por archivo .enc ----------
+// ---------- Sincronizar por archivo (cifrado, dentro de un .txt para que pase por WhatsApp) ----------
 const limpiar = ({ _estado, ...a }) => a;
 
 export async function exportar() {
@@ -258,8 +258,9 @@ export async function exportar() {
     formato: 'CMKA-PAQ', direccion: 'campo', paquete_id: uuidv7(), dispositivo_id: d, creado_en: new Date().toISOString(),
     secuencia_desde: desde, secuencia_hasta: hasta, cantidad_acciones: lista.length,
   };
-  const bytes = await crearPaquete({ clave: E.disp.clavePaquete, encabezado, archivos });
-  return { bytes, nombre: `CMKA_${d.slice(0, 8)}_${fechaLocal().replaceAll('-', '')}_${desde}-${hasta}.enc`, ids: lista.map((a) => a.id) };
+  const quien = E.lista?.usuario.nombre || 'Celular';
+  const bytes = aTexto(await crearPaquete({ clave: E.disp.clavePaquete, encabezado, archivos }), `gestiones de ${quien}`);
+  return { bytes, nombre: `Crediminka_gestiones_${paraNombre(quien)}_${fechaLocal().replaceAll('-', '')}_${desde}-${hasta}.txt`, ids: lista.map((a) => a.id) };
 }
 
 export async function marcarExportadas(ids) {
@@ -275,8 +276,8 @@ async function guardarEstados(cambian, otros = [], borrar = []) {
   version();
 }
 
-export async function importar(bytes) {
-  const { encabezado } = leerEncabezado(bytes);
+export async function importar(archivo) {
+  const bytes = deArchivo(archivo), { encabezado } = leerEncabezado(bytes);
   if (encabezado.direccion !== 'agencia') throw new Error('Ese archivo es de gestiones enviadas. Aquí va la lista de socios que te da la agencia.');
   if (encabezado.dispositivo_id !== E.disp.dispositivoId) throw new Error('Esa lista es para otro celular. Pide la tuya en la agencia.');
   const { archivos } = await abrirPaquete(bytes, E.disp.clavePaquete);

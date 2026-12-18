@@ -21,6 +21,7 @@ export const rangoTramo = (k, t = TRAMOS_BASE) => ({
 export const TIPOS = { visita: 'Visita', llamada: 'Llamada', mensaje: 'Mensaje' };
 export const RELACIONES = ['Esposo(a)', 'Hijo(a)', 'Familiar', 'Vecino(a)', 'Otro'];
 export const RESULTADOS = {
+  informacion: 'Solo informó',
   pago_campo: 'Pago en campo',
   compromiso: 'Compromiso de pago',
   reestructuracion: 'Reestructuración',
@@ -30,6 +31,11 @@ export const RESULTADOS = {
   mensaje_enviado: 'Mensaje enviado',
 };
 export const MODALIDADES = { refinanciamiento: 'Refinanciamiento', reprogramacion: 'Reprogramación' };
+/** Lo que más se escucha en la puerta: se tocan en vez de escribirlas. */
+export const FRASES = {
+  tercero: ['No está ahora', 'Está de viaje', 'Trabaja fuera', 'Llega en la noche', 'Ya no vive aquí', 'Está enfermo(a)', 'Le dejaré el recado'],
+  nadie: ['Trabaja todo el día', 'Está de viaje', 'Se mudó', 'Nadie da razón'],
+};
 export const HOSTIL = ['Se negó a pagar', 'Insultos', 'Amenazas', 'Agresión'];
 
 // ---------- Fechas (siempre la fecha del lugar, nunca UTC) ----------
@@ -131,7 +137,7 @@ export function contarResultado(d) {
   }
 }
 export function contarAtencion(d) {
-  if (d.tipo === 'mensaje') return 'Mensaje de texto';
+  if (d.tipo === 'mensaje') return d.canal === 'whatsapp' ? 'Mensaje por WhatsApp' : 'Mensaje de texto (SMS)';
   return `${TIPOS[d.tipo]} · ${{ socio: 'atendió el titular', tercero: 'atendió un tercero', nadie: 'no atendió nadie' }[d.atendio]}`;
 }
 
@@ -155,12 +161,15 @@ export const lineasSello = (tomada, gps, direccion = []) => [
   gps ? `Lat ${gps.lat.toFixed(6)}  Long ${gps.lon.toFixed(6)}  ±${Math.round(gps.precision_m)} m` : 'Sin ubicación',
 ];
 
-/** Aviso de una visita. Identifica al socio solo por su código: ni nombre, ni celular, ni saldo, ni lo que se anotó de él. */
-export function mensajeVisita(a, analista) {
+/**
+ * Aviso de una visita. Nunca lleva el celular, el saldo ni lo que se anotó del socio.
+ * El nombre va solo si la agencia lo activó en «Copia y ajustes» (`nombre`); si no, solo el código.
+ */
+export function mensajeVisita(a, analista, nombre) {
   const d = a.datos;
   return [
     '*Crediminka · Visita registrada*',
-    `Socio: cód. ${d.socio_codigo}`,
+    nombre ? `Socio: ${nombre} (cód. ${d.socio_codigo})` : `Socio: cód. ${d.socio_codigo}`,
     `Fecha: ${fechaHora(new Date(a.creada_en_dispositivo))}`,
     `Atendió: ${{ socio: 'el titular', tercero: 'un tercero', nadie: 'nadie' }[d.atendio]}`,
     `Resultado: ${contarResultado(d)}`,
@@ -178,11 +187,19 @@ export function compromisoActivo(historial, hoy = fechaLocal()) {
   return { ...g, faltan: n, estado: n > 0 ? 'pendiente' : n === 0 ? 'hoy' : 'vencido' };
 }
 
+/** Número para WhatsApp: los celulares de Perú tienen 9 cifras y van con el 51 delante. */
+export function numeroWhatsApp(celular) {
+  const d = String(celular ?? '').replace(/\D/g, '');
+  return d.length === 9 ? `51${d}` : d;
+}
+/** Lo que se le escribe al socio: sin montos ni la palabra deuda, por si otra persona ve su celular. */
+export const textoAlSocio = (analista) => `Buen día, le saluda ${analista} de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.`;
+
 // ---------- Registro de la gestión ----------
 export function nuevaGestion(socio, dias, tramo, tipo) {
   return {
     socio_codigo: socio.codigo, tipo, dias_mora: dias, tramo, atendio: null, tercero: { nombre: '', relacion: '' }, informe: '',
-    resultado: null, monto: '', recibo: '', fecha_compromiso: '', compromete: '', modalidad: '', hostil: [], nota: '',
+    canal: '', resultado: null, monto: '', recibo: '', fecha_compromiso: '', compromete: '', modalidad: '', hostil: [], nota: '',
     gps: null, sin_gps: '', punto_domicilio: socio.lat == null, notificacion: null, motivo_sin_notificacion: '', fotos: [],
   };
 }
@@ -208,7 +225,7 @@ export function validarPaso(g, paso, hoy = fechaLocal()) {
     if (g.atendio === 'nadie' && g.tipo === 'visita' && !g.informe.trim()) e.informe = 'Anota qué pudiste averiguar del socio titular.';
   }
   if (paso === 'resultado') {
-    if (!g.resultado) e.resultado = 'Elige el resultado.';
+    if (!g.resultado || (g.resultado === 'informacion' && g.atendio !== 'tercero')) e.resultado = 'Elige el resultado.';
     if (['pago_campo', 'compromiso'].includes(g.resultado) && !(aCentimos(g.monto) > 0)) e.monto = 'Escribe un monto mayor a cero.';
     if (g.resultado === 'compromiso') {
       if (!g.fecha_compromiso) e.fecha_compromiso = 'Elige la fecha en que pagará.';
@@ -219,6 +236,7 @@ export function validarPaso(g, paso, hoy = fechaLocal()) {
     if (g.resultado === 'hostil' && !g.hostil.length) e.hostil = 'Marca qué ocurrió.';
     if (g.resultado === 'sin_acuerdo' && !g.nota.trim()) e.nota = 'Cuenta por qué no hubo acuerdo.';
   }
+  if (paso === 'guardar' && g.tipo === 'mensaje' && !g.canal) e.canal = 'Indica por dónde lo enviaste.';
   if (paso === 'evidencia') {
     if (!g.fotos.some((f) => f.rol === 'lugar')) e.fotos = 'Toma al menos una foto del lugar.';
     if (!g.gps && !g.sin_gps.trim()) e.gps = 'Falta la ubicación. Reintenta o anota por qué no se pudo.';
@@ -234,7 +252,7 @@ export function validarPaso(g, paso, hoy = fechaLocal()) {
 /** Del formulario a los datos que se guardan: solo lo que corresponde a lo elegido. */
 export function datosDeGestion(g) {
   const d = { socio_codigo: g.socio_codigo, tipo: g.tipo, dias_mora: g.dias_mora, tramo: g.tramo };
-  if (g.tipo === 'mensaje') d.resultado = 'mensaje_enviado';
+  if (g.tipo === 'mensaje') { d.resultado = 'mensaje_enviado'; d.canal = g.canal || 'sms'; }
   else {
     d.atendio = g.atendio;
     if (g.atendio === 'tercero') d.tercero = { nombre: g.tercero.nombre.trim(), relacion: g.tercero.relacion };

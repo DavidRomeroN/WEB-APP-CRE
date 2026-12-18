@@ -179,17 +179,17 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
     <div class="caja"><b>Excel del Core</b>Socios en mora</div>
     <div class="flecha">se carga en</div>
     <div class="caja"><b>Escritorio de la agencia</b>Arma una lista por analista</div>
-    <div class="flecha">lista .enc</div>
+    <div class="flecha">lista por WhatsApp</div>
     <div class="caja"><b>Celular</b>Visitas, llamadas, fotos</div>
   </div>
   <div class="flujo" role="img" aria-label="Y de vuelta: el celular entrega sus gestiones a la agencia">
     <div class="caja"><b>Celular</b>Gestiones del día</div>
-    <div class="flecha">gestiones .enc</div>
+    <div class="flecha">gestiones por WhatsApp</div>
     <div class="caja"><b>Escritorio de la agencia</b>Reportes y evidencia</div>
     <div class="flecha">lista nueva</div>
     <div class="caja"><b>Celular</b>Confirma lo recibido</div>
   </div>
-  <p>La información viaja en archivos <b>.enc</b>, que van cifrados: solo los abren el celular y la agencia a los que pertenecen. Por eso se pueden pasar por WhatsApp, cable USB o correo sin riesgo. Ningún dato de socios pasa por internet ni por un servidor externo.</p>
+  <p>La información viaja en archivos cifrados que terminan en <b>.txt</b> y empiezan con <b>Crediminka_lista</b> o <b>Crediminka_gestiones</b>. Solo los abren el celular y la agencia a los que pertenecen: si alguien los abre como texto, ve letras sin sentido. Por eso se pueden mandar por WhatsApp sin riesgo. Ningún dato de socios pasa por un servidor nuestro ni queda en internet en claro.</p>
 </section>
 
 <!-- ======================================================= CAMPO -->
@@ -232,9 +232,15 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <p>Para <b>cambiar el PIN</b>: toca tus iniciales en la pantalla Hoy → <b>Cambiar PIN</b> → escribe el actual → escribe el nuevo dos veces.</p>
 
   <h3 id="lista">Recibir la lista de socios</h3>
-  <p>La agencia te entrega un archivo con los socios que te tocan, llamado <code>LISTA_Tu-Nombre_N1_fecha.enc</code>. Te lo pasa por WhatsApp, cable o correo. Guárdalo en el celular y ábrelo en la app.</p>
+  <p>La agencia te manda por WhatsApp un archivo con los socios que te tocan, llamado <code>Crediminka_lista_Tu-Nombre_N1_fecha.txt</code>. No hace falta saber dónde se guardó: se abre directo desde WhatsApp.</p>
+  <ol class="pasos">
+    <li><span>En WhatsApp, abre el chat de la agencia y <b>mantén presionado</b> el archivo.</span></li>
+    <li><span>Toca <b>Compartir</b> (el ícono de tres puntos unidos) y elige <b>Crediminka</b>.</span></li>
+    <li><span>La app se abre, pide tu PIN y carga la lista sola.</span></li>
+  </ol>
   <!-- fig:c-sin-lista -->
-  <p>Las listas siguientes se abren desde <a href="#sincronizar">Sincronizar</a>, con el botón <b>Abrir lista .enc</b>.</p>
+  <div class="nota consejo"><p><b>Si Crediminka no aparece al compartir</b> (la app no está instalada, o es un iPhone): toca <b>Buscar el archivo</b> en la app y elige el que empieza con <b>Crediminka_lista</b>. En Android está en <b>Descargas</b> o en <b>WhatsApp Documents</b>; en iPhone, primero en WhatsApp toca el archivo → Compartir → <b>Guardar en Archivos</b>.</p>
+  <p>Las listas siguientes llegan igual. También se pueden abrir desde <a href="#sincronizar">Sincronizar</a>.</p></div>
 
   <h3 id="hoy">La pantalla Hoy</h3>
   <p>Es la pantalla principal: tus socios del día, ordenados de más a menos urgente.</p>
@@ -258,18 +264,24 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <p>Toca un socio en Hoy o en Ruta para ver todo sobre él.</p>
   <!-- fig:c-ficha -->
   <!-- fig:c-llegar -->
-  <div class="nota consejo"><p><b>Mensaje</b> abre los SMS con este texto ya escrito: «Buen día, le saluda (tu nombre) de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.» Al volver a la app, el registro del mensaje ya está empezado.</p></div>
+  <h4>Mandarle un mensaje al socio</h4>
+  <p>El botón <b>Mensaje</b> de la ficha te deja escribirle por <b>WhatsApp</b> o por <b>SMS</b>, con el texto ya escrito.</p>
+  <!-- fig:c-mensaje -->
+  <p>Al volver a la app, el registro del mensaje ya está empezado y marcado con el canal que usaste: solo toca <b>Guardar gestión</b>.</p>
 
   <h3 id="registrar">Registrar una gestión</h3>
   <p>En la ficha del socio toca el botón rojo de abajo (<b>Registrar visita</b>, <b>Registrar llamada</b>…). Una visita tiene tres pasos; la app solo pide lo que corresponde a lo que vas respondiendo.</p>
   <h4>Paso 1: quién atendió</h4>
   <!-- fig:c-reg-1 -->
   <h4>Paso 2: resultado</h4>
-  <p>Este paso no aparece si no atendió nadie.</p>
+  <p>Este paso no aparece si no atendió nadie. Si atendió un <b>tercero</b> (un familiar o vecino), casi siempre solo te da información: que no está, que viajó, que trabaja fuera. Para eso está la primera opción, <b>Solo dio información</b>:</p>
+  <!-- fig:c-reg-2-tercero -->
+  <p>Si se llegó a algo, con el socio o con el tercero, elige el resultado:</p>
   <!-- fig:c-reg-2 -->
   <table>
     <thead><tr><th>Resultado</th><th>Cuándo se usa</th><th>Qué pide</th></tr></thead>
     <tbody>
+      <tr><td><b>Solo dio información</b></td><td>Atendió un tercero y solo contó algo del socio; le dejaste el recado.</td><td>Nada más: lo que dijo ya quedó en el paso 1. Solo aparece cuando atendió un tercero.</td></tr>
       <tr><td><b>Pago en campo</b></td><td>El socio te pagó en el momento.</td><td>Monto y número de recibo si diste uno. El pago vale cuando caja lo registra en el Core.</td></tr>
       <tr><td><b>Compromiso de pago</b></td><td>Promete pagar en una fecha.</td><td>Monto, fecha y, si atendió un tercero, quién se compromete.</td></tr>
       <tr><td><b>Reestructuración</b></td><td>Pide cambiar las condiciones del crédito.</td><td>Refinanciamiento o reprogramación.</td></tr>
@@ -299,9 +311,9 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
     <li><span>Elige el contacto o grupo y envía. Si no tienes señal, WhatsApp lo envía solo cuando vuelva.</span></li>
     <li><span>Si el texto no aparece junto a la foto, mantén presionado el cuadro de mensaje y toca <b>Pegar</b>: la app ya lo había copiado.</span></li>
   </ol>
-  <div class="nota peligro"><p>El mensaje lleva el <b>código</b> del socio, no su nombre, ni su celular, ni su deuda. No los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
+  <div class="nota peligro"><p>El aviso lleva el <b>código</b> del socio. El <b>nombre</b> va solo si la agencia lo activó en <a href="#ajustes">Copia y ajustes</a>. Nunca lleva su celular ni su deuda: no los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
   <h4>Ver, reenviar o anular una gestión</h4>
-  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Por enviar</b>, <b>Enviada, sin confirmar</b> o <b>En la agencia</b>.</p>
+  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Sin enviar</b>, <b>Enviada</b> (falta que la agencia confirme) o <b>En la agencia</b>.</p>
   <!-- fig:c-ver-gestion -->
 
   <h3 id="ruta">Ruta</h3>
@@ -314,19 +326,45 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <div class="nota consejo"><p>El practicante recibe los socios asignados en su próxima lista. Para eso, el titular tiene que entregar antes su archivo en la agencia, porque ahí viajan las asignaciones.</p></div>
 
   <h3 id="sincronizar">Sincronizar</h3>
-  <p>Al terminar el día, o cuando pase por la agencia, el analista entrega sus gestiones y recibe la lista nueva.</p>
+  <p>Al terminar el día, el analista manda sus gestiones a la agencia por WhatsApp y recibe la lista nueva. Arriba, una frase dice siempre en qué está:</p>
+  <table>
+    <thead><tr><th>Arriba dice</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="color" style="background:#b07800"></span><b>N gestiones sin enviar</b></td><td>Hay gestiones que todavía no salieron del celular. Prepara el archivo y mándalo.</td></tr>
+      <tr><td><span class="color" style="background:#2563eb"></span><b>Enviadas, falta que la agencia confirme</b></td><td>Ya mandaste el archivo. Se confirman solas cuando abras tu próxima lista.</td></tr>
+      <tr><td><span class="color" style="background:#0b7d3c"></span><b>Al día</b></td><td>La agencia tiene todas tus gestiones.</td></tr>
+    </tbody>
+  </table>
   <!-- fig:c-sincronizar -->
+  <h4>Mandar las gestiones</h4>
+  <ol class="pasos">
+    <li><span>Toca <b>Preparar archivo para la agencia</b>.</span></li>
+    <li><span>Toca <b>Enviar por WhatsApp</b>, elige WhatsApp y el chat de la agencia. No hace falta buscar el archivo: va directo.</span></li>
+  </ol>
   <!-- fig:c-sincronizar-listo -->
-  <p>Las gestiones <b>siguen en el celular</b> hasta que la agencia confirma que las recibió. Esa confirmación llega con la lista siguiente:</p>
+  <p>Si prefieres <b>Guardar en Descargas</b>, la app te dice el nombre exacto del archivo. Para mandarlo después: en WhatsApp, abre el chat de la agencia → clip → <b>Documento</b> → busca ese nombre.</p>
+  <!-- fig:c-guardado -->
+  <h4>¿Cómo sé que la agencia recibió mis gestiones?</h4>
+  <ol class="pasos">
+    <li><span>Mandas el archivo: tus gestiones dicen <b>Enviada</b>.</span></li>
+    <li><span>La agencia lo abre. En su pantalla aparece que falta mandarte tu lista nueva, y te la manda.</span></li>
+    <li><span>Abres esa lista: tus gestiones pasan a <b>En la agencia</b> y arriba sale <b>Al día</b>.</span></li>
+  </ol>
+  <p>Hasta entonces las gestiones <b>siguen guardadas en el celular</b>. Así se ve cuando llega la confirmación:</p>
   <!-- fig:c-confirmado -->
+  <!-- fig:c-al-dia -->
   <div class="nota cuidado"><p>Si preparas el archivo y luego registras más gestiones, prepara otro. Cada archivo lleva todo lo que la agencia aún no confirmó, así que no se pierde nada aunque un archivo se repita o se extravíe.</p></div>
 
   <h3 id="perfil">Mi perfil</h3>
   <p>Toca tus iniciales, arriba a la izquierda de la pantalla Hoy.</p>
   <!-- fig:c-perfil -->
+  <h4>Borrar los datos del celular</h4>
+  <p>Solo cuando dejas de usar ese celular. La app tiene dos frenos contra un borrado por error: te dice qué se perdería y pide escribir la palabra <b>BORRAR</b>. Sin esa palabra, el botón rojo no funciona.</p>
   <!-- fig:c-borrar -->
 
   <h3 id="problemas-campo">Problemas frecuentes</h3>
+  <div class="problema"><b>Al compartir desde WhatsApp no aparece Crediminka</b><p>La app tiene que estar <a href="#instalar">instalada</a> (con su ícono en la pantalla). Si aun así no sale, o es un iPhone, usa <b>Buscar el archivo</b>.</p></div>
+  <div class="problema"><b>«Este archivo no es de Crediminka»</b><p>Elegiste otro archivo. El correcto empieza con <b>Crediminka_lista</b>.</p></div>
   <div class="problema"><b>«Esa lista es para otro celular»</b><p>El archivo es de otra persona, o tu celular se volvió a vincular. Pide tu lista en la agencia.</p></div>
   <div class="problema"><b>«Esa lista ya está cargada» o «es más antigua»</b><p>Ya abriste ese archivo o uno más nuevo. No hay que hacer nada.</p></div>
   <div class="problema"><b>La banda de arriba dice «Tu lista es del…: pide una nueva»</b><p>La lista ya tiene días. Pide una nueva para no visitar a quien ya pagó.</p></div>
@@ -368,9 +406,19 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <!-- fig:a-visitas -->
 
   <h3 id="entregar">Entregar y recibir</h3>
-  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. Así cada lista nueva confirma al celular lo que ya llegó.</p>
+  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. La lista nueva es la que le confirma al celular lo que ya llegó.</p>
+  <h4>Mandar la lista a un analista</h4>
   <!-- fig:a-inicio -->
+  <ol class="pasos">
+    <li><span>Toca <b>Crear lista</b> en la fila del analista. Se descarga un archivo <code>Crediminka_lista_Nombre_N…txt</code>.</span></li>
+    <li><span>Abre WhatsApp Web o WhatsApp de escritorio, entra al chat del analista, toca el clip → <b>Documento</b> y elige ese archivo de Descargas.</span></li>
+    <li><span>En su celular, el analista lo abre con <b>Compartir → Crediminka</b>.</span></li>
+  </ol>
+  <!-- fig:a-lista-creada -->
+  <h4>Recibir las gestiones</h4>
+  <p>Los analistas mandan por WhatsApp un archivo que empieza con <code>Crediminka_gestiones</code>. Descárgalo de WhatsApp en la PC (queda en Descargas) y suéltalo en el recuadro <b>1. Recibir gestiones</b>.</p>
   <!-- fig:a-recibido -->
+  <div class="nota consejo"><p><b>Cómo saben el celular y la agencia que están sincronizados.</b> Al recibir, cada analista muestra en ámbar «Recibiste sus gestiones… Mándale su lista nueva». Cuando se la creas, pasa a verde: <b>Su lista ya confirma todo lo recibido</b>. Y el celular, al abrir esa lista, dice <b>Al día</b>.</p></div>
   <table>
     <thead><tr><th>Si el aviso dice</th><th>Qué hacer</th></tr></thead>
     <tbody>
@@ -388,6 +436,7 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
 
   <h3 id="ajustes">Copia y ajustes</h3>
   <!-- fig:a-ajustes -->
+  <div class="nota cuidado"><p><b>Nombre del socio en el aviso de WhatsApp.</b> Viene apagado: el aviso de una visita lleva solo el código. Si Gerencia decide que también vaya el nombre, se activa aquí y llega a los celulares con la próxima lista. El celular y la deuda nunca van.</p></div>
   <h4>Restaurar una copia</h4>
   <ol class="pasos">
     <li><span>Abre el escritorio en la PC nueva (o después de que se borraron los datos). Aparecerá <b>Crea la clave de esta PC</b>.</span></li>
@@ -404,13 +453,13 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <ol class="pasos">
     <li><span><b>Cartera del Core</b>: cargar el Excel del día.</span></li>
     <li><span><b>Entregar y recibir</b>: soltar los archivos de gestiones que quedaron del día anterior.</span></li>
-    <li><span><b>Crear todas</b> las listas y pasar a cada analista su archivo <code>LISTA_…enc</code>.</span></li>
+    <li><span><b>Crear todas</b> las listas y mandar a cada analista su archivo <code>Crediminka_lista_…</code> por WhatsApp.</span></li>
   </ol>
   <h4>En el celular, durante el día</h4>
   <ol class="pasos">
-    <li><span><b>Sincronizar → Abrir lista .enc</b> con la lista del día.</span></li>
+    <li><span>Abrir la lista del día: en WhatsApp, mantener presionado el archivo → <b>Compartir → Crediminka</b>.</span></li>
     <li><span>Trabajar desde <b>Hoy</b> y <b>Ruta</b>. Registrar cada gestión en el momento, con su foto en las visitas.</span></li>
-    <li><span>Al terminar: <b>Sincronizar → Preparar archivo .enc</b> y entregarlo a la agencia.</span></li>
+    <li><span>Al terminar: <b>Sincronizar → Preparar archivo → Enviar por WhatsApp</b> al chat de la agencia.</span></li>
   </ol>
   <h4>En la agencia, al cierre</h4>
   <ol class="pasos">
@@ -438,7 +487,8 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <span class="etiqueta">GLOSARIO</span>
   <h2>Palabras que se usan</h2>
   <dl class="glosario">
-    <dt>Archivo .enc</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular) o las gestiones (del celular a la agencia). Solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Archivo de Crediminka</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular, <code>Crediminka_lista_…</code>) o las gestiones (del celular a la agencia, <code>Crediminka_gestiones_…</code>). Termina en .txt para que WhatsApp lo deje pasar, pero solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Al día</dt><dd>La agencia tiene todas las gestiones del celular. Lo dice el celular en Sincronizar y la agencia en Entregar y recibir.</dd>
     <dt>Copia .cmka</dt><dd>Copia de seguridad de todo el escritorio de la agencia, cifrada con su clave.</dd>
     <dt>Vincular</dt><dd>Unir un celular con una persona de la agencia, escaneando su código. Se hace una vez.</dd>
     <dt>Tramo</dt><dd>Grupo según los días de mora: llamar, visitar, o visitar y notificar. Los límites se cambian en Copia y ajustes.</dd>

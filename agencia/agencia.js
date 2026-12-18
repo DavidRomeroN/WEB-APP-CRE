@@ -1,9 +1,9 @@
-// Escritorio de la agencia: carga el Excel del Core, reparte listas .enc y recibe gestiones.
+// Escritorio de la agencia: carga el Excel del Core, reparte las listas y recibe las gestiones.
 // Hace de "Servidor + Gerencia" de la pizarra mientras esas apps no existan.
 import { html, icono, MARCA, descargar, leerArchivo, tamano } from '../nucleo/vista.js';
 import { Cofre, ErrorClave } from '../nucleo/cofre.js';
 import { aleatorio, hex, codigoDeSecreto, derivarDispositivo, sha256hex, uuidv7, claveDeTexto, utf8 } from '../nucleo/bytes.js';
-import { crearPaquete, abrirPaquete, leerEncabezado, aJson, deJson, aJsonl, deJsonl } from '../nucleo/paquete.js';
+import { crearPaquete, abrirPaquete, leerEncabezado, aJson, deJson, aJsonl, deJsonl, aTexto, deArchivo, paraNombre } from '../nucleo/paquete.js';
 import { armarLista, recibir, igual } from '../nucleo/nodo.js';
 import { leerTabla, adivinarColumnas, filasASocios, CAMPOS } from '../nucleo/tabla.js';
 import { svgQR } from '../nucleo/qr.js';
@@ -30,15 +30,16 @@ const MENU = [['inicio', 'inicio', 'Entregar y recibir'], ['cartera', 'hoja', 'C
 const V = {
   inicio() {
     const activos = G.personas.filter((p) => p.activo), sinDuenio = analistasSinPersona();
-    return html`<header><div><h1>Entregar y recibir</h1><p class="gris">Primero recibe las gestiones del día; después entrega la lista nueva.</p></div></header>
+    return html`<header><div><h1>Entregar y recibir</h1><p class="gris">Primero recibe las gestiones; después manda la lista nueva. Esa lista es la que le confirma al celular que sus gestiones llegaron.</p></div></header>
     ${!G.personas.length && !G.cartera && html`<section class="tarjeta"><h2>Para empezar</h2><p>1. Carga el Excel del Core en <b>Cartera</b>. 2. Registra a los <b>analistas</b> y vincula sus celulares. 3. Vuelve aquí y crea sus listas.</p><button class="boton corto" data-a="ejemplo">Llenar con datos inventados para probar</button></section>`}
     ${sinDuenio.length > 0 && html`<div class="nota f-ambar">${icono('alerta')}<span>Hay socios de analistas que no están registrados: ${sinDuenio.map(([n, c]) => `${n || '(sin analista)'} (${c})`).join(', ')}. Nadie recibirá esos socios.</span></div>`}
-    <section class="tarjeta"><h2>1. Recibir gestiones</h2><label class="soltar" data-soltar="gestiones">${icono('bajar')}Elige o arrastra aquí los archivos .enc de los analistas<input type="file" multiple class="solo-lector" data-archivo="gestiones"></label>
+    <section class="tarjeta"><h2>1. Recibir gestiones</h2><label class="soltar" data-soltar="gestiones">${icono('bajar')}Elige o arrastra aquí los archivos que mandaron los analistas por WhatsApp<small>Empiezan con «Crediminka_gestiones». En la PC, WhatsApp los guarda en Descargas.</small><input type="file" multiple class="solo-lector" data-archivo="gestiones"></label>
       ${S.recibidos.map((r) => html`<div class="nota ${r.mal ? 'f-rojo' : r.ojo ? 'f-ambar' : 'f-verde'}">${icono(r.mal || r.ojo ? 'alerta' : 'check')}<span><b>${r.nombre}</b><br>${r.texto}</span></div>`)}</section>
     <section class="tarjeta"><div class="fila entre"><h2>2. Entregar listas de socios</h2>${G.cartera && activos.length > 1 && html`<button class="boton corto" data-a="todas">${icono('candado')} Crear todas</button>`}</div>
       ${!G.cartera ? html`<p class="gris">Falta cargar la cartera.</p>` : !activos.length ? html`<p class="gris">Falta registrar a los analistas.</p>` : html`
       ${diasEntre(G.cartera.fecha_corte, fechaLocal()) > 0 && html`<div class="nota f-ambar">${icono('alerta')}<span>La cartera es del ${fechaCorta(G.cartera.fecha_corte)}. Carga el Excel de hoy para que no visiten a quien ya pagó.</span></div>`}
-      <div>${activos.map((p) => { const n = listaPara(p, 0).socios.length; return html`<div class="persona"><span class="ini ${p.rol === 'titular' ? 'f-rojo' : 'f-azul'}">${iniciales(p.nombre)}</span><div class="crece"><b>${p.nombre}</b><p class="chico gris">${p.rol === 'titular' ? 'Titular' : `Practicante de ${persona(p.titular_id)?.nombre || '—'}`} · ${plural(n, 'socio', 'socios')}${p.lista_numero ? ` · última lista N.º ${p.lista_numero}` : ''}</p></div><button class="boton corto" data-a="lista" data-v="${p.id}">${icono('candado')} Crear lista .enc</button></div>`; })}</div>`}</section>`;
+      <div>${activos.map((p) => { const n = listaPara(p, 0).socios.length; return html`<div class="persona"><span class="ini ${p.rol === 'titular' ? 'f-rojo' : 'f-azul'}">${iniciales(p.nombre)}</span><div class="crece"><b>${p.nombre}</b><p class="chico gris">${p.rol === 'titular' ? 'Titular' : `Practicante de ${persona(p.titular_id)?.nombre || '—'}`} · ${plural(n, 'socio', 'socios')}${p.lista_numero ? ` · última lista N.º ${p.lista_numero}` : ''}</p>${porConfirmar(p) ? html`<p class="chico ambar">${icono('reloj')} Recibiste sus gestiones (${hora(porConfirmar(p).recibido_en)}). Mándale su lista nueva para que su celular quede al día.</p>` : p.lista_numero && G.paquetes.some((x) => x.persona_id === p.id) ? html`<p class="chico verde">${icono('check')} Su lista N.º ${p.lista_numero} ya confirma todo lo recibido</p>` : ''}</div><button class="boton corto ${porConfirmar(p) ? 'principal' : ''}" data-a="lista" data-v="${p.id}">${icono('candado')} Crear lista</button></div>`; })}</div>
+      ${S.ultimaLista && html`<div class="nota f-azul">${icono('info')}<span>Se descargó <b>${S.ultimaLista}</b>. Mándalo por WhatsApp al celular del analista: abre su chat en WhatsApp Web o de escritorio, toca el clip, elige <b>Documento</b> y búscalo en Descargas. En el celular lo abrirá con <b>Compartir → Crediminka</b>.</span></div>`}`}</section>`;
   },
 
   cartera() {
@@ -99,12 +100,19 @@ const V = {
     <form class="tarjeta" data-form="copia"><h2>Copia de seguridad</h2><p>Todo vive en este navegador. Si la PC se malogra o alguien borra los datos del navegador, la copia es lo único que queda. Guárdala en un USB de la agencia.</p>
       <div class="nota ${n == null || n > 1 ? 'f-rojo' : 'f-verde'}">${icono(n == null || n > 1 ? 'alerta' : 'check')}<span>${n == null ? 'Todavía no has hecho ninguna copia.' : `Última copia: ${n === 0 ? 'hoy' : `hace ${plural(n, 'día', 'días')}`}.`}</span></div>
       <div class="formulario"><label class="campo"><span>Tu clave de esta pantalla</span><input type="password" name="clave" required autocomplete="current-password"></label><button class="boton principal">Descargar copia cifrada</button></div></form>
-    <form class="tarjeta" data-form="config"><h2>Reglas de mora</h2><p class="gris">Los días que el equipo definió en la pizarra. Llegan a los celulares con la próxima lista.</p><div class="formulario"><label class="campo"><span>Agencia</span><input name="agencia" value="${c.agencia}" required></label><label class="campo"><span>Llamada: de 0 hasta (días)</span><input type="number" name="llamada" min="0" max="365" value="${c.tramos.llamada_hasta}" required></label><label class="campo"><span>Visita: hasta (días)</span><input type="number" name="visita" min="1" max="365" value="${c.tramos.visita_hasta}" required></label><button class="boton">Guardar</button></div><p class="chico gris">Desde el día siguiente, visita con notificación.</p></form>`;
+    <form class="tarjeta" data-form="config"><h2>Reglas de mora</h2><p class="gris">Los días que el equipo definió en la pizarra. Llegan a los celulares con la próxima lista.</p><div class="formulario"><label class="campo"><span>Agencia</span><input name="agencia" value="${c.agencia}" required></label><label class="campo"><span>Llamada: de 0 hasta (días)</span><input type="number" name="llamada" min="0" max="365" value="${c.tramos.llamada_hasta}" required></label><label class="campo"><span>Visita: hasta (días)</span><input type="number" name="visita" min="1" max="365" value="${c.tramos.visita_hasta}" required></label><button class="boton">Guardar</button></div><p class="chico gris">Desde el día siguiente, visita con notificación.</p></form>
+    <form class="tarjeta" data-form="aviso"><h2>Aviso de WhatsApp de las visitas</h2><p class="gris">Al guardar una visita, el analista puede mandar un aviso con la foto a un grupo de Crediminka. Por defecto el socio va solo con su código.</p>
+      <label class="marca"><input type="checkbox" name="con_nombre" ${c.aviso_con_nombre ? html`checked` : ''}> Poner también el nombre del socio en el aviso</label>
+      <div class="nota f-ambar">${icono('alerta')}<span>Con el nombre, el aviso dice a quién se visitó por mora: decídanlo con Gerencia. Nunca van el celular ni la deuda. El cambio llega a los celulares con la próxima lista.</span></div>
+      <button class="boton corto">Guardar</button></form>`;
   },
 };
 
 const gestiones = () => vigentes(G.acciones).filter((a) => a.tipo === 'gestion.registrada').sort((a, b) => Date.parse(b.creada_en_dispositivo) - Date.parse(a.creada_en_dispositivo));
 const nombreSocio = (c) => G.cartera?.socios.find((s) => s.codigo === c)?.nombre || `Socio ${c}`;
+/** Llegaron gestiones de esa persona después de su última lista: su celular aún no sabe que llegaron. */
+const porConfirmar = (p) => { const u = G.paquetes.filter((x) => x.persona_id === p.id).at(-1); return u && u.recibido_en > (p.lista_en || '') ? u : null; };
+const hora = (iso) => `${fechaCorta(fechaLocal(new Date(iso)))}, ${new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
 const listaPara = (p, numero) => armarLista({ ...G, persona: p, numero, ahora: new Date().toISOString() });
 function analistasSinPersona() {
   const m = new Map();
@@ -148,14 +156,16 @@ async function crearPersona(d) {
 async function entregarLista(p) {
   const numero = (p.lista_numero || 0) + 1, { clavePaquete } = await derivarDispositivo(deHex(p.secreto));
   const encabezado = { formato: 'CMKA-PAQ', direccion: 'agencia', paquete_id: uuidv7(), dispositivo_id: p.dispositivo_id, creado_en: new Date().toISOString(), lista_numero: numero };
-  const bytes = await crearPaquete({ clave: clavePaquete, encabezado, archivos: { 'lista.json': aJson(listaPara(p, numero)) } });
-  await guardar({ personas: G.personas.map((x) => (x.id === p.id ? { ...x, lista_numero: numero } : x)) });
-  descargar(bytes, `LISTA_${p.nombre.normalize('NFD').replace(/[^\w ]/g, '').trim().replace(/ +/g, '-')}_N${numero}_${fechaLocal().replaceAll('-', '')}.enc`);
+  const bytes = aTexto(await crearPaquete({ clave: clavePaquete, encabezado, archivos: { 'lista.json': aJson(listaPara(p, numero)) } }), `lista N.º ${numero} de ${p.nombre}`);
+  await guardar({ personas: G.personas.map((x) => (x.id === p.id ? { ...x, lista_numero: numero, lista_en: encabezado.creado_en } : x)) });
+  const nombre = `Crediminka_lista_${paraNombre(p.nombre)}_N${numero}_${fechaLocal().replaceAll('-', '')}.txt`;
+  descargar(bytes, nombre, 'text/plain');
+  return nombre;
 }
 async function recibirArchivo(f) {
   const r = { nombre: f.name };
   try {
-    const b = await leerArchivo(f), { encabezado: h } = leerEncabezado(b);
+    const b = deArchivo(await leerArchivo(f)), { encabezado: h } = leerEncabezado(b);
     if (h.direccion !== 'campo') throw new Error('Este archivo no trae gestiones: es una lista o una copia.');
     const p = G.personas.find((x) => x.dispositivo_id === h.dispositivo_id);
     if (!p) throw new Error('Viene de un celular que no está vinculado a esta agencia, o que ya fue reemplazado.');
@@ -175,7 +185,9 @@ async function recibirArchivo(f) {
     if (x.rechazadas.length) partes.push(`${x.rechazadas.length} rechazados porque no le corresponden`);
     if (x.faltan.length) partes.push(`faltan los registros ${x.faltan.join(', ')}; se pedirán con su próxima lista`);
     if (x.aceptadas.some((a) => a.reloj_adelantado)) partes.push('la hora de su celular está adelantada');
-    Object.assign(r, { texto: `${partes.join(' · ')}.`, ojo: partes.length > 1 && !(partes.length === 2 && x.duplicadas.length) });
+    const ojo = partes.length > 1 && !(partes.length === 2 && x.duplicadas.length);
+    if (x.aceptadas.length) partes.push('su celular lo sabrá cuando le mandes su lista nueva');
+    Object.assign(r, { texto: `${partes.join(' · ')}.`, ojo });
   } catch (e) { Object.assign(r, { mal: true, texto: e.message }); }
   S.recibidos = [r, ...S.recibidos].slice(0, 12);
 }
@@ -221,8 +233,8 @@ const A = {
   mas: () => { S.limite += 200; pintar(); },
   cerrar: () => hoja.close(),
   salir: async () => { if (hoja.open) hoja.close(); cofre.cerrar(); G = null; S.recibidos = []; S.subida = null; S.publico = await cofre.publico(); pintarPuerta(); },
-  lista: async (v) => { await entregarLista(persona(v)); pintar(); avisar(`Lista de ${persona(v).nombre} en Descargas. Pásala a su celular.`); },
-  todas: async () => { const l = G.personas.filter((p) => p.activo); for (const p of l) { await entregarLista(p); await new Promise((ok) => setTimeout(ok, 350)); } pintar(); avisar(`${l.length} listas en Descargas`); },
+  lista: async (v) => { S.ultimaLista = await entregarLista(persona(v)); pintar(); avisar(`Lista de ${persona(v).nombre} en Descargas. Mándala por WhatsApp a su celular.`); },
+  todas: async () => { const l = G.personas.filter((p) => p.activo); for (const p of l) { await entregarLista(p); await new Promise((ok) => setTimeout(ok, 350)); } S.ultimaLista = 'una lista por analista (Crediminka_lista_…)'; pintar(); avisar(`${l.length} listas en Descargas`); },
   'cancelar-subida': () => { S.subida = null; pintar(); },
   codigo: async (v) => {
     const p = persona(v), c = await codigoDeSecreto(deHex(p.secreto));
@@ -289,6 +301,7 @@ const FORM = {
   async editar(d, v) { await guardar({ personas: G.personas.map((p) => (p.id === v ? { ...p, ...d } : p)) }); hoja.close(); pintar(); },
   async visita(d) { await guardar({ visitas: [...G.visitas, { id: uuidv7(), ...d }] }); pintar(); },
   async copia(d) { try { await hacerCopia(d.clave); } catch (e) { if (!(e instanceof ErrorClave)) throw e; avisar('Esa no es tu clave.', true); return; } pintar(); },
+  async aviso(d) { await guardar({ config: { ...G.config, aviso_con_nombre: d.con_nombre === 'on' } }); pintar(); avisar('Guardado. Llega a los celulares con la próxima lista.'); },
   async config(d) {
     const tramos = { llamada_hasta: Number(d.llamada), visita_hasta: Number(d.visita) };
     if (tramos.visita_hasta <= tramos.llamada_hasta) { avisar('El límite de visita debe ser mayor que el de llamada.', true); return; }

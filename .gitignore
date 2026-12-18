@@ -1,5 +1,7 @@
 # Datos: nunca deben llegar a GitHub
 *.enc
+Crediminka_lista_*
+Crediminka_gestiones_*
 *.cmka
 *.xlsx
 *.xls

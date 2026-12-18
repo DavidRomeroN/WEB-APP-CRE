@@ -1,7 +1,8 @@
 // Pantallas: reciben el estado y devuelven HTML. Ninguna guarda nada.
 import { html, icono, MARCA, tamano } from '../../nucleo/vista.js';
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 import {
-  TRAMO, rangoTramo, TIPOS, RELACIONES, RESULTADOS, MODALIDADES, HOSTIL, soles, fechaCorta, fechaRelativa, fechaLocal, sumarDias, proximo,
+  TRAMO, rangoTramo, TIPOS, RELACIONES, RESULTADOS, FRASES, MODALIDADES, HOSTIL, soles, fechaCorta, fechaRelativa, fechaLocal, sumarDias, proximo,
   diasEntre, iniciales, contarResultado, contarAtencion, mensajeVisita, metros, distancia, rumbo, ordenarRuta, pasosDe, pideNotificacion, aCentimos,
 } from '../../nucleo/dominio.js';
 import { E, socios, socio, porEnviar, esTitular } from './estado.js';
@@ -70,10 +71,16 @@ function nav(activa) {
   const items = [['hoy', 'inicio', 'Hoy'], ['ruta', 'mapa', 'Ruta'], ...(esTitular() ? [['equipo', 'usuarios', 'Equipo']] : []), ['sincronizar', 'cambiar', 'Sincronizar']];
   return html`<nav class="nav" aria-label="Principal">${items.map(([v, i, t]) => html`<button data-a="ir" data-v="${v}" ${v === activa ? html`aria-current="page"` : ''}>${icono(i)}${t}${v === 'sincronizar' && n ? html`<span class="punto" aria-label="${n} por enviar">${n}</span>` : ''}</button>`)}</nav>`;
 }
+/** Cómo meter en la app la lista que mandó la agencia. Lo más fácil es compartirla desde WhatsApp. */
+const abrirLista = (principal) => html`<div class="ayuda">
+    <p><b>Si te llegó por WhatsApp:</b> mantén presionado el archivo, toca <b>Compartir</b> ${icono('compartir')} y elige <b>Crediminka</b>.</p>
+    <p class="gris">Si Crediminka no aparece, toca el botón y busca el archivo que empieza con <b>Crediminka_lista</b>: está en <b>Descargas</b> o en la carpeta <b>WhatsApp Documents</b>.</p></div>
+  <label class="boton ${principal ? 'principal' : ''}">${icono('bajar')} Buscar el archivo<input type="file" class="solo-lector" data-archivo="lista"></label>`;
+
 const sinLista = (activa) => html`${demo()}<header class="cab"><div class="fila"><h1 class="crece">Crediminka Campo</h1><button class="redondo" data-a="perfil" aria-label="Mi perfil">${icono('usuario')}</button></div></header>
   <main class="contenido"><div class="vacio">${icono('bajar')}<h2 style="color:var(--tinta)">Falta tu lista de socios</h2>
-    <p>La agencia te entrega un archivo <b>.enc</b> con los socios que te tocan. Ábrelo aquí.</p>
-    <label class="boton principal">${icono('bajar')} Abrir lista .enc<input type="file" class="solo-lector" data-archivo="lista"></label></div></main>`;
+    <p>La agencia te manda un archivo con los socios que te tocan. Ábrelo en la app.</p></div>
+    <section class="tarjeta">${abrirLista(true)}</section></main>`;
 
 // ---------- Hoy ----------
 export const FILTROS = {
@@ -132,7 +139,7 @@ function gestion(h) {
     ${h.informe && html`<span class="chico">“${h.informe}”${h.tercero ? html` <span class="gris">— ${h.tercero.nombre || h.tercero.relacion}</span>` : ''}</span>`}
     ${h.nota && html`<span class="chico">${h.nota}</span>`}
     ${h.notificacion && html`<span class="min gris">${h.notificacion.entregada ? 'Notificación entregada' : `Sin notificación: ${h.notificacion.motivo}`}</span>`}
-    ${h.mia && html`<span class="fila"><span class="ficha ${h._estado === 'confirmada' ? 'f-verde' : 'f-ambar'}">${{ pendiente: 'Por enviar', exportada: 'Enviada, sin confirmar', confirmada: 'En la agencia' }[h._estado]}</span><button class="enlace chico" data-a="ver-gestion" data-v="${h.id}">Ver o anular</button></span>`}</li>`;
+    ${h.mia && html`<span class="fila"><span class="ficha ${{ pendiente: 'f-ambar', exportada: 'f-azul', confirmada: 'f-verde' }[h._estado]}">${{ pendiente: 'Sin enviar', exportada: 'Enviada', confirmada: 'En la agencia' }[h._estado]}</span><button class="enlace chico" data-a="ver-gestion" data-v="${h.id}">Ver o anular</button></span>`}</li>`;
 }
 export function fichaSocio(cod) {
   const s = socio(cod);
@@ -172,11 +179,13 @@ function pasoAtendio(g, s) {
       <label class="campo"><span>Nombre (si lo dio)</span><input data-campo="tercero.nombre" value="${g.tercero.nombre}" autocomplete="off"></label>
       <div class="campo"><span>Relación con el socio</span><div class="envuelve">${RELACIONES.map((r) => chipCampo('tercero.relacion', r, r, g.tercero.relacion === r))}</div>${err('relacion')}</div></section>`}
     ${(g.atendio === 'tercero' || (g.atendio === 'nadie' && visita)) && html`<section class="tarjeta"><label class="campo"><span>¿Qué informó del socio titular?</span><textarea data-campo="informe" placeholder="${g.atendio === 'nadie' ? 'Ej.: el vecino dice que trabaja hasta las 6' : 'Ej.: está en Arequipa, regresa el 20'}">${g.informe}</textarea></label>
-      ${g.atendio === 'nadie' && html`<div class="envuelve">${['Trabaja todo el día', 'Está de viaje', 'Se mudó', 'Nadie da razón'].map((t) => html`<button class="chip" data-a="frase" data-v="${t}">${t}</button>`)}</div>`}${err('informe')}</section>`}`;
+      <div class="envuelve">${FRASES[g.atendio].map((t) => html`<button class="chip" data-a="frase" data-v="${t}">${t}</button>`)}</div>${err('informe')}</section>`}`;
 }
 function pasoResultado(g) {
   const h = fechaLocal(), fechas = [[sumarDias(h, 1), 'Mañana'], [proximo(h, 5), 'Viernes'], [proximo(h, 1), 'Lunes'], [sumarDias(h, 15), 'En 15 días']];
-  return html`<h2>Resultado</h2><div class="dos">
+  const tercero = g.atendio === 'tercero';
+  return html`<h2>Resultado</h2>
+    ${tercero && html`${opcion('resultado', 'informacion', 'info', 'Solo dio información', 'Dejé recado; no se acordó nada', g)}<p class="chico gris" style="margin:4px 2px -4px">O, si se llegó a algo:</p>`}<div class="dos">
     ${opcion('resultado', 'pago_campo', 'billete', RESULTADOS.pago_campo, '¿Cuánto pagó?', g)}${opcion('resultado', 'compromiso', 'calendario', 'Compromiso de pago', '¿Cuándo pagará?', g)}
     ${opcion('resultado', 'reestructuracion', 'cambiar', RESULTADOS.reestructuracion, 'Cambiar las condiciones', g)}${opcion('resultado', 'hostil', 'alerta', RESULTADOS.hostil, 'Se negó o hubo agresión', g)}</div>
     ${opcion('resultado', 'sin_acuerdo', 'mensaje', RESULTADOS.sin_acuerdo, 'Conversamos, pero no quedó en nada', g)}${err('resultado')}
@@ -229,7 +238,9 @@ export function registro(paso) {
   if (!s) return null;
   const pasos = pasosDe(g), i = Math.min(paso, pasos.length - 1), p = pasos[i], ultimo = i === pasos.length - 1;
   const cuerpo = p === 'atendio' ? pasoAtendio(g, s) : p === 'resultado' ? pasoResultado(g) : p === 'evidencia' ? pasoEvidencia(g, s)
-    : html`${g.tipo === 'mensaje' ? html`<h2>¿Enviaste el mensaje?</h2><p class="gris">Guárdalo para que quede en el historial de ${primer(s.nombre)}.</p>` : ''}${g.tipo === 'mensaje' ? html`<section class="tarjeta"><label class="campo"><span>Nota (opcional)</span><textarea data-campo="nota">${g.nota}</textarea></label></section>` : resumen(g)}`;
+    : html`${g.tipo === 'mensaje' ? html`<h2>¿Enviaste el mensaje?</h2><p class="gris">Guárdalo para que quede en el historial de ${primer(s.nombre)}.</p>
+      <section class="tarjeta"><div class="campo"><span>¿Por dónde lo enviaste?</span><div class="envuelve">${chipCampo('canal', 'whatsapp', 'WhatsApp', g.canal === 'whatsapp')}${chipCampo('canal', 'sms', 'SMS', g.canal === 'sms')}</div>${err('canal')}</div>
+      <label class="campo"><span>Nota (opcional)</span><textarea data-campo="nota">${g.nota}</textarea></label></section>` : resumen(g)}`;
   return html`${demo()}<header class="cab-blanca"><div class="fila"><button class="redondo" data-a="atras" aria-label="Atrás">${icono('atras')}</button><div class="crece"><h1 style="font-size:18px">Registrar ${g.tipo}</h1><p class="min gris corta">${s.nombre} · ${g.dias_mora} días de mora</p></div><button class="redondo" data-a="descartar" aria-label="Descartar gestión">${icono('x')}</button></div>
     ${i === 0 && html`<div class="seg" role="group" aria-label="Tipo de gestión">${Object.entries(TIPOS).map(([k, t]) => html`<button data-a="tipo" data-v="${k}" aria-pressed="${g.tipo === k}">${t}</button>`)}</div>`}
     ${pasos.length > 1 && html`<div class="pasos">${pasos.map((x, k) => html`<div class="${k < i ? 'ya' : k === i ? 'aqui' : ''}">${k + 1}. ${PASO[x]}</div>`)}</div>`}</header>
@@ -306,18 +317,34 @@ const contarAccion = (a) => {
   const p = E.lista.practicantes.find((x) => x.id === a.datos.practicante_id);
   return [p ? `Asignación a ${primer(p.nombre)}` : 'Asignación retirada', `${a.datos.socios.length} ${a.datos.socios.length === 1 ? 'socio' : 'socios'}`];
 };
+/** En qué está cada cosa con la agencia, dicho en una frase. */
+function estadoAgencia(l, nuevas) {
+  const L = E.lista, conf = `la lista N.º ${L.numero} del ${fechaCorta(L.generada_en || L.fecha_corte)}`;
+  if (!l.length) return html`<div class="nota f-verde estado-sync">${icono('check')}<span><b>Al día.</b> La agencia tiene todas tus gestiones. Lo confirmó ${conf}.</span></div>`;
+  if (nuevas) return html`<div class="nota f-ambar estado-sync">${icono('alerta')}<span><b>${nuevas} ${nuevas === 1 ? 'gestión sin enviar' : 'gestiones sin enviar'}.</b> Prepara el archivo y mándalo a la agencia.</span></div>`;
+  return html`<div class="nota f-azul estado-sync">${icono('reloj')}<span><b>${l.length} ${l.length === 1 ? 'gestión enviada' : 'gestiones enviadas'}, falta que la agencia confirme.</b> Se confirman solas cuando abras tu próxima lista.</span></div>`;
+}
 export function sincronizar() {
   if (!E.lista) return sinLista();
   const l = porEnviar(), nuevas = l.filter((a) => a._estado === 'pendiente').length, f = l.flatMap((a) => a.adjuntos), peso = f.reduce((n, x) => n + x.bytes, 0);
-  return html`${demo()}<header class="cab"><h1>Sincronizar</h1><p class="chico">Entrega tus gestiones y recibe tu lista de socios.</p></header>
+  const P = S.paquete;
+  return html`${demo()}<header class="cab"><h1>Sincronizar</h1><p class="chico">Manda tus gestiones a la agencia y recibe tu lista de socios.</p></header>
   <main class="contenido">
-    <section class="tarjeta"><div class="fila"><span class="cuadro f-rojo">${icono('subir')}</span><div class="crece"><h3>1. Entregar mis gestiones</h3><p class="chico gris">${l.length ? `${nuevas} sin enviar${l.length > nuevas ? `, ${l.length - nuevas} por confirmar` : ''}${f.length ? ` · ${f.length} ${f.length === 1 ? 'foto' : 'fotos'}, ${tamano(peso)}` : ''}` : 'No tienes nada pendiente'}</p></div></div>
-      ${l.slice(-6).reverse().map((a) => { const [t, d] = contarAccion(a); return html`<div class="fila chico"><b class="crece corta">${t}</b><span class="gris corta" style="max-width:52%">${d}</span></div>`; })}${l.length > 6 && html`<p class="min gris">y ${l.length - 6} más</p>`}
-      ${S.paquete ? html`<div class="nota f-verde">${icono('candado')}<span>Archivo listo: ${S.paquete.nombre} (${tamano(S.paquete.bytes.length)})</span></div>${S.paquete.compartible && html`<button class="boton principal" data-a="compartir">${icono('compartir')} Compartir archivo</button>`}<button class="boton ${S.paquete.compartible ? '' : 'principal'}" data-a="descargar">${icono('bajar')} Guardar en el celular</button>`
-        : html`<button class="boton principal" data-a="exportar" ${l.length && !S.ocupado ? '' : html`disabled`}>${icono('candado')} ${S.ocupado || 'Preparar archivo .enc'}</button>`}</section>
+    ${estadoAgencia(l, nuevas)}
+    <section class="tarjeta"><div class="fila"><span class="cuadro f-rojo">${icono('subir')}</span><div class="crece"><h3>1. Enviar mis gestiones</h3><p class="chico gris">${l.length ? `${plural(l.length, 'gestión', 'gestiones')} por confirmar${f.length ? ` · ${f.length} ${f.length === 1 ? 'foto' : 'fotos'}, ${tamano(peso)}` : ''}` : 'No tienes nada pendiente'}</p></div></div>
+      ${l.slice(-6).reverse().map((a) => { const [t, d] = contarAccion(a); return html`<div class="fila chico"><b class="crece corta">${t}</b><span class="gris corta" style="max-width:40%">${d}</span><span class="ficha ${a._estado === 'pendiente' ? 'f-ambar' : 'f-azul'}">${a._estado === 'pendiente' ? 'Sin enviar' : 'Enviada'}</span></div>`; })}${l.length > 6 && html`<p class="min gris">y ${l.length - 6} más</p>`}
+      ${P ? html`<div class="nota f-verde">${icono('candado')}<span>Archivo listo y cifrado: ${P.nombre} (${tamano(P.bytes.length)})</span></div>
+          ${P.compartible && html`<button class="boton principal" data-a="compartir">${icono('compartir')} Enviar por WhatsApp</button><p class="min gris">Elige WhatsApp y luego el chat de la agencia.</p>`}
+          <button class="boton ${P.compartible ? '' : 'principal'}" data-a="descargar">${icono('bajar')} Guardar en Descargas</button>
+          ${P.guardado && html`<div class="ayuda"><p><b>Se guardó en Descargas</b> como <b>${P.nombre}</b>.</p><p class="gris">Para mandarlo: en WhatsApp abre el chat de la agencia, toca el clip ${icono('clip')}, elige <b>Documento</b> y busca ese nombre.</p></div>`}`
+        : html`<button class="boton principal" data-a="exportar" ${l.length && !S.ocupado ? '' : html`disabled`}>${icono('candado')} ${S.ocupado || 'Preparar archivo para la agencia'}</button>`}</section>
     <section class="tarjeta"><div class="fila"><span class="cuadro f-azul">${icono('bajar')}</span><div class="crece"><h3>2. Recibir mi lista</h3><p class="chico gris">Tienes la lista N.º ${E.lista.numero}, al ${fechaCorta(E.lista.fecha_corte)}</p></div></div>
-      <label class="boton">${icono('bajar')} Abrir lista .enc<input type="file" class="solo-lector" data-archivo="lista"></label></section>
-    <div class="nota f-verde">${icono('escudo')}<span>El archivo va cifrado: solo se abre en la agencia. Tus gestiones siguen en el celular hasta que la agencia confirme que las recibió.</span></div>
+      ${abrirLista(false)}</section>
+    <details class="tarjeta como"><summary><b>¿Cómo sé que la agencia recibió mis gestiones?</b></summary>
+      <ol><li>Mandas el archivo. Tus gestiones pasan a <span class="ficha f-azul">Enviada</span></li>
+        <li>La agencia lo abre y te prepara tu lista nueva.</li>
+        <li>Abres esa lista: tus gestiones pasan a <span class="ficha f-verde">En la agencia</span> y arriba sale <b>Al día</b></li></ol>
+      <p class="chico gris">Hasta entonces tus gestiones siguen guardadas en el celular. Si el archivo se pierde, el siguiente las vuelve a llevar.</p></details>
   </main>${nav('sincronizar')}`;
 }
 
@@ -328,9 +355,13 @@ export const hojaPerfil = (guardado) => html`<h2>${E.lista?.usuario.nombre || 'M
   <button class="boton" data-a="cambiar-pin">${icono('teclado')} Cambiar PIN</button><button class="boton" data-a="bloquear">${icono('candado')} Bloquear ahora</button>
   <button class="boton peligro" data-a="borrar-todo">Borrar los datos de este celular</button><button class="enlace" data-a="cerrar">Cerrar</button>`;
 
-export const hojaBorrar = (n) => html`<h2>¿Borrar todo de este celular?</h2><p>Se borran la lista, el historial y las fotos. <b>No se puede deshacer.</b></p>
-  ${n > 0 && html`<div class="nota f-rojo">${icono('alerta')}<span>Tienes ${n} ${n === 1 ? 'registro que la agencia no ha confirmado y se perderá' : 'registros que la agencia no ha confirmado y se perderán'}.</span></div>`}
-  <button class="boton peligro" data-a="borrar-si">Sí, borrar todo</button><button class="boton principal" data-a="cerrar">No, volver</button>`;
+/** Dos frenos contra un borrado por error: dice qué se pierde y pide escribir BORRAR. */
+export const hojaBorrar = (n, demo) => html`<h2>¿Borrar todo de este celular?</h2><p>Se borran la lista, el historial, las fotos y el PIN. <b>No se puede deshacer.</b></p>
+  ${demo ? html`<div class="nota f-azul">${icono('info')}<span>Son datos de prueba: no se pierde nada real.</span></div>`
+    : n > 0 ? html`<div class="nota f-rojo">${icono('alerta')}<span>Tienes ${n} ${n === 1 ? 'registro que la agencia no ha confirmado y se perderá' : 'registros que la agencia no ha confirmado y se perderán'}. Mándalos primero desde Sincronizar.</span></div><button class="boton principal" data-a="ir-sincronizar">${icono('cambiar')} Ir a Sincronizar</button>`
+    : html`<div class="nota f-verde">${icono('check')}<span>La agencia ya tiene todas tus gestiones: no se pierde ninguna.</span></div>`}
+  <label class="campo"><span>Para confirmar, escribe <b>BORRAR</b></span><input id="confirmar-borrar" data-confirma="borrar" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></label>
+  <button class="boton peligro" data-a="borrar-si" disabled>Sí, borrar todo</button><button class="boton ${!demo && n > 0 ? '' : 'principal'}" data-a="cerrar">No, volver</button>`;
 
 export function hojaLlegar(s) {
   const d = S.aqui && s.lat != null ? `A ${distancia(metros(S.aqui, s))} hacia el ${rumbo(S.aqui, s)}` : '';
@@ -342,13 +373,18 @@ export const hojaGestion = (a) => html`<h2>${contarResultado(a.datos)}</h2><p cl
   ${a.adjuntos.map((f) => html`<img class="grande" data-foto="${f.sha256}" alt="${f.rol === 'notificacion' ? 'Notificación entregada' : 'Foto del lugar'}">`)}
   ${a.datos.tipo === 'visita' && html`<button class="boton" data-a="enviar" data-v="${a.id}">${icono('mensaje')} Enviar por WhatsApp</button>`}
   <form data-form="anular" data-v="${a.id}" style="display:grid;gap:12px"><label class="campo"><span>¿Te equivocaste? Escribe el motivo para anularla</span><input name="motivo" autocomplete="off" placeholder="Ej.: era otro socio"></label><button class="boton peligro">Anular esta gestión</button></form><button class="enlace" data-a="cerrar">Cerrar</button>`;
+export const hojaMensaje = (s, texto) => html`<h2>Mensaje a ${primer(s.nombre)}</h2><p class="gris chico">Al ${s.celular}</p>
+  <label class="campo"><span>Mensaje (puedes cambiarlo)</span><textarea id="texto-mensaje" rows="4">${texto}</textarea></label>
+  <button class="boton principal" data-a="mensaje-por" data-v="${s.codigo}" data-p="whatsapp">${icono('mensaje')} Enviar por WhatsApp</button>
+  <button class="boton" data-a="mensaje-por" data-v="${s.codigo}" data-p="sms">${icono('mensaje')} Enviar por SMS</button>
+  <p class="min gris">Al volver a la app, el registro del mensaje ya está empezado: solo toca Guardar.</p><button class="enlace" data-a="cerrar">Cerrar</button>`;
 export const hojaFoto = (sha) => html`<img class="grande" data-foto="${sha}" alt="Foto tomada"><button class="boton" data-a="cerrar">Cerrar</button>`;
 export function hojaEnviar(a, recien) {
   const n = porEnviar().length, cola = a._estado !== 'confirmada';
   return html`<h2>${recien ? 'Visita guardada' : 'Enviar por WhatsApp'}</h2>
   ${cola && html`<div class="nota f-verde">${icono('check')}<span>Está en cola para la agencia${n > 1 ? `, junto con ${n - 1} más` : ''}. Entrégala en Sincronizar, la envíes o no por WhatsApp.</span></div>`}
-  <label class="campo"><span>Mensaje (puedes cambiarlo)</span><textarea id="texto-envio" rows="8">${mensajeVisita(a, E.lista.usuario.nombre)}</textarea></label>
-  <p class="min gris">Envíalo solo a personas de Crediminka. No agregues el nombre, el celular ni la deuda del socio.</p>
+  <label class="campo"><span>Mensaje (puedes cambiarlo)</span><textarea id="texto-envio" rows="8">${mensajeVisita(a, E.lista.usuario.nombre, E.lista.aviso_con_nombre ? socio(a.datos.socio_codigo)?.nombre : null)}</textarea></label>
+  <p class="min gris">Envíalo solo a personas de Crediminka. No agregues ${E.lista.aviso_con_nombre ? '' : 'el nombre, '}el celular ni la deuda del socio.</p>
   ${S.envio?.compartible ? html`<button class="boton principal" data-a="enviar-foto" autofocus>${icono('camara')} Enviar foto y mensaje</button>
     <p class="min gris">Elige WhatsApp y luego a quién. El mensaje también queda copiado: si no sale junto a la foto, pégalo.</p>
     <button class="boton" data-a="whatsapp">${icono('mensaje')} Enviar solo el mensaje</button>`

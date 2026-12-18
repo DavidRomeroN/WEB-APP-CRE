@@ -123,7 +123,7 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <div class="marca"><svg viewBox="0 0 360 290" aria-hidden="true"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></svg><div><b>CREDIMINKA</b><small>COOPAC · Agencia Juliaca</small></div></div>
   <h1>Manual de usuario</h1>
   <p class="sub">App de campo para analistas y practicantes, y escritorio de la agencia.</p>
-  <div class="datos"><span>Actualizado el 17 de diciembre de 2026</span><span>Todas las capturas usan datos inventados</span></div>
+  <div class="datos"><span>Actualizado el 18 de diciembre de 2026</span><span>Todas las capturas usan datos inventados</span></div>
 </div></header>
 
 <main>
@@ -179,17 +179,17 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
     <div class="caja"><b>Excel del Core</b>Socios en mora</div>
     <div class="flecha">se carga en</div>
     <div class="caja"><b>Escritorio de la agencia</b>Arma una lista por analista</div>
-    <div class="flecha">lista .enc</div>
+    <div class="flecha">lista por WhatsApp</div>
     <div class="caja"><b>Celular</b>Visitas, llamadas, fotos</div>
   </div>
   <div class="flujo" role="img" aria-label="Y de vuelta: el celular entrega sus gestiones a la agencia">
     <div class="caja"><b>Celular</b>Gestiones del día</div>
-    <div class="flecha">gestiones .enc</div>
+    <div class="flecha">gestiones por WhatsApp</div>
     <div class="caja"><b>Escritorio de la agencia</b>Reportes y evidencia</div>
     <div class="flecha">lista nueva</div>
     <div class="caja"><b>Celular</b>Confirma lo recibido</div>
   </div>
-  <p>La información viaja en archivos <b>.enc</b>, que van cifrados: solo los abren el celular y la agencia a los que pertenecen. Por eso se pueden pasar por WhatsApp, cable USB o correo sin riesgo. Ningún dato de socios pasa por internet ni por un servidor externo.</p>
+  <p>La información viaja en archivos cifrados que terminan en <b>.txt</b> y empiezan con <b>Crediminka_lista</b> o <b>Crediminka_gestiones</b>. Solo los abren el celular y la agencia a los que pertenecen: si alguien los abre como texto, ve letras sin sentido. Por eso se pueden mandar por WhatsApp sin riesgo. Ningún dato de socios pasa por un servidor nuestro ni queda en internet en claro.</p>
 </section>
 
 <!-- ======================================================= CAMPO -->
@@ -238,10 +238,16 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <p>Para <b>cambiar el PIN</b>: toca tus iniciales en la pantalla Hoy → <b>Cambiar PIN</b> → escribe el actual → escribe el nuevo dos veces.</p>
 
   <h3 id="lista">Recibir la lista de socios</h3>
-  <p>La agencia te entrega un archivo con los socios que te tocan, llamado <code>LISTA_Tu-Nombre_N1_fecha.enc</code>. Te lo pasa por WhatsApp, cable o correo. Guárdalo en el celular y ábrelo en la app.</p>
+  <p>La agencia te manda por WhatsApp un archivo con los socios que te tocan, llamado <code>Crediminka_lista_Tu-Nombre_N1_fecha.txt</code>. No hace falta saber dónde se guardó: se abre directo desde WhatsApp.</p>
+  <ol class="pasos">
+    <li><span>En WhatsApp, abre el chat de la agencia y <b>mantén presionado</b> el archivo.</span></li>
+    <li><span>Toca <b>Compartir</b> (el ícono de tres puntos unidos) y elige <b>Crediminka</b>.</span></li>
+    <li><span>La app se abre, pide tu PIN y carga la lista sola.</span></li>
+  </ol>
   <figure class="fig movil" id="fig-c-sin-lista"><div class="marco-img"><img src="img/c-sin-lista.webp" alt="Recibir la primera lista" width="390" height="844" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Recibir la primera lista</p><ol class="marcas"><li><span class="n">1</span><span><b>Mi perfil.</b> Cambiar PIN, bloquear o borrar los datos.</span></li><li><span class="n">2</span><span><b>Abrir lista .enc.</b> Elige el archivo LISTA_…enc que te pasó la agencia (por WhatsApp, cable o correo).</span></li></ol></figcaption></figure>
-  <p>Las listas siguientes se abren desde <a href="#sincronizar">Sincronizar</a>, con el botón <b>Abrir lista .enc</b>.</p>
+  <figcaption><p class="titulo-fig">Recibir la primera lista</p><ol class="marcas"><li><span class="n">1</span><span><b>Mi perfil.</b> Cambiar PIN, bloquear o borrar los datos.</span></li><li><span class="n">2</span><span><b>Si llegó por WhatsApp.</b> Lo más fácil: en WhatsApp mantén presionado el archivo, toca Compartir y elige Crediminka. La app se abre y la carga sola.</span></li><li><span class="n">3</span><span><b>Buscar el archivo.</b> Si Crediminka no aparece al compartir: busca el archivo «Crediminka_lista…» en Descargas o en WhatsApp Documents.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p><b>Si Crediminka no aparece al compartir</b> (la app no está instalada, o es un iPhone): toca <b>Buscar el archivo</b> en la app y elige el que empieza con <b>Crediminka_lista</b>. En Android está en <b>Descargas</b> o en <b>WhatsApp Documents</b>; en iPhone, primero en WhatsApp toca el archivo → Compartir → <b>Guardar en Archivos</b>.</p>
+  <p>Las listas siguientes llegan igual. También se pueden abrir desde <a href="#sincronizar">Sincronizar</a>.</p></div>
 
   <h3 id="hoy">La pantalla Hoy</h3>
   <p>Es la pantalla principal: tus socios del día, ordenados de más a menos urgente.</p>
@@ -266,23 +272,31 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <h3 id="ficha">Ficha del socio</h3>
   <p>Toca un socio en Hoy o en Ruta para ver todo sobre él.</p>
   <figure class="fig movil" id="fig-c-ficha"><div class="marco-img"><img src="img/c-ficha.webp" alt="Ficha del socio" width="390" height="844" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Ficha del socio</p><ol class="marcas"><li><span class="n">1</span><span><b>Atrás.</b> Vuelve a la lista.</span></li><li><span class="n">2</span><span><b>Estado y mora.</b> Estado del crédito y días de mora de hoy.</span></li><li><span class="n">3</span><span><b>Qué toca.</b> La gestión que corresponde según los días de mora. La barra marca en qué tramo está.</span></li><li><span class="n">4</span><span><b>Deuda.</b> Saldo vencido, cuotas vencidas y último pago.</span></li><li><span class="n">5</span><span><b>Llamar.</b> Abre el teléfono con su número. Al volver a la app, el registro de la llamada ya está empezado.</span></li><li><span class="n">6</span><span><b>Mensaje.</b> Abre los SMS con un texto de cobranza ya escrito.</span></li><li><span class="n">7</span><span><b>Cómo llegar.</b> Abre la app de mapas en su domicilio, si ya hay un punto guardado.</span></li><li><span class="n">8</span><span><b>Dirección.</b> Dirección, referencia y si ya tiene ubicación guardada.</span></li><li><span class="n">9</span><span><b>Historial.</b> Todas las gestiones anteriores con este socio, tuyas y de la agencia.</span></li><li><span class="n">10</span><span><b>Registrar.</b> Empieza a registrar la gestión que toca.</span></li></ol></figcaption></figure>
+  <figcaption><p class="titulo-fig">Ficha del socio</p><ol class="marcas"><li><span class="n">1</span><span><b>Atrás.</b> Vuelve a la lista.</span></li><li><span class="n">2</span><span><b>Estado y mora.</b> Estado del crédito y días de mora de hoy.</span></li><li><span class="n">3</span><span><b>Qué toca.</b> La gestión que corresponde según los días de mora. La barra marca en qué tramo está.</span></li><li><span class="n">4</span><span><b>Deuda.</b> Saldo vencido, cuotas vencidas y último pago.</span></li><li><span class="n">5</span><span><b>Llamar.</b> Abre el teléfono con su número. Al volver a la app, el registro de la llamada ya está empezado.</span></li><li><span class="n">6</span><span><b>Mensaje.</b> Le escribes al socio por WhatsApp o por SMS, con un texto ya escrito.</span></li><li><span class="n">7</span><span><b>Cómo llegar.</b> Abre la app de mapas en su domicilio, si ya hay un punto guardado.</span></li><li><span class="n">8</span><span><b>Dirección.</b> Dirección, referencia y si ya tiene ubicación guardada.</span></li><li><span class="n">9</span><span><b>Historial.</b> Todas las gestiones anteriores con este socio, tuyas y de la agencia.</span></li><li><span class="n">10</span><span><b>Registrar.</b> Empieza a registrar la gestión que toca.</span></li></ol></figcaption></figure>
   <figure class="fig movil" id="fig-c-llegar"><div class="marco-img"><img src="img/c-llegar.webp" alt="Cómo llegar" width="390" height="867" loading="lazy"></div>
   <figcaption><p class="titulo-fig">Cómo llegar</p><ol class="marcas"><li><span class="n">1</span><span><b>Distancia.</b> A cuántos metros está y en qué dirección, en línea recta.</span></li><li><span class="n">2</span><span><b>Abrir en la app de mapas.</b> Abre Google Maps u otra app en ese punto. Solo se le pasa el punto, sin nombre ni deuda.</span></li></ol></figcaption></figure>
-  <div class="nota consejo"><p><b>Mensaje</b> abre los SMS con este texto ya escrito: «Buen día, le saluda (tu nombre) de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.» Al volver a la app, el registro del mensaje ya está empezado.</p></div>
+  <h4>Mandarle un mensaje al socio</h4>
+  <p>El botón <b>Mensaje</b> de la ficha te deja escribirle por <b>WhatsApp</b> o por <b>SMS</b>, con el texto ya escrito.</p>
+  <figure class="fig movil" id="fig-c-mensaje"><div class="marco-img"><img src="img/c-mensaje.webp" alt="Mensaje al socio" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Mensaje al socio</p><ol class="marcas"><li><span class="n">1</span><span><b>Mensaje.</b> Ya viene escrito, sin montos ni la palabra deuda, por si otra persona ve su celular. Puedes cambiarlo.</span></li><li><span class="n">2</span><span><b>Enviar por WhatsApp.</b> Abre WhatsApp en el chat del socio con el mensaje listo; solo toca enviar.</span></li><li><span class="n">3</span><span><b>Enviar por SMS.</b> Si el socio no usa WhatsApp.</span></li></ol></figcaption></figure>
+  <p>Al volver a la app, el registro del mensaje ya está empezado y marcado con el canal que usaste: solo toca <b>Guardar gestión</b>.</p>
 
   <h3 id="registrar">Registrar una gestión</h3>
   <p>En la ficha del socio toca el botón rojo de abajo (<b>Registrar visita</b>, <b>Registrar llamada</b>…). Una visita tiene tres pasos; la app solo pide lo que corresponde a lo que vas respondiendo.</p>
   <h4>Paso 1: quién atendió</h4>
-  <figure class="fig movil" id="fig-c-reg-1"><div class="marco-img"><img src="img/c-reg-1.webp" alt="Registrar: quién atendió" width="390" height="957" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Registrar: quién atendió</p><ol class="marcas"><li><span class="n">1</span><span><b>Descartar.</b> Borra lo llenado y las fotos de esta gestión.</span></li><li><span class="n">2</span><span><b>Tipo.</b> Visita, llamada o mensaje. Puedes cambiarlo aquí.</span></li><li><span class="n">3</span><span><b>Pasos.</b> En qué paso vas. Cambian según lo que respondas.</span></li><li><span class="n">4</span><span><b>Socio titular.</b> Hablaste con el socio en persona.</span></li><li><span class="n">5</span><span><b>Tercero.</b> Atendió un familiar, vecino u otra persona.</span></li><li><span class="n">6</span><span><b>Nadie.</b> No había nadie o no contestó.</span></li><li><span class="n">7</span><span><b>Datos del tercero.</b> Su nombre si lo dio y su relación con el socio.</span></li><li><span class="n">8</span><span><b>Qué informó.</b> Lo que dijo del socio. Es obligatorio cuando no atendió el titular.</span></li><li><span class="n">9</span><span><b>Siguiente.</b> Pasa al siguiente paso. Si falta algo, la app lo marca en rojo.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-reg-1"><div class="marco-img"><img src="img/c-reg-1.webp" alt="Registrar: quién atendió" width="390" height="1148" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Registrar: quién atendió</p><ol class="marcas"><li><span class="n">1</span><span><b>Descartar.</b> Borra lo llenado y las fotos de esta gestión.</span></li><li><span class="n">2</span><span><b>Tipo.</b> Visita, llamada o mensaje. Puedes cambiarlo aquí.</span></li><li><span class="n">3</span><span><b>Pasos.</b> En qué paso vas. Cambian según lo que respondas.</span></li><li><span class="n">4</span><span><b>Socio titular.</b> Hablaste con el socio en persona.</span></li><li><span class="n">5</span><span><b>Tercero.</b> Atendió un familiar, vecino u otra persona.</span></li><li><span class="n">6</span><span><b>Nadie.</b> No había nadie o no contestó.</span></li><li><span class="n">7</span><span><b>Datos del tercero.</b> Su nombre si lo dio y su relación con el socio.</span></li><li><span class="n">8</span><span><b>Qué informó.</b> Lo que dijo del socio. Es obligatorio cuando no atendió el titular. Las frases de abajo se tocan en vez de escribirlas.</span></li><li><span class="n">9</span><span><b>Siguiente.</b> Pasa al siguiente paso. Si falta algo, la app lo marca en rojo.</span></li></ol></figcaption></figure>
   <h4>Paso 2: resultado</h4>
-  <p>Este paso no aparece si no atendió nadie.</p>
-  <figure class="fig movil" id="fig-c-reg-2"><div class="marco-img"><img src="img/c-reg-2.webp" alt="Registrar: resultado" width="390" height="1145" loading="lazy"></div>
+  <p>Este paso no aparece si no atendió nadie. Si atendió un <b>tercero</b> (un familiar o vecino), casi siempre solo te da información: que no está, que viajó, que trabaja fuera. Para eso está la primera opción, <b>Solo dio información</b>:</p>
+  <figure class="fig movil" id="fig-c-reg-2-tercero"><div class="marco-img"><img src="img/c-reg-2-tercero.webp" alt="Registrar: resultado con un tercero" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Registrar: resultado con un tercero</p><ol class="marcas"><li><span class="n">1</span><span><b>Solo dio información.</b> Lo más común con un tercero: le dejaste el recado y no se acordó nada. Lo que contó ya quedó en el paso 1.</span></li><li><span class="n">2</span><span><b>Si se llegó a algo.</b> Un tercero también puede pagar, comprometerse o negarse: elige lo que pasó.</span></li></ol></figcaption></figure>
+  <p>Si se llegó a algo, con el socio o con el tercero, elige el resultado:</p>
+  <figure class="fig movil" id="fig-c-reg-2"><div class="marco-img"><img src="img/c-reg-2.webp" alt="Registrar: resultado" width="390" height="1257" loading="lazy"></div>
   <figcaption><p class="titulo-fig">Registrar: resultado</p><ol class="marcas"><li><span class="n">1</span><span><b>Resultado.</b> Pago en campo, compromiso de pago, reestructuración u hostil.</span></li><li><span class="n">2</span><span><b>Sin acuerdo.</b> Conversaron pero no quedó en nada. Se pide el motivo.</span></li><li><span class="n">3</span><span><b>Monto.</b> Cuánto pagará (o cuánto pagó, si fue pago en campo).</span></li><li><span class="n">4</span><span><b>Fecha rápida.</b> Mañana, el viernes, el lunes o en 15 días.</span></li><li><span class="n">5</span><span><b>Otra fecha.</b> Para elegir cualquier otro día.</span></li><li><span class="n">6</span><span><b>Quién se compromete.</b> Solo si atendió un tercero: el socio o esa persona.</span></li><li><span class="n">7</span><span><b>Nota.</b> Cualquier detalle útil. Opcional, salvo en «Sin acuerdo».</span></li><li><span class="n">8</span><span><b>Siguiente.</b> Pasa a la evidencia.</span></li></ol></figcaption></figure>
   <table>
     <thead><tr><th>Resultado</th><th>Cuándo se usa</th><th>Qué pide</th></tr></thead>
     <tbody>
+      <tr><td><b>Solo dio información</b></td><td>Atendió un tercero y solo contó algo del socio; le dejaste el recado.</td><td>Nada más: lo que dijo ya quedó en el paso 1. Solo aparece cuando atendió un tercero.</td></tr>
       <tr><td><b>Pago en campo</b></td><td>El socio te pagó en el momento.</td><td>Monto y número de recibo si diste uno. El pago vale cuando caja lo registra en el Core.</td></tr>
       <tr><td><b>Compromiso de pago</b></td><td>Promete pagar en una fecha.</td><td>Monto, fecha y, si atendió un tercero, quién se compromete.</td></tr>
       <tr><td><b>Reestructuración</b></td><td>Pide cambiar las condiciones del crédito.</td><td>Refinanciamiento o reprogramación.</td></tr>
@@ -309,16 +323,16 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <h3 id="whatsapp">Avisar por WhatsApp</h3>
   <p>Al guardar una visita, la app ofrece enviar un aviso con la foto. Es opcional: la visita ya quedó guardada y se entregará a la agencia de todas formas.</p>
   <figure class="fig movil" id="fig-c-enviar"><div class="marco-img"><img src="img/c-enviar.webp" alt="Visita guardada: enviar por WhatsApp" width="390" height="930" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Visita guardada: enviar por WhatsApp</p><ol class="marcas"><li><span class="n">1</span><span><b>En cola.</b> La visita ya está guardada y se entregará a la agencia. Enviarla por WhatsApp es solo un aviso.</span></li><li><span class="n">2</span><span><b>Mensaje.</b> Se llena solo. Lleva el código del socio, no su nombre. Puedes cambiarlo.</span></li><li><span class="n">3</span><span><b>Enviar foto y mensaje.</b> Abre el menú de compartir: elige WhatsApp y luego a quién. El mensaje también queda copiado por si hay que pegarlo.</span></li><li><span class="n">4</span><span><b>Enviar solo el mensaje.</b> Abre WhatsApp directo con el texto, sin foto.</span></li><li><span class="n">5</span><span><b>Ahora no.</b> Cierra sin enviar. Se puede enviar después desde el historial.</span></li></ol></figcaption></figure>
+  <figcaption><p class="titulo-fig">Visita guardada: enviar por WhatsApp</p><ol class="marcas"><li><span class="n">1</span><span><b>En cola.</b> La visita ya está guardada y se entregará a la agencia. Enviarla por WhatsApp es solo un aviso.</span></li><li><span class="n">2</span><span><b>Mensaje.</b> Se llena solo. Lleva el código del socio; el nombre solo si la agencia lo activó. Puedes cambiarlo.</span></li><li><span class="n">3</span><span><b>Enviar foto y mensaje.</b> Abre el menú de compartir: elige WhatsApp y luego a quién. El mensaje también queda copiado por si hay que pegarlo.</span></li><li><span class="n">4</span><span><b>Enviar solo el mensaje.</b> Abre WhatsApp directo con el texto, sin foto.</span></li><li><span class="n">5</span><span><b>Ahora no.</b> Cierra sin enviar. Se puede enviar después desde el historial.</span></li></ol></figcaption></figure>
   <ol class="pasos">
     <li><span>Toca <b>Enviar foto y mensaje</b>.</span></li>
     <li><span>En el menú que se abre, elige <b>WhatsApp</b>.</span></li>
     <li><span>Elige el contacto o grupo y envía. Si no tienes señal, WhatsApp lo envía solo cuando vuelva.</span></li>
     <li><span>Si el texto no aparece junto a la foto, mantén presionado el cuadro de mensaje y toca <b>Pegar</b>: la app ya lo había copiado.</span></li>
   </ol>
-  <div class="nota peligro"><p>El mensaje lleva el <b>código</b> del socio, no su nombre, ni su celular, ni su deuda. No los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
+  <div class="nota peligro"><p>El aviso lleva el <b>código</b> del socio. El <b>nombre</b> va solo si la agencia lo activó en <a href="#ajustes">Copia y ajustes</a>. Nunca lleva su celular ni su deuda: no los agregues. Envíalo solo a personas de Crediminka. La foto de la notificación no se ofrece para enviar, porque muestra el nombre y la deuda.</p></div>
   <h4>Ver, reenviar o anular una gestión</h4>
-  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Por enviar</b>, <b>Enviada, sin confirmar</b> o <b>En la agencia</b>.</p>
+  <p>En el historial de la ficha, tus gestiones tienen el botón <b>Ver o anular</b>. Al lado aparece su estado: <b>Sin enviar</b>, <b>Enviada</b> (falta que la agencia confirme) o <b>En la agencia</b>.</p>
   <figure class="fig movil" id="fig-c-ver-gestion"><div class="marco-img"><img src="img/c-ver-gestion.webp" alt="Ver o anular una gestión" width="390" height="1240" loading="lazy"></div>
   <figcaption><p class="titulo-fig">Ver o anular una gestión</p><ol class="marcas"><li><span class="n">1</span><span><b>Fotos.</b> Las fotos que guardaste.</span></li><li><span class="n">2</span><span><b>Enviar por WhatsApp.</b> Para avisar más tarde.</span></li><li><span class="n">3</span><span><b>Motivo.</b> Si te equivocaste, escribe por qué.</span></li><li><span class="n">4</span><span><b>Anular.</b> La deja sin efecto. No se borra: la agencia ve que se anuló y el motivo.</span></li><li><span class="n">5</span><span><b>Cerrar.</b> Vuelve a la ficha.</span></li></ol></figcaption></figure>
 
@@ -334,24 +348,52 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <div class="nota consejo"><p>El practicante recibe los socios asignados en su próxima lista. Para eso, el titular tiene que entregar antes su archivo en la agencia, porque ahí viajan las asignaciones.</p></div>
 
   <h3 id="sincronizar">Sincronizar</h3>
-  <p>Al terminar el día, o cuando pase por la agencia, el analista entrega sus gestiones y recibe la lista nueva.</p>
+  <p>Al terminar el día, el analista manda sus gestiones a la agencia por WhatsApp y recibe la lista nueva. Arriba, una frase dice siempre en qué está:</p>
+  <table>
+    <thead><tr><th>Arriba dice</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="color" style="background:#b07800"></span><b>N gestiones sin enviar</b></td><td>Hay gestiones que todavía no salieron del celular. Prepara el archivo y mándalo.</td></tr>
+      <tr><td><span class="color" style="background:#2563eb"></span><b>Enviadas, falta que la agencia confirme</b></td><td>Ya mandaste el archivo. Se confirman solas cuando abras tu próxima lista.</td></tr>
+      <tr><td><span class="color" style="background:#0b7d3c"></span><b>Al día</b></td><td>La agencia tiene todas tus gestiones.</td></tr>
+    </tbody>
+  </table>
   <figure class="fig movil" id="fig-c-sincronizar"><div class="marco-img"><img src="img/c-sincronizar.webp" alt="Sincronizar" width="390" height="844" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Sincronizar</p><ol class="marcas"><li><span class="n">1</span><span><b>Entregar mis gestiones.</b> Cuántas tienes sin enviar y por confirmar, y cuántas fotos.</span></li><li><span class="n">2</span><span><b>Preparar archivo .enc.</b> Junta todo en un archivo cifrado para la agencia.</span></li><li><span class="n">3</span><span><b>Recibir mi lista.</b> Qué lista tienes ahora.</span></li><li><span class="n">4</span><span><b>Abrir lista .enc.</b> Carga la lista nueva que te da la agencia.</span></li><li><span class="n">5</span><span><b>Pendientes.</b> El número amarillo dice cuántas gestiones faltan entregar.</span></li></ol></figcaption></figure>
-  <figure class="fig movil" id="fig-c-sincronizar-listo"><div class="marco-img"><img src="img/c-sincronizar-listo.webp" alt="Archivo listo para la agencia" width="390" height="844" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Archivo listo para la agencia</p><ol class="marcas"><li><span class="n">1</span><span><b>Archivo listo.</b> Nombre y tamaño del archivo cifrado.</span></li><li><span class="n">2</span><span><b>Compartir archivo.</b> Envíalo a la agencia por WhatsApp, correo o Bluetooth. Va cifrado: nadie más lo puede abrir.</span></li><li><span class="n">3</span><span><b>Guardar en el celular.</b> Lo deja en Descargas para pasarlo por cable.</span></li></ol></figcaption></figure>
-  <p>Las gestiones <b>siguen en el celular</b> hasta que la agencia confirma que las recibió. Esa confirmación llega con la lista siguiente:</p>
+  <figcaption><p class="titulo-fig">Sincronizar</p><ol class="marcas"><li><span class="n">1</span><span><b>Cómo estás con la agencia.</b> En una frase: sin enviar (ámbar), enviadas esperando confirmación (azul) o al día (verde).</span></li><li><span class="n">2</span><span><b>Enviar mis gestiones.</b> Cada gestión con su estado: «Sin enviar» o «Enviada».</span></li><li><span class="n">3</span><span><b>Preparar archivo.</b> Junta todo en un archivo cifrado para la agencia.</span></li><li><span class="n">4</span><span><b>Recibir mi lista.</b> Qué lista tienes ahora y cómo abrir la nueva que te mande la agencia.</span></li><li><span class="n">5</span><span><b>¿Cómo sé que llegó?.</b> Toca para ver los 3 pasos de la confirmación.</span></li><li><span class="n">6</span><span><b>Pendientes.</b> El número amarillo dice cuántas gestiones faltan enviar.</span></li></ol></figcaption></figure>
+  <h4>Mandar las gestiones</h4>
+  <ol class="pasos">
+    <li><span>Toca <b>Preparar archivo para la agencia</b>.</span></li>
+    <li><span>Toca <b>Enviar por WhatsApp</b>, elige WhatsApp y el chat de la agencia. No hace falta buscar el archivo: va directo.</span></li>
+  </ol>
+  <figure class="fig movil" id="fig-c-sincronizar-listo"><div class="marco-img"><img src="img/c-sincronizar-listo.webp" alt="Archivo listo para la agencia" width="390" height="1007" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Archivo listo para la agencia</p><ol class="marcas"><li><span class="n">1</span><span><b>Archivo listo.</b> Nombre y tamaño del archivo cifrado.</span></li><li><span class="n">2</span><span><b>Enviar por WhatsApp.</b> Abre el menú de compartir: elige WhatsApp y el chat de la agencia. Va cifrado: nadie más lo puede abrir.</span></li><li><span class="n">3</span><span><b>Guardar en Descargas.</b> Si prefieres mandarlo después o por cable.</span></li></ol></figcaption></figure>
+  <p>Si prefieres <b>Guardar en Descargas</b>, la app te dice el nombre exacto del archivo. Para mandarlo después: en WhatsApp, abre el chat de la agencia → clip → <b>Documento</b> → busca ese nombre.</p>
+  <figure class="fig movil" id="fig-c-guardado"><div class="marco-img"><img src="img/c-guardado.webp" alt="Archivo enviado: falta que la agencia confirme" width="390" height="1394" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Archivo enviado: falta que la agencia confirme</p><ol class="marcas"><li><span class="n">1</span><span><b>Esperando confirmación.</b> Tus gestiones ya salieron. La agencia las confirma con tu próxima lista.</span></li><li><span class="n">2</span><span><b>Enviada.</b> Cada gestión dice si está «Sin enviar», «Enviada» o «En la agencia».</span></li><li><span class="n">3</span><span><b>Dónde quedó.</b> El nombre exacto del archivo y cómo adjuntarlo en WhatsApp (clip → Documento).</span></li><li><span class="n">4</span><span><b>Cómo se confirma.</b> Mandas el archivo; la agencia lo recibe y te manda tu lista nueva; al abrirla, tus gestiones pasan a «En la agencia».</span></li></ol></figcaption></figure>
+  <h4>¿Cómo sé que la agencia recibió mis gestiones?</h4>
+  <ol class="pasos">
+    <li><span>Mandas el archivo: tus gestiones dicen <b>Enviada</b>.</span></li>
+    <li><span>La agencia lo abre. En su pantalla aparece que falta mandarte tu lista nueva, y te la manda.</span></li>
+    <li><span>Abres esa lista: tus gestiones pasan a <b>En la agencia</b> y arriba sale <b>Al día</b>.</span></li>
+  </ol>
+  <p>Hasta entonces las gestiones <b>siguen guardadas en el celular</b>. Así se ve cuando llega la confirmación:</p>
   <figure class="fig movil" id="fig-c-confirmado"><div class="marco-img"><img src="img/c-confirmado.webp" alt="La agencia confirmó lo recibido" width="390" height="844" loading="lazy"></div>
   <figcaption><p class="titulo-fig">La agencia confirmó lo recibido</p><ol class="marcas"><li><span class="n">1</span><span><b>Confirmación.</b> Al abrir la lista nueva, el celular sabe qué gestiones ya están en la agencia y libera sus fotos.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-al-dia"><div class="marco-img"><img src="img/c-al-dia.webp" alt="Al día con la agencia" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Al día con la agencia</p><ol class="marcas"><li><span class="n">1</span><span><b>Al día.</b> La agencia tiene todas tus gestiones, y dice con qué lista lo confirmó.</span></li><li><span class="n">2</span><span><b>Nada pendiente.</b> No queda ninguna gestión por enviar ni por confirmar.</span></li></ol></figcaption></figure>
   <div class="nota cuidado"><p>Si preparas el archivo y luego registras más gestiones, prepara otro. Cada archivo lleva todo lo que la agencia aún no confirmó, así que no se pierde nada aunque un archivo se repita o se extravíe.</p></div>
 
   <h3 id="perfil">Mi perfil</h3>
   <p>Toca tus iniciales, arriba a la izquierda de la pantalla Hoy.</p>
   <figure class="fig movil" id="fig-c-perfil"><div class="marco-img"><img src="img/c-perfil.webp" alt="Mi perfil" width="390" height="1687" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Mi perfil</p><ol class="marcas"><li><span class="n">1</span><span><b>Datos.</b> Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.</span></li><li><span class="n">2</span><span><b>Cambiar PIN.</b> Pide el PIN actual y luego el nuevo.</span></li><li><span class="n">3</span><span><b>Bloquear ahora.</b> Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.</span></li><li><span class="n">4</span><span><b>Borrar los datos.</b> Solo si dejas de usar este celular. Avisa si hay gestiones sin entregar.</span></li></ol></figcaption></figure>
-  <figure class="fig movil" id="fig-c-borrar"><div class="marco-img"><img src="img/c-borrar.webp" alt="Borrar los datos del celular" width="390" height="1687" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Borrar los datos del celular</p><ol class="marcas"><li><span class="n">1</span><span><b>Aviso.</b> Cuántos registros se perderían porque la agencia aún no los confirmó.</span></li><li><span class="n">2</span><span><b>Sí, borrar todo.</b> Borra la lista, el historial y las fotos. No se puede deshacer.</span></li><li><span class="n">3</span><span><b>No, volver.</b> Cierra sin borrar.</span></li></ol></figcaption></figure>
+  <figcaption><p class="titulo-fig">Mi perfil</p><ol class="marcas"><li><span class="n">1</span><span><b>Datos.</b> Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.</span></li><li><span class="n">2</span><span><b>Cambiar PIN.</b> Pide el PIN actual y luego el nuevo.</span></li><li><span class="n">3</span><span><b>Bloquear ahora.</b> Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.</span></li><li><span class="n">4</span><span><b>Borrar los datos.</b> Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR.</span></li></ol></figcaption></figure>
+  <h4>Borrar los datos del celular</h4>
+  <p>Solo cuando dejas de usar ese celular. La app tiene dos frenos contra un borrado por error: te dice qué se perdería y pide escribir la palabra <b>BORRAR</b>. Sin esa palabra, el botón rojo no funciona.</p>
+  <figure class="fig movil" id="fig-c-borrar"><div class="marco-img"><img src="img/c-borrar.webp" alt="Borrar los datos del celular" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Borrar los datos del celular</p><ol class="marcas"><li><span class="n">1</span><span><b>Qué se perdería.</b> Cuántos registros se perderían porque la agencia aún no los confirmó. Si la agencia ya tiene todo, lo dice en verde.</span></li><li><span class="n">2</span><span><b>Ir a Sincronizar.</b> Para mandar primero lo pendiente.</span></li><li><span class="n">3</span><span><b>Escribe BORRAR.</b> Un freno contra el error: sin escribir la palabra, el botón rojo no funciona.</span></li><li><span class="n">4</span><span><b>Sí, borrar todo.</b> Se activa solo al escribir BORRAR. Borra la lista, el historial, las fotos y el PIN. No se puede deshacer.</span></li><li><span class="n">5</span><span><b>No, volver.</b> Cierra sin borrar.</span></li></ol></figcaption></figure>
 
   <h3 id="problemas-campo">Problemas frecuentes</h3>
+  <div class="problema"><b>Al compartir desde WhatsApp no aparece Crediminka</b><p>La app tiene que estar <a href="#instalar">instalada</a> (con su ícono en la pantalla). Si aun así no sale, o es un iPhone, usa <b>Buscar el archivo</b>.</p></div>
+  <div class="problema"><b>«Este archivo no es de Crediminka»</b><p>Elegiste otro archivo. El correcto empieza con <b>Crediminka_lista</b>.</p></div>
   <div class="problema"><b>«Esa lista es para otro celular»</b><p>El archivo es de otra persona, o tu celular se volvió a vincular. Pide tu lista en la agencia.</p></div>
   <div class="problema"><b>«Esa lista ya está cargada» o «es más antigua»</b><p>Ya abriste ese archivo o uno más nuevo. No hay que hacer nada.</p></div>
   <div class="problema"><b>La banda de arriba dice «Tu lista es del…: pide una nueva»</b><p>La lista ya tiene días. Pide una nueva para no visitar a quien ya pagó.</p></div>
@@ -402,11 +444,22 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <figcaption><p class="titulo-fig">Visitas grupales</p><ol class="marcas"><li><span class="n">1</span><span><b>Fecha.</b> Día de la visita.</span></li><li><span class="n">2</span><span><b>Hora.</b> Hora de encuentro.</span></li><li><span class="n">3</span><span><b>Lugar.</b> Dónde se reúnen.</span></li><li><span class="n">4</span><span><b>Equipo.</b> Un titular con sus practicantes, o todos.</span></li><li><span class="n">5</span><span><b>Programar.</b> La visita llega a los celulares con la próxima lista.</span></li><li><span class="n">6</span><span><b>Quitar.</b> Borra una visita programada.</span></li></ol></figcaption></figure>
 
   <h3 id="entregar">Entregar y recibir</h3>
-  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. Así cada lista nueva confirma al celular lo que ya llegó.</p>
+  <p>Es la pantalla del día a día. El orden importa: <b>primero recibir</b> las gestiones y <b>después crear</b> las listas. La lista nueva es la que le confirma al celular lo que ya llegó.</p>
+  <h4>Mandar la lista a un analista</h4>
   <figure class="fig pc" id="fig-a-inicio"><div class="marco-img"><img src="img/a-inicio.webp" alt="Entregar y recibir" width="1280" height="820" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Entregar y recibir</p><ol class="marcas"><li><span class="n">1</span><span><b>Recibir gestiones.</b> Haz clic o arrastra aquí los archivos .enc que traen los analistas. Puedes soltar varios a la vez.</span></li><li><span class="n">2</span><span><b>Crear todas.</b> Crea de una vez la lista de cada analista activo. Quedan en la carpeta Descargas.</span></li><li><span class="n">3</span><span><b>Cada analista.</b> Cuántos socios le tocan y el número de su última lista.</span></li><li><span class="n">4</span><span><b>Crear lista .enc.</b> Crea solo la lista de esa persona.</span></li></ol></figcaption></figure>
-  <figure class="fig pc" id="fig-a-recibido"><div class="marco-img"><img src="img/a-recibido.webp" alt="Gestiones recibidas" width="1280" height="820" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Gestiones recibidas</p><ol class="marcas"><li><span class="n">1</span><span><b>Resultado.</b> Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué.</span></li></ol></figcaption></figure>
+  <figcaption><p class="titulo-fig">Entregar y recibir</p><ol class="marcas"><li><span class="n">1</span><span><b>Recibir gestiones.</b> Haz clic o arrastra aquí los archivos que mandaron los analistas por WhatsApp (empiezan con «Crediminka_gestiones»). Puedes soltar varios a la vez.</span></li><li><span class="n">2</span><span><b>Crear todas.</b> Crea de una vez la lista de cada analista activo. Quedan en la carpeta Descargas.</span></li><li><span class="n">3</span><span><b>Cada analista.</b> Cuántos socios le tocan y el número de su última lista.</span></li><li><span class="n">4</span><span><b>Crear lista.</b> Crea solo la lista de esa persona.</span></li></ol></figcaption></figure>
+  <ol class="pasos">
+    <li><span>Toca <b>Crear lista</b> en la fila del analista. Se descarga un archivo <code>Crediminka_lista_Nombre_N…txt</code>.</span></li>
+    <li><span>Abre WhatsApp Web o WhatsApp de escritorio, entra al chat del analista, toca el clip → <b>Documento</b> y elige ese archivo de Descargas.</span></li>
+    <li><span>En su celular, el analista lo abre con <b>Compartir → Crediminka</b>.</span></li>
+  </ol>
+  <figure class="fig pc" id="fig-a-lista-creada"><div class="marco-img"><img src="img/a-lista-creada.webp" alt="Lista creada: mandarla por WhatsApp" width="1280" height="831" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Lista creada: mandarla por WhatsApp</p><ol class="marcas"><li><span class="n">1</span><span><b>Archivo creado.</b> El nombre del archivo que quedó en Descargas, y cómo mandarlo por WhatsApp al celular del analista.</span></li><li><span class="n">2</span><span><b>Última lista.</b> Ahora dice el número de la lista que se le creó. Cuando ya le recibiste gestiones, aquí avisa si le falta su lista nueva.</span></li></ol></figcaption></figure>
+  <h4>Recibir las gestiones</h4>
+  <p>Los analistas mandan por WhatsApp un archivo que empieza con <code>Crediminka_gestiones</code>. Descárgalo de WhatsApp en la PC (queda en Descargas) y suéltalo en el recuadro <b>1. Recibir gestiones</b>.</p>
+  <figure class="fig pc" id="fig-a-recibido"><div class="marco-img"><img src="img/a-recibido.webp" alt="Gestiones recibidas" width="1280" height="916" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Gestiones recibidas</p><ol class="marcas"><li><span class="n">1</span><span><b>Resultado.</b> Verde: todo llegó. Ámbar: llegó pero hay algo que revisar (registros que faltan, hora del celular adelantada). Rojo: el archivo no se aceptó y dice por qué.</span></li><li><span class="n">2</span><span><b>Falta su lista.</b> El celular aún no sabe que sus gestiones llegaron. Se entera con la lista nueva.</span></li><li><span class="n">3</span><span><b>Crear lista.</b> Se resalta en rojo para quien la necesita.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p><b>Cómo saben el celular y la agencia que están sincronizados.</b> Al recibir, cada analista muestra en ámbar «Recibiste sus gestiones… Mándale su lista nueva». Cuando se la creas, pasa a verde: <b>Su lista ya confirma todo lo recibido</b>. Y el celular, al abrir esa lista, dice <b>Al día</b>.</p></div>
   <table>
     <thead><tr><th>Si el aviso dice</th><th>Qué hacer</th></tr></thead>
     <tbody>
@@ -425,8 +478,9 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <figcaption><p class="titulo-fig">Evidencia de una visita</p><ol class="marcas"><li><span class="n">1</span><span><b>Foto del lugar.</b> Con la fecha, hora y ubicación escritas en la foto.</span></li><li><span class="n">2</span><span><b>Foto del cargo.</b> La notificación entregada.</span></li><li><span class="n">3</span><span><b>Ubicación.</b> Coordenadas tomadas por el celular y su precisión.</span></li></ol></figcaption></figure>
 
   <h3 id="ajustes">Copia y ajustes</h3>
-  <figure class="fig pc" id="fig-a-ajustes"><div class="marco-img"><img src="img/a-ajustes.webp" alt="Copia y ajustes" width="1280" height="820" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Copia y ajustes</p><ol class="marcas"><li><span class="n">1</span><span><b>Última copia.</b> Rojo si nunca se hizo o tiene más de un día.</span></li><li><span class="n">2</span><span><b>Tu clave.</b> La misma con la que abres el escritorio. La copia queda cifrada con ella.</span></li><li><span class="n">3</span><span><b>Descargar copia cifrada.</b> Baja un archivo .cmka. Guárdalo en un USB de la agencia, cada día.</span></li><li><span class="n">4</span><span><b>Agencia.</b> Nombre que ven los celulares.</span></li><li><span class="n">5</span><span><b>Llamada hasta.</b> Hasta cuántos días de mora se llama.</span></li><li><span class="n">6</span><span><b>Visita hasta.</b> Hasta cuántos días se visita. Desde el día siguiente, visita con notificación.</span></li><li><span class="n">7</span><span><b>Guardar.</b> Los cambios llegan a los celulares con la próxima lista.</span></li></ol></figcaption></figure>
+  <figure class="fig pc" id="fig-a-ajustes"><div class="marco-img"><img src="img/a-ajustes.webp" alt="Copia y ajustes" width="1280" height="916" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Copia y ajustes</p><ol class="marcas"><li><span class="n">1</span><span><b>Última copia.</b> Rojo si nunca se hizo o tiene más de un día.</span></li><li><span class="n">2</span><span><b>Tu clave.</b> La misma con la que abres el escritorio. La copia queda cifrada con ella.</span></li><li><span class="n">3</span><span><b>Descargar copia cifrada.</b> Baja un archivo .cmka. Guárdalo en un USB de la agencia, cada día.</span></li><li><span class="n">4</span><span><b>Agencia.</b> Nombre que ven los celulares.</span></li><li><span class="n">5</span><span><b>Llamada hasta.</b> Hasta cuántos días de mora se llama.</span></li><li><span class="n">6</span><span><b>Visita hasta.</b> Hasta cuántos días se visita. Desde el día siguiente, visita con notificación.</span></li><li><span class="n">7</span><span><b>Guardar.</b> Los cambios llegan a los celulares con la próxima lista.</span></li><li><span class="n">8</span><span><b>Nombre en el aviso.</b> Apagado: el aviso de WhatsApp lleva solo el código del socio. Encendido: también su nombre. Decídanlo con Gerencia.</span></li></ol></figcaption></figure>
+  <div class="nota cuidado"><p><b>Nombre del socio en el aviso de WhatsApp.</b> Viene apagado: el aviso de una visita lleva solo el código. Si Gerencia decide que también vaya el nombre, se activa aquí y llega a los celulares con la próxima lista. El celular y la deuda nunca van.</p></div>
   <h4>Restaurar una copia</h4>
   <ol class="pasos">
     <li><span>Abre el escritorio en la PC nueva (o después de que se borraron los datos). Aparecerá <b>Crea la clave de esta PC</b>.</span></li>
@@ -443,13 +497,13 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <ol class="pasos">
     <li><span><b>Cartera del Core</b>: cargar el Excel del día.</span></li>
     <li><span><b>Entregar y recibir</b>: soltar los archivos de gestiones que quedaron del día anterior.</span></li>
-    <li><span><b>Crear todas</b> las listas y pasar a cada analista su archivo <code>LISTA_…enc</code>.</span></li>
+    <li><span><b>Crear todas</b> las listas y mandar a cada analista su archivo <code>Crediminka_lista_…</code> por WhatsApp.</span></li>
   </ol>
   <h4>En el celular, durante el día</h4>
   <ol class="pasos">
-    <li><span><b>Sincronizar → Abrir lista .enc</b> con la lista del día.</span></li>
+    <li><span>Abrir la lista del día: en WhatsApp, mantener presionado el archivo → <b>Compartir → Crediminka</b>.</span></li>
     <li><span>Trabajar desde <b>Hoy</b> y <b>Ruta</b>. Registrar cada gestión en el momento, con su foto en las visitas.</span></li>
-    <li><span>Al terminar: <b>Sincronizar → Preparar archivo .enc</b> y entregarlo a la agencia.</span></li>
+    <li><span>Al terminar: <b>Sincronizar → Preparar archivo → Enviar por WhatsApp</b> al chat de la agencia.</span></li>
   </ol>
   <h4>En la agencia, al cierre</h4>
   <ol class="pasos">
@@ -477,7 +531,8 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <span class="etiqueta">GLOSARIO</span>
   <h2>Palabras que se usan</h2>
   <dl class="glosario">
-    <dt>Archivo .enc</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular) o las gestiones (del celular a la agencia). Solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Archivo de Crediminka</dt><dd>Archivo cifrado que lleva la lista (de la agencia al celular, <code>Crediminka_lista_…</code>) o las gestiones (del celular a la agencia, <code>Crediminka_gestiones_…</code>). Termina en .txt para que WhatsApp lo deje pasar, pero solo lo abren el celular y la agencia a los que pertenece.</dd>
+    <dt>Al día</dt><dd>La agencia tiene todas las gestiones del celular. Lo dice el celular en Sincronizar y la agencia en Entregar y recibir.</dd>
     <dt>Copia .cmka</dt><dd>Copia de seguridad de todo el escritorio de la agencia, cifrada con su clave.</dd>
     <dt>Vincular</dt><dd>Unir un celular con una persona de la agencia, escaneando su código. Se hace una vez.</dd>
     <dt>Tramo</dt><dd>Grupo según los días de mora: llamar, visitar, o visitar y notificar. Los límites se cambian en Copia y ajustes.</dd>
@@ -491,6 +546,6 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
 </section>
 
 </main>
-<footer>Crediminka · Manual de usuario · 17 de diciembre de 2026</footer>
+<footer>Crediminka · Manual de usuario · 18 de diciembre de 2026</footer>
 </body>
 </html>

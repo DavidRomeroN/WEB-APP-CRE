@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as B from '../nucleo/bytes.js';
 import { crearZip, leerZip } from '../nucleo/zip.js';
-import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJsonl } from '../nucleo/paquete.js';
+import { crearPaquete, abrirPaquete, leerEncabezado, aJsonl, deJsonl, aTexto, deArchivo, paraNombre } from '../nucleo/paquete.js';
 import * as D from '../nucleo/dominio.js';
 import { recibir, armarLista, derivar } from '../nucleo/nodo.js';
 import { matrizQR } from '../nucleo/qr.js';
@@ -55,6 +55,22 @@ test('paquete: se abre con su clave y se rechaza cualquier byte cambiado', async
     await assert.rejects(abrirPaquete(q, a.clavePaquete), undefined, `byte ${i}`);
   }
   await assert.rejects(async () => leerEncabezado(B.utf8('cualquier archivo que no es un paquete nuestro')), { motivo: 'formato' });
+});
+
+test('paquete dentro de un .txt para WhatsApp: ida y vuelta, y también se acepta el .enc de antes', async () => {
+  const a = await dispositivo(), grande = new Uint8Array(300_000).map((_, i) => (i * 7919) % 251); // como un paquete con fotos
+  const p = await crearPaquete({ clave: a.clavePaquete, encabezado: { direccion: 'agencia' }, archivos: { 'foto.jpg': grande } });
+  const txt = aTexto(p, 'lista N.º 3 de José Ccori');
+  const s = B.texto(txt);
+  assert.match(s, /^Crediminka · lista N\.º 3 de José Ccori\r\n/);
+  assert.ok(s.split('\r\n').every((l) => l.length <= 76 || l.startsWith('Archivo cifrado')));
+  assert.deepEqual(deArchivo(txt), p);
+  assert.deepEqual(deArchivo(p), p);
+  // WhatsApp o el correo pueden cambiar los saltos de línea: no importa.
+  assert.deepEqual(deArchivo(B.utf8(s.replaceAll('\r\n', '\n'))), p);
+  assert.deepEqual((await abrirPaquete(deArchivo(txt), a.clavePaquete)).archivos['foto.jpg'], grande);
+  assert.throws(() => deArchivo(B.utf8('Hola, te mando la lista')), { motivo: 'formato' });
+  assert.equal(paraNombre(' José  Ccori Ñaupa '), 'Jose-Ccori-Naupa');
 });
 
 test('tramos de la pizarra: 0–3, 4–9, 10 a más', () => {
@@ -138,6 +154,8 @@ test('listas: cada quien recibe solo lo suyo', async () => {
   assert.equal(lt.socios.find((s) => s.codigo === '004512').asignado_a.nombre, 'Ana');
   assert.ok(!('analista' in lt.socios[0]));
   assert.deepEqual([lt.acuse.hasta, lt.acuse.faltan, lt.acuse.recibidas.length], [2, [], 2]);
+  assert.equal(lt.aviso_con_nombre, false);
+  assert.equal(armarLista({ ...base, config: { ...base.config, aviso_con_nombre: true }, acciones, persona: T1 }).aviso_con_nombre, true);
 });
 
 test('anular saca la gestión sin borrarla', async () => {
@@ -243,4 +261,33 @@ test('dirección de la foto: calle, barrio, ciudad, provincia y región, sin rep
     ['Plaza de Armas', 'Urbanización Santa Cruz', 'Juliaca', 'San Román', 'Puno']);
   assert.deepEqual(lineasDireccion({ city: 'Puno', region: 'Puno', state: 'Puno' }), ['Puno']);
   assert.deepEqual(lineasDireccion(undefined), []);
+});
+
+test('tercero: «solo informó» y frases rápidas; mensaje al socio por WhatsApp o SMS', () => {
+  const s = { codigo: '004512', lat: null }, g = D.nuevaGestion(s, 12, 'notificacion', 'visita');
+  Object.assign(g, { atendio: 'tercero', tercero: { nombre: '', relacion: 'Hijo(a)' }, informe: 'Está de viaje', resultado: 'informacion' });
+  assert.deepEqual(D.validarPaso(g, 'atendio'), {});
+  assert.deepEqual(D.validarPaso(g, 'resultado'), {});
+  assert.equal(D.datosDeGestion(g).resultado, 'informacion');
+  assert.equal(D.contarResultado(D.datosDeGestion(g)), 'Solo informó');
+  g.atendio = 'socio'; // «solo informó» es solo para un tercero
+  assert.ok(D.validarPaso(g, 'resultado').resultado);
+  assert.ok(D.FRASES.tercero.includes('No está ahora'));
+
+  const m = D.nuevaGestion(s, 2, 'llamada', 'mensaje');
+  assert.ok(D.validarPaso(m, 'guardar').canal);
+  m.canal = 'whatsapp';
+  assert.deepEqual(D.validarPaso(m, 'guardar'), {});
+  const d = D.datosDeGestion(m);
+  assert.deepEqual([d.resultado, d.canal, D.contarAtencion(d)], ['mensaje_enviado', 'whatsapp', 'Mensaje por WhatsApp']);
+  assert.equal(D.contarAtencion({ tipo: 'mensaje' }), 'Mensaje de texto (SMS)');
+  assert.equal(D.numeroWhatsApp('987 654 321'), '51987654321');
+  assert.equal(D.numeroWhatsApp('+51 987-654-321'), '51987654321');
+  assert.doesNotMatch(D.textoAlSocio('Carlos Apaza'), /deuda|mora|S\//i);
+});
+
+test('aviso de WhatsApp: el nombre del socio solo si la agencia lo activó', () => {
+  const a = { creada_en_dispositivo: '2026-12-15T09:05:00-05:00', datos: { socio_codigo: '004512', tipo: 'visita', atendio: 'socio', resultado: 'sin_acuerdo' } };
+  assert.match(D.mensajeVisita(a, 'Carlos Apaza'), /Socio: cód\. 004512\n/);
+  assert.match(D.mensajeVisita(a, 'Carlos Apaza', 'Rosa Turpo Huanca'), /Socio: Rosa Turpo Huanca \(cód\. 004512\)\n/);
 });

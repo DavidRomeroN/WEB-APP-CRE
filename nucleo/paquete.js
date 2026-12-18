@@ -66,3 +66,40 @@ export const aJsonl = (lista) => utf8(lista.map((x) => JSON.stringify(x)).join('
 export const deJsonl = (b) => texto(b).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 export const aJson = (x) => utf8(JSON.stringify(x));
 export const deJson = (b) => JSON.parse(texto(b));
+
+// ---------- El paquete como texto, para que viaje por WhatsApp ----------
+// Los celulares solo dejan compartir ciertos tipos de archivo, y .enc no es uno de ellos.
+// Por eso el mismo paquete cifrado viaja dentro de un .txt, en base64 entre dos marcas.
+// Abrirlo como texto no muestra nada útil: sigue cifrado.
+const INICIO = '-----INICIO CREDIMINKA-----', FIN = '-----FIN CREDIMINKA-----';
+
+function aBase64(b) {
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function deBase64(t) {
+  const s = atob(t), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return b;
+}
+
+/** El paquete dentro de un texto que se puede compartir por WhatsApp. */
+export function aTexto(paquete, titulo) {
+  const b64 = aBase64(paquete).replace(/.{1,76}/g, '$&\r\n');
+  return utf8(`Crediminka · ${titulo}\r\nArchivo cifrado: ábrelo en la app de Crediminka. No lo edites.\r\n\r\n${INICIO}\r\n${b64}${FIN}\r\n`);
+}
+
+/** Acepta el paquete tal cual (.enc) o dentro de su texto (.txt). */
+export function deArchivo(b) {
+  if (b.length >= 8 && texto(b.subarray(0, 8)) === MAGIA) return b;
+  const t = texto(b);
+  const i = t.indexOf(INICIO), j = t.indexOf(FIN);
+  if (i < 0 || j < i) throw new ErrorPaquete('formato', 'Este archivo no es de Crediminka. Elige el que te mandó la agencia.');
+  try { return deBase64(t.slice(i + INICIO.length, j).replace(/\s+/g, '')); } catch {
+    throw new ErrorPaquete('formato', 'El archivo llegó incompleto o lo cambiaron. Pide que lo envíen de nuevo.');
+  }
+}
+
+/** Nombre de archivo sin tildes ni espacios: «José Ccori» → «Jose-Ccori». */
+export const paraNombre = (s) => s.normalize('NFD').replace(/[^\w ]/g, '').trim().replace(/ +/g, '-');

@@ -2,7 +2,7 @@
 import { html, icono, descargar, leerArchivo } from '../../nucleo/vista.js';
 import { secretoDeCodigo } from '../../nucleo/bytes.js';
 import { ErrorClave } from '../../nucleo/cofre.js';
-import { nuevaGestion, pasosDe, validarPaso, datosDeGestion, metros } from '../../nucleo/dominio.js';
+import { nuevaGestion, pasosDe, validarPaso, datosDeGestion, metros, numeroWhatsApp, textoAlSocio } from '../../nucleo/dominio.js';
 import * as D from './estado.js';
 import * as P from './pantallas.js';
 import { prepararLugar } from './lugar.js';
@@ -139,6 +139,19 @@ async function entrar() {
   S.pin = null; S.ocupado = '';
   navigator.storage?.persist?.();
   reiniciar('hoy');
+  await recibirCompartido();
+}
+/**
+ * La lista que se compartió desde WhatsApp («Compartir → Crediminka»). El service worker la deja guardada
+ * hasta que la app esté abierta con el PIN; aquí se carga como si se hubiera elegido con «Buscar el archivo».
+ */
+async function recibirCompartido() {
+  if (location.search.includes('compartido')) history.replaceState(null, '', location.pathname);
+  if (!('caches' in self)) return;
+  const c = await caches.open('crediminka-compartido'), r = await c.match('/crediminka-compartido');
+  if (!r) return;
+  await c.delete('/crediminka-compartido');
+  try { await ARCHIVO.lista(new File([await r.blob()], decodeURIComponent(r.headers.get('x-nombre') || 'lista.txt'))); } catch (e) { fallo(e); }
 }
 let reloj;
 function contar() {
@@ -328,7 +341,8 @@ const ARCHIVO = {
   async lista(f) {
     const r = await D.importar(await leerArchivo(f));
     S.paquete = null;
-    avisar(`Lista cargada: ${r.socios} socios${r.confirmadas ? `. La agencia confirmó ${r.confirmadas} ${r.confirmadas === 1 ? 'registro' : 'registros'}` : ''}`);
+    const alDia = r.confirmadas && !D.porEnviar().length;
+    avisar(`Lista cargada: ${r.socios} socios.${r.confirmadas ? ` La agencia confirmó ${r.confirmadas} ${r.confirmadas === 1 ? 'gestión' : 'gestiones'}${alDia ? ': estás al día' : ''}.` : ''}`);
     reiniciar('hoy');
   },
   async foto(f, rol) {
@@ -358,16 +372,24 @@ const A = {
   instalar: async () => { cerrarHoja(); await S.instalar.prompt(); S.instalar = null; },
   'cambiar-pin': () => { cerrarHoja(); pedirPin('actual'); },
   bloquear,
-  'borrar-todo': () => abrirHoja(P.hojaBorrar(E.perfil.demo ? 0 : D.porEnviar().length)),
-  'borrar-si': async () => { cerrarHoja(); D.soltarFotos(); await cofre.borrarTodo(); D.vaciar(); publico = null; S.paquete = null; reiniciar('bienvenida'); },
+  'borrar-todo': () => abrirHoja(P.hojaBorrar(D.porEnviar().length, E.perfil.demo)),
+  'ir-sincronizar': () => { cerrarHoja(); ir('sincronizar'); },
+  'borrar-si': async () => {
+    if ($('#confirmar-borrar')?.value.trim().toUpperCase() !== 'BORRAR') return;
+    cerrarHoja(); D.soltarFotos(); await cofre.borrarTodo(); D.vaciar(); publico = null; S.paquete = null; reiniciar('bienvenida'); },
   filtro: (v) => { S.filtro = S.filtro === v ? 'todos' : v; S.limite = 40; pintar(); },
   mas: () => { S.limite += 40; pintar(); },
   'sin-celular': () => avisar('Este socio no tiene celular registrado.', true),
   llamar: (v) => empezar(v, 'llamada'), // el enlace tel: abre el teléfono; al volver, el registro ya está listo
-  mensaje: async (v) => {
-    const s = D.socio(v), t = `Buen día, le saluda ${E.lista.usuario.nombre} de Crediminka. Por favor, comuníquese conmigo o acérquese a la agencia. Gracias.`;
+  mensaje: (v) => abrirHoja(P.hojaMensaje(D.socio(v), textoAlSocio(E.lista.usuario.nombre))),
+  // Abre WhatsApp o los SMS con el texto listo; al volver a la app, el registro ya está empezado.
+  'mensaje-por': async (v, canal) => {
+    const s = D.socio(v), t = encodeURIComponent($('#texto-mensaje').value);
+    cerrarHoja();
     await empezar(v, 'mensaje');
-    if (!hoja.open) location.href = `sms:${s.celular}?body=${encodeURIComponent(t)}`;
+    if (hoja.open) return; // hay otra gestión sin terminar
+    poner('canal', canal); pintar();
+    location.href = canal === 'whatsapp' ? `whatsapp://send?phone=${numeroWhatsApp(s.celular)}&text=${t}` : `sms:${s.celular}?body=${t}`;
   },
   'como-llegar': (v) => abrirHoja(P.hojaLlegar(D.socio(v))),
   'ver-gestion': (v) => abrirHoja(P.hojaGestion(E.acciones.find((a) => a.id === v))),
@@ -405,13 +427,13 @@ const A = {
   exportar: async () => {
     S.paquete = await ocupado('Cifrando…', D.exportar).catch((e) => { avisar(e.message, true); return null; });
     if (S.paquete) {
-      S.paquete.archivo = new File([S.paquete.bytes], S.paquete.nombre, { type: 'application/octet-stream' });
+      S.paquete.archivo = new File([S.paquete.bytes], S.paquete.nombre, { type: 'text/plain' });
       S.paquete.compartible = !!navigator.canShare?.({ files: [S.paquete.archivo] });
     }
     pintar();
   },
-  compartir: async () => { try { await navigator.share({ files: [S.paquete.archivo] }); await entregado('Archivo compartido'); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir. Guárdalo en el celular.', true); } },
-  descargar: async () => { descargar(S.paquete.bytes, S.paquete.nombre); await entregado('Guardado en Descargas. Llévalo a la agencia.'); },
+  compartir: async () => { try { await navigator.share({ files: [S.paquete.archivo] }); await entregado('Enviado. Se confirma cuando abras tu próxima lista.'); } catch (e) { if (e.name !== 'AbortError') avisar('No se pudo compartir. Guárdalo en Descargas y mándalo desde WhatsApp.', true); } },
+  descargar: async () => { descargar(S.paquete.bytes, S.paquete.nombre, 'text/plain'); S.paquete.guardado = true; await entregado('Guardado en Descargas'); },
 };
 async function entregado(t) { await D.marcarExportadas(S.paquete.ids); avisar(t); pintar(); }
 
@@ -431,6 +453,7 @@ document.addEventListener('input', (e) => {
   const d = e.target.dataset;
   if (d.campo) { poner(d.campo, e.target.value); if ('pinta' in d) { S.errores = {}; pintar(); } }
   if (d.casilla) poner(d.casilla, e.target.checked);
+  if (d.confirma === 'borrar') $('[data-a=borrar-si]').disabled = e.target.value.trim().toUpperCase() !== 'BORRAR';
   if (d.busca === 'texto') { S.texto = e.target.value; $('#lista').innerHTML = P.listaHoy(); }
   if (d.busca === 'equipo') { S.equipo.texto = e.target.value; $('#lista').innerHTML = html`${P.listaEquipo()}`; }
 });

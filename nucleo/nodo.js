@@ -87,6 +87,7 @@ export function armarLista({ config, personas, cartera, visitas, acciones, perso
   }
   return {
     numero, generada_en: ahora, fecha_corte: cartera.fecha_corte, tramos: config.tramos || TRAMOS_BASE, agencia: config.agencia,
+    aviso_con_nombre: !!config.aviso_con_nombre,
     usuario: { id: persona.id, nombre: persona.nombre, rol: persona.rol },
     titular: persona.rol === 'practicante' && titular ? { id: titular.id, nombre: titular.nombre } : null,
     practicantes: persona.rol === 'titular' ? equipo.map((p) => ({ id: p.id, nombre: p.nombre })) : [],

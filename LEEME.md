@@ -5,8 +5,8 @@ HTML, CSS y JavaScript puros. Sin librerías, sin compilar y sin servidor de dat
 | Carpeta | Qué es |
 |---|---|
 | `campo/` | La app del celular (PWA). Funciona sin internet. |
-| `agencia/` | Pantalla de escritorio: carga el Excel del Core, crea las listas `.enc` y recibe las gestiones. Reemplaza por ahora al Servidor y a la App Gerencia. |
-| `nucleo/` | Lo que comparten: reglas de mora, cifrado, formato `.enc`, lector de Excel. |
+| `agencia/` | Pantalla de escritorio: carga el Excel del Core, crea las listas y recibe las gestiones. Reemplaza por ahora al Servidor y a la App Gerencia. |
+| `nucleo/` | Lo que comparten: reglas de mora, cifrado, formato del paquete, lector de Excel. |
 | `pruebas/` | Pruebas automáticas del núcleo. |
 
 ## Probar en esta PC
@@ -29,10 +29,10 @@ La cámara, el GPS, el cifrado y la instalación solo funcionan con `https://` o
 ## Uso diario
 
 1. **Agencia**: cargar el Excel del día en *Cartera del Core*.
-2. **Agencia**: *Entregar y recibir* → *Crear todas* → pasar a cada quien su archivo `.enc` (USB, correo o WhatsApp: va cifrado).
-3. **Celular**: *Sincronizar* → *Abrir lista .enc*.
+2. **Agencia**: *Entregar y recibir* → *Crear todas* → mandar a cada quien su archivo `Crediminka_lista_…txt` por WhatsApp (va cifrado).
+3. **Celular**: en WhatsApp, mantener presionado el archivo → *Compartir* → *Crediminka* (o *Sincronizar* → *Buscar el archivo*).
 4. **Celular**: trabajar el día, con o sin señal.
-5. **Celular**: *Sincronizar* → *Preparar archivo .enc* → llevarlo a la agencia.
+5. **Celular**: *Sincronizar* → *Preparar archivo* → *Enviar por WhatsApp* al chat de la agencia.
 6. **Agencia**: soltar esos archivos en *Recibir gestiones*. La siguiente lista confirma al celular lo que llegó.
 7. **Agencia**: *Copia y ajustes* → descargar la copia cifrada a un USB.
 
@@ -44,7 +44,7 @@ Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en pe
 - El mapa y la dirección vienen de OpenStreetMap (`campo/js/lugar.js`): es lo único que sale del celular por internet, y lleva solo las coordenadas. Sin señal, la foto se marca sin mapa ni dirección.
 - Al guardar una visita se puede enviar por WhatsApp la foto del lugar con el mensaje lleno (menú de compartir → WhatsApp → contacto), o solo el mensaje. También desde el historial del socio.
 - El mensaje identifica al socio solo por su código. La foto de la notificación no se ofrece para enviar porque muestra su nombre y su deuda.
-- WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo `.enc`.
+- WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo de gestiones.
 
 ## Después de cambiar cualquier archivo
 
@@ -58,7 +58,7 @@ Sin ese paso los celulares siguen usando la versión anterior. Para correr las p
 
 Se sube el **contenido** de esta carpeta. Es solo código: ningún dato de socios pasa por GitHub.
 
-- Nunca subir el Excel, los `.enc`, las copias ni el CSV (`.gitignore` ya los excluye).
+- Nunca subir el Excel, los archivos `Crediminka_lista_…`/`Crediminka_gestiones_…` (o `.enc`), las copias ni el CSV (`.gitignore` ya los excluye).
 - Usar una cuenta u organización solo para esto. En `usuario.github.io` todos los proyectos de la misma cuenta comparten el almacenamiento del navegador.
 - Elegir la dirección definitiva antes de entregarla: si cambia, cada celular empieza vacío y hay que vincularlo otra vez.
 
@@ -74,11 +74,18 @@ node C:\CREDIMINKA\web\manual\generar.mjs
 
 - Rehacerlo después de cambiar pantallas. Si solo cambió el texto: `node manual/generar.mjs --solo-armar`.
 
+## Archivos por WhatsApp
+
+- El paquete cifrado viaja dentro de un `.txt` (base64 entre dos marcas, `nucleo/paquete.js`): Android solo deja compartir ciertos tipos de archivo, y `.enc` no es uno. La app y la agencia aceptan los dos formatos.
+- El celular manda sus gestiones con *Enviar por WhatsApp* (menú de compartir) o las guarda en Descargas.
+- La app instalada aparece en *Compartir* de Android (`share_target` del manifiesto): el service worker guarda el archivo y la app lo carga después del PIN. En iPhone no existe: se usa *Buscar el archivo*.
+- Confirmación: la agencia marca en ámbar a quien le mandó gestiones después de su última lista; la lista nueva lleva el acuse y el celular pasa a *Al día*.
+
 ## Límites que el equipo debe conocer
 
 - **Borrar los datos de navegación de Chrome borra la app y lo que no se haya entregado.** Instalarla y entregar cada día lo reduce; no lo elimina.
 - **El PIN protege contra quien toma el celular, no contra un laboratorio.** Con el teléfono desbloqueado y herramientas técnicas, 6 números se pueden probar por fuera de la app. El bloqueo de pantalla del celular es obligatorio. Una app nativa usaría el chip de seguridad del teléfono; una PWA no puede.
 - **Escanear el QR funciona en Chrome de Android.** En iPhone se escribe el código a mano.
-- **No hay envío por WiFi.** Una página `https://` no puede hablar con un servidor `http://` de la red local sin configurar certificados. El medio es el archivo `.enc`.
-- **La pantalla de agencia guarda todo en un navegador de una PC.** Sirve para empezar y para el piloto. Cuando exista el servidor, los paquetes `.enc` serán los mismos.
+- **No hay envío por WiFi.** Una página `https://` no puede hablar con un servidor `http://` de la red local sin configurar certificados. El medio es el archivo cifrado.
+- **La pantalla de agencia guarda todo en un navegador de una PC.** Sirve para empezar y para el piloto. Cuando exista el servidor, los paquetes serán los mismos.
 - La hora y el GPS los da el celular: un usuario con conocimientos puede falsearlos.
