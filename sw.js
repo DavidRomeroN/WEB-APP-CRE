@@ -1,10 +1,11 @@
 // Generado por version.mjs. No editar a mano.
-const VERSION = 'cmka-89f1154396';
+const VERSION = 'cmka-3a31a7dcbd';
 const ARCHIVOS = [
   "campo/",
   "agencia/",
   "agencia/agencia.css",
   "agencia/agencia.js",
+  "agencia/guias.js",
   "campo/app.css",
   "campo/iconos/icono-192.png",
   "campo/iconos/icono-512.png",
@@ -12,13 +13,17 @@ const ARCHIVOS = [
   "campo/iconos/icono.svg",
   "campo/js/app.js",
   "campo/js/estado.js",
+  "campo/js/guias.js",
   "campo/js/lugar.js",
+  "campo/js/mapa.js",
   "campo/js/pantallas.js",
   "campo/manifest.webmanifest",
+  "campo/mapa/juliaca.json",
   "nucleo/bytes.js",
   "nucleo/cofre.js",
   "nucleo/dominio.js",
   "nucleo/ejemplo.js",
+  "nucleo/guia.js",
   "nucleo/nodo.js",
   "nucleo/paquete.js",
   "nucleo/qr.js",

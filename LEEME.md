@@ -46,6 +46,17 @@ Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en pe
 - El mensaje identifica al socio solo por su código. La foto de la notificación no se ofrece para enviar porque muestra su nombre y su deuda.
 - WhatsApp es solo un aviso: la gestión queda en cola y se entrega a la agencia con el archivo de gestiones.
 
+## Mapa de la ruta
+
+- Las calles vienen dentro de la app (`campo/mapa/juliaca.json`, unos 330 KB) y las dibuja `campo/js/mapa.js`. No se piden mapas a internet: funciona sin señal y nadie de afuera sabe dónde viven los socios.
+- Cubre las calles de Juliaca y las carreteras de los alrededores (Puno, Lampa, Huancané). Fuera de la ciudad se ven los puntos, pero no las calles chicas.
+- Para traer calles nuevas de OpenStreetMap: `node mapa.mjs` y después `node version.mjs`. Los datos son © OpenStreetMap (licencia ODbL): el aviso del mapa no se debe quitar.
+
+## Guía de la primera vez
+
+- Los textos están en `campo/js/guias.js` y `agencia/guias.js`; cómo se muestra, en `nucleo/guia.js`. Si cambia un botón, revisar ahí su selector: un paso cuyo botón no está en la pantalla se salta.
+- Sale una vez por pantalla. Se repite desde *Mi perfil* (celular) o *Ver la guía* (menú de la agencia).
+
 ## Después de cambiar cualquier archivo
 
 ```powershell

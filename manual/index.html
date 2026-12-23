@@ -123,7 +123,7 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <div class="marca"><svg viewBox="0 0 360 290" aria-hidden="true"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></svg><div><b>CREDIMINKA</b><small>COOPAC · Agencia Juliaca</small></div></div>
   <h1>Manual de usuario</h1>
   <p class="sub">App de campo para analistas y practicantes, y escritorio de la agencia.</p>
-  <div class="datos"><span>Actualizado el 18 de diciembre de 2026</span><span>Todas las capturas usan datos inventados</span></div>
+  <div class="datos"><span>Actualizado el 23 de diciembre de 2026</span><span>Todas las capturas usan datos inventados</span></div>
 </div></header>
 
 <main>
@@ -139,6 +139,7 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
         <li><a href="#vincular">Vincular el celular</a></li>
         <li><a href="#pin">El PIN</a></li>
         <li><a href="#lista">Recibir la lista de socios</a></li>
+        <li><a href="#guia">La guía de la primera vez</a></li>
         <li><a href="#hoy">La pantalla Hoy</a></li>
         <li><a href="#ficha">Ficha del socio</a></li>
         <li><a href="#registrar">Registrar una gestión</a></li>
@@ -249,6 +250,11 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <div class="nota consejo"><p><b>Si Crediminka no aparece al compartir</b> (la app no está instalada, o es un iPhone): toca <b>Buscar el archivo</b> en la app y elige el que empieza con <b>Crediminka_lista</b>. En Android está en <b>Descargas</b> o en <b>WhatsApp Documents</b>; en iPhone, primero en WhatsApp toca el archivo → Compartir → <b>Guardar en Archivos</b>.</p>
   <p>Las listas siguientes llegan igual. También se pueden abrir desde <a href="#sincronizar">Sincronizar</a>.</p></div>
 
+  <h3 id="guia">La guía de la primera vez</h3>
+  <p>La primera vez que entras a cada pantalla, la app te señala qué presionar y para qué sirve. Avanza con <b>Siguiente</b>. Para verla otra vez: toca tus iniciales en la pantalla Hoy → <b>Ver la guía otra vez</b>.</p>
+  <figure class="fig movil" id="fig-c-guia"><div class="marco-img"><img src="img/c-guia.webp" alt="La guía de la primera vez" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">La guía de la primera vez</p><ol class="marcas"><li><span class="n">1</span><span><b>Lo que señala.</b> La parte que se está explicando queda iluminada. El resto se oscurece.</span></li><li><span class="n">2</span><span><b>En qué paso vas.</b> Cada pantalla tiene su propia guía corta.</span></li><li><span class="n">3</span><span><b>Paso anterior.</b> Regresa a la explicación de antes.</span></li><li><span class="n">4</span><span><b>Siguiente.</b> Pasa a la siguiente parte. En la última dice «Entendido».</span></li><li><span class="n">5</span><span><b>Saltar la guía.</b> La quita de todas las pantallas. Se puede volver a ver desde Mi perfil.</span></li></ol></figcaption></figure>
+
   <h3 id="hoy">La pantalla Hoy</h3>
   <p>Es la pantalla principal: tus socios del día, ordenados de más a menos urgente.</p>
   <figure class="fig movil" id="fig-c-hoy"><div class="marco-img"><img src="img/c-hoy.webp" alt="La pantalla Hoy" width="390" height="844" loading="lazy"></div>
@@ -338,8 +344,17 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
 
   <h3 id="ruta">Ruta</h3>
   <p>Ordena las visitas pendientes de la más cercana a la más lejana, empezando desde donde estás. Los socios aparecen en la ruta cuando ya tienen un punto guardado: se guarda en la primera visita, con la casilla <b>Guardar este punto como domicilio del socio</b>.</p>
-  <figure class="fig movil" id="fig-c-ruta"><div class="marco-img"><img src="img/c-ruta.webp" alt="Ruta" width="390" height="844" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Ruta</p><ol class="marcas"><li><span class="n">1</span><span><b>Croquis.</b> Tu posición (azul) y las visitas pendientes en orden (rojo). Se dibuja en el celular, sin mapas de internet.</span></li><li><span class="n">2</span><span><b>Desde mi ubicación.</b> Vuelve a ordenar la ruta desde donde estás ahora.</span></li><li><span class="n">3</span><span><b>Parada.</b> Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.</span></li><li><span class="n">4</span><span><b>Sin ubicación guardada.</b> Socios que aún no tienen punto: se guarda en la primera visita.</span></li></ol></figcaption></figure>
+  <figure class="fig movil" id="fig-c-ruta"><div class="marco-img"><img src="img/c-ruta.webp" alt="Ruta" width="390" height="917" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Ruta</p><ol class="marcas"><li><span class="n">1</span><span><b>Tú.</b> El punto azul es tu ubicación.</span></li><li><span class="n">2</span><span><b>Parada.</b> El número es el orden de la visita. Tócalo para ver quién es.</span></li><li><span class="n">3</span><span><b>Acercar y alejar.</b> También se puede con dos dedos, o con dos toques seguidos para acercar.</span></li><li><span class="n">4</span><span><b>Ver toda la ruta.</b> Acomoda el mapa para que entren todas las paradas.</span></li><li><span class="n">5</span><span><b>Agrandar.</b> El mapa ocupa toda la pantalla. Tócalo otra vez para volver a ver la lista.</span></li><li><span class="n">6</span><span><b>Desde mi ubicación.</b> Vuelve a ordenar la ruta desde donde estás ahora.</span></li><li><span class="n">7</span><span><b>La lista.</b> Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.</span></li><li><span class="n">8</span><span><b>Sin ubicación guardada.</b> Socios que aún no tienen punto: se guarda en la primera visita.</span></li></ol></figcaption></figure>
+  <h4>Usar el mapa</h4>
+  <ul>
+    <li><b>Moverlo:</b> arrástralo con un dedo.</li>
+    <li><b>Acercar o alejar:</b> con dos dedos, o con los botones <b>+</b> y <b>−</b>.</li>
+    <li><b>Ver quién es una parada:</b> toca su número.</li>
+  </ul>
+  <figure class="fig movil" id="fig-c-ruta-punto"><div class="marco-img"><img src="img/c-ruta-punto.webp" alt="Una parada elegida en el mapa" width="390" height="844" loading="lazy"></div>
+  <figcaption><p class="titulo-fig">Una parada elegida en el mapa</p><ol class="marcas"><li><span class="n">1</span><span><b>Parada elegida.</b> Se pone negra y más grande.</span></li><li><span class="n">2</span><span><b>Quién es.</b> Nombre, dirección, días de mora y a qué distancia estás.</span></li><li><span class="n">3</span><span><b>Ver ficha.</b> Abre todos los datos del socio y el botón para registrar la visita.</span></li><li><span class="n">4</span><span><b>Cómo llegar.</b> Muestra la distancia y abre la app de mapas del celular.</span></li><li><span class="n">5</span><span><b>Cerrar.</b> También se cierra tocando cualquier parte vacía del mapa.</span></li></ol></figcaption></figure>
+  <div class="nota consejo"><p><b>El mapa funciona sin internet.</b> Las calles de Juliaca y las carreteras de los alrededores vienen dentro de la app, así que nadie de afuera ve dónde están los socios. La línea roja une las paradas en línea recta: no es el camino por las calles. Para eso usa <b>Cómo llegar</b>.</p></div>
 
   <h3 id="equipo">Mi equipo</h3>
   <p>Solo la ve el <b>analista titular</b>. Gerencia le asigna sus practicantes en la agencia; el titular les reparte sus socios desde aquí.</p>
@@ -385,7 +400,7 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <h3 id="perfil">Mi perfil</h3>
   <p>Toca tus iniciales, arriba a la izquierda de la pantalla Hoy.</p>
   <figure class="fig movil" id="fig-c-perfil"><div class="marco-img"><img src="img/c-perfil.webp" alt="Mi perfil" width="390" height="1687" loading="lazy"></div>
-  <figcaption><p class="titulo-fig">Mi perfil</p><ol class="marcas"><li><span class="n">1</span><span><b>Datos.</b> Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.</span></li><li><span class="n">2</span><span><b>Cambiar PIN.</b> Pide el PIN actual y luego el nuevo.</span></li><li><span class="n">3</span><span><b>Bloquear ahora.</b> Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.</span></li><li><span class="n">4</span><span><b>Borrar los datos.</b> Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR.</span></li></ol></figcaption></figure>
+  <figcaption><p class="titulo-fig">Mi perfil</p><ol class="marcas"><li><span class="n">1</span><span><b>Datos.</b> Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.</span></li><li><span class="n">2</span><span><b>Ver la guía otra vez.</b> Repite la guía que señala cada botón, pantalla por pantalla.</span></li><li><span class="n">3</span><span><b>Cambiar PIN.</b> Pide el PIN actual y luego el nuevo.</span></li><li><span class="n">4</span><span><b>Bloquear ahora.</b> Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.</span></li><li><span class="n">5</span><span><b>Borrar los datos.</b> Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR.</span></li></ol></figcaption></figure>
   <h4>Borrar los datos del celular</h4>
   <p>Solo cuando dejas de usar ese celular. La app tiene dos frenos contra un borrado por error: te dice qué se perdería y pide escribir la palabra <b>BORRAR</b>. Sin esa palabra, el botón rojo no funciona.</p>
   <figure class="fig movil" id="fig-c-borrar"><div class="marco-img"><img src="img/c-borrar.webp" alt="Borrar los datos del celular" width="390" height="844" loading="lazy"></div>
@@ -414,11 +429,11 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
   <p>La primera vez se crea la clave de la PC. Que la conozca también Gerencia: <b>si se olvida, no hay forma de recuperarla</b>; solo queda restaurar una copia con su clave.</p>
   <figure class="fig pc" id="fig-a-clave-crear"><div class="marco-img"><img src="img/a-clave-crear.webp" alt="Primera vez: crear la clave de la PC" width="1280" height="820" loading="lazy"></div>
   <figcaption><p class="titulo-fig">Primera vez: crear la clave de la PC</p><ol class="marcas"><li><span class="n">1</span><span><b>Clave.</b> Escribe una clave de al menos 10 caracteres. Protege todo lo que se guarda en esta PC.</span></li><li><span class="n">2</span><span><b>Repítela.</b> Vuelve a escribirla igual, para confirmar que no hubo un error.</span></li><li><span class="n">3</span><span><b>Crear y entrar.</b> Guarda la clave y abre el escritorio.</span></li><li><span class="n">4</span><span><b>Restaurar una copia de seguridad.</b> Solo si la PC se cambió o se borró: carga el archivo .cmka de la última copia y escribe la clave que tenía.</span></li></ol></figcaption></figure>
-  <figure class="fig pc" id="fig-a-clave-abrir"><div class="marco-img"><img src="img/a-clave-abrir.webp" alt="Entrar al escritorio" width="1280" height="820" loading="lazy"></div>
+  <figure class="fig pc" id="fig-a-clave-abrir"><div class="marco-img"><img src="img/a-clave-abrir.webp" alt="Entrar al escritorio" width="1280" height="916" loading="lazy"></div>
   <figcaption><p class="titulo-fig">Entrar al escritorio</p><ol class="marcas"><li><span class="n">1</span><span><b>Clave.</b> La clave de esta PC. Tras varios errores hay que esperar.</span></li><li><span class="n">2</span><span><b>Entrar.</b> Abre el escritorio.</span></li></ol></figcaption></figure>
 
   <h3 id="menu">El menú</h3>
-  <p>A la izquierda está siempre el menú con las seis secciones. La primera vez, la pantalla de inicio explica por dónde empezar.</p>
+  <p>A la izquierda está siempre el menú con las seis secciones. La primera vez que abres cada sección, una guía señala qué presionar. Para repetirla, usa <b>Ver la guía</b>, abajo en el menú.</p>
   <figure class="fig pc" id="fig-a-inicio-vacio"><div class="marco-img"><img src="img/a-inicio-vacio.webp" alt="El escritorio la primera vez" width="1280" height="820" loading="lazy"></div>
   <figcaption><p class="titulo-fig">El escritorio la primera vez</p><ol class="marcas"><li><span class="n">1</span><span><b>Entregar y recibir.</b> La pantalla del día a día: recibir los archivos de los analistas y crear sus listas.</span></li><li><span class="n">2</span><span><b>Cartera del Core.</b> Para cargar el Excel con los socios en mora.</span></li><li><span class="n">3</span><span><b>Analistas.</b> Para registrar a los analistas y practicantes, y vincular sus celulares.</span></li><li><span class="n">4</span><span><b>Visitas grupales.</b> Para programar visitas en grupo; aparecen en los celulares del equipo.</span></li><li><span class="n">5</span><span><b>Gestiones.</b> Todo lo que informaron los analistas, con fotos y ubicación.</span></li><li><span class="n">6</span><span><b>Copia y ajustes.</b> Copia de seguridad y reglas de días de mora.</span></li><li><span class="n">7</span><span><b>Bloquear.</b> Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso.</span></li><li><span class="n">8</span><span><b>Llenar con datos inventados.</b> Solo para practicar: carga socios y analistas de mentira. No lo uses con la cartera real.</span></li></ol></figcaption></figure>
 
@@ -546,6 +561,6 @@ footer { text-align: center; color: var(--gris); font-size: 13px; padding: 30px 
 </section>
 
 </main>
-<footer>Crediminka · Manual de usuario · 18 de diciembre de 2026</footer>
+<footer>Crediminka · Manual de usuario · 23 de diciembre de 2026</footer>
 </body>
 </html>

@@ -291,3 +291,20 @@ test('aviso de WhatsApp: el nombre del socio solo si la agencia lo activó', () 
   assert.match(D.mensajeVisita(a, 'Carlos Apaza'), /Socio: cód\. 004512\n/);
   assert.match(D.mensajeVisita(a, 'Carlos Apaza', 'Rosa Turpo Huanca'), /Socio: Rosa Turpo Huanca \(cód\. 004512\)\n/);
 });
+
+test('guías: cada paso tiene título, texto y es corto', async () => {
+  for (const f of ['../campo/js/guias.js', '../agencia/guias.js']) {
+    const { GUIAS } = await import(f);
+    for (const [pantalla, pasos] of Object.entries(GUIAS)) {
+      assert.ok(pasos.length, pantalla);
+      for (const p of pasos) assert.ok(p.titulo && p.texto && p.texto.length < 190, `${pantalla}: ${p.titulo}`);
+    }
+  }
+});
+test('mapa: trae las calles de Juliaca y ningún dato fuera de lo que dibuja', async () => {
+  const { readFileSync } = await import('node:fs');
+  const m = JSON.parse(readFileSync(new URL('../campo/mapa/juliaca.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(m), ['fuente', 'fecha', 'lat0', 'lon0', 'nombres', 'lineas', 'lugares']);
+  assert.ok(m.lineas.length > 5000);
+  for (const [c, n, ...p] of m.lineas) assert.ok(c >= 0 && c <= 5 && m.nombres[n] != null && p.length >= 4 && p.length % 2 === 0 && p.every(Number.isInteger));
+});

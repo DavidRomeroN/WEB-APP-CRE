@@ -7,6 +7,8 @@ import { crearPaquete, abrirPaquete, leerEncabezado, aJson, deJson, aJsonl, deJs
 import { armarLista, recibir, igual } from '../nucleo/nodo.js';
 import { leerTabla, adivinarColumnas, filasASocios, CAMPOS } from '../nucleo/tabla.js';
 import { svgQR } from '../nucleo/qr.js';
+import { crearGuia } from '../nucleo/guia.js';
+import { GUIAS } from './guias.js';
 import { SOCIOS_EJEMPLO } from '../nucleo/ejemplo.js';
 import {
   TRAMOS_BASE, TRAMO, tramoDe, diasMora, vigentes, fechaLocal, fechaCorta, diasEntre, soles, iniciales, contarResultado, contarAtencion, RESULTADOS, TIPOS, MODALIDADES,
@@ -121,8 +123,12 @@ function analistasSinPersona() {
 }
 
 function pintar() {
-  raiz.innerHTML = html`<div class="marco"><nav class="lado" aria-label="Principal"><div class="logo">${MARCA}<div><b>CREDIMINKA</b><small>Agencia ${G.config.agencia}</small></div></div>${MENU.map(([v, i, t]) => html`<button data-a="ver" data-v="${v}" ${S.vista === v ? html`aria-current="page"` : ''}>${icono(i)}${t}</button>`)}<button class="fin" data-a="salir">${icono('candado')}Bloquear</button></nav><main class="hoja-trabajo">${V[S.vista]()}</main></div>`;
+  raiz.innerHTML = html`<div class="marco"><nav class="lado" aria-label="Principal"><div class="logo">${MARCA}<div><b>CREDIMINKA</b><small>Agencia ${G.config.agencia}</small></div></div>${MENU.map(([v, i, t]) => html`<button data-a="ver" data-v="${v}" ${S.vista === v ? html`aria-current="page"` : ''}>${icono(i)}${t}</button>`)}<button class="fin" data-a="guia">${icono('info')}Ver la guía</button><button data-a="salir">${icono('candado')}Bloquear</button></nav><main class="hoja-trabajo">${V[S.vista]()}</main></div>`;
+  guia.alPintar(cualGuia());
 }
+const guia = crearGuia('cmka-guia-agencia', GUIAS, () => avisar('Puedes verla otra vez con «Ver la guía», en el menú.'));
+/** Al empezar no hay nada cargado: esa pantalla tiene su propia guía. */
+const cualGuia = () => (!G ? '' : S.vista === 'inicio' && !(G.cartera && G.personas.length) ? 'inicio-vacio' : S.vista === 'cartera' && S.subida ? 'cartera-columnas' : S.vista);
 function pintarPuerta(error = '') {
   const p = S.publico;
   raiz.innerHTML = html`<main class="puerta"><form class="tarjeta" data-form="${p ? 'abrir' : 'crear'}"><div class="logo">${MARCA}<div><b>CREDIMINKA</b><small>Escritorio de la agencia</small></div></div>
@@ -132,7 +138,7 @@ function pintarPuerta(error = '') {
 }
 function abrirHoja(h) { hoja.innerHTML = h; if (!hoja.open) hoja.showModal(); }
 hoja.addEventListener('click', (e) => { if (e.target === hoja) hoja.close(); });
-hoja.addEventListener('close', () => { if (hoja.open) return; hoja.querySelectorAll('img').forEach((i) => URL.revokeObjectURL(i.src)); hoja.innerHTML = ''; });
+hoja.addEventListener('close', () => { if (hoja.open) return; guia.alPintar(cualGuia()); hoja.querySelectorAll('img').forEach((i) => URL.revokeObjectURL(i.src)); hoja.innerHTML = ''; });
 function avisar(t, mal) {
   const d = Object.assign(document.createElement('div'), { className: `aviso${mal ? ' mal' : ''}`, textContent: t });
   $('#avisos').append(d); setTimeout(() => d.remove(), mal ? 7000 : 4000);
@@ -231,8 +237,9 @@ function exportarCsv() {
 const A = {
   ver: (v) => { S.vista = v; S.limite = 100; S.subida = null; pintar(); scrollTo(0, 0); },
   mas: () => { S.limite += 200; pintar(); },
+  guia: () => { guia.repetir(); pintar(); },
   cerrar: () => hoja.close(),
-  salir: async () => { if (hoja.open) hoja.close(); cofre.cerrar(); G = null; S.recibidos = []; S.subida = null; S.publico = await cofre.publico(); pintarPuerta(); },
+  salir: async () => { guia.cerrar(); if (hoja.open) hoja.close(); cofre.cerrar(); G = null; S.recibidos = []; S.subida = null; S.publico = await cofre.publico(); pintarPuerta(); },
   lista: async (v) => { S.ultimaLista = await entregarLista(persona(v)); pintar(); avisar(`Lista de ${persona(v).nombre} en Descargas. Mándala por WhatsApp a su celular.`); },
   todas: async () => { const l = G.personas.filter((p) => p.activo); for (const p of l) { await entregarLista(p); await new Promise((ok) => setTimeout(ok, 350)); } S.ultimaLista = 'una lista por analista (Crediminka_lista_…)'; pintar(); avisar(`${l.length} listas en Descargas`); },
   'cancelar-subida': () => { S.subida = null; pintar(); },

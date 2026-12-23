@@ -10,6 +10,7 @@ import { E, socios, socio, porEnviar, esTitular } from './estado.js';
 export const S = {
   pin: null, filtro: 'todos', texto: '', limite: 40, errores: {}, aqui: null, gps: null, errorUbicacion: '',
   equipo: { practicante: null, marcados: new Set(), texto: '' }, paquete: null, envio: null, ocupado: '', actualizar: null,
+  punto: null, mapaGrande: false, // la parada elegida en el mapa y si está agrandado
 };
 
 const color = (t) => TRAMO[t].color;
@@ -249,14 +250,17 @@ export function registro(paso) {
 }
 
 // ---------- Ruta ----------
+/** Las visitas que faltan hoy. */
+const porVisitar = () => socios().filter((s) => s.tramo !== 'llamada' && !s.hechoHoy && !(esTitular() && s.asignado_a));
+export const paradas = () => ordenarRuta(S.aqui, porVisitar()).conPunto;
 export function ruta() {
   if (!E.lista) return sinLista();
-  const faltan = socios().filter((s) => s.tramo !== 'llamada' && !s.hechoHoy && !(esTitular() && s.asignado_a));
-  const { conPunto, sinPunto } = ordenarRuta(S.aqui, faltan), enPlano = conPunto.slice(0, 12);
+  const faltan = porVisitar();
+  const { conPunto, sinPunto } = ordenarRuta(S.aqui, faltan);
   let previo = S.aqui, total = 0;
   const tramos = conPunto.map((s) => { const m = previo ? metros(previo, s) : 0; previo = s; return m; });
-  enPlano.forEach((_, i) => { total += tramos[i]; });
-  return html`${demo()}<div class="plano">${plano(enPlano)}</div>
+  for (const m of tramos) total += m;
+  return html`${demo()}${plano(conPunto)}
   <main class="contenido"><div class="fila entre"><div><h1 style="font-size:19px">Ruta de hoy</h1><p class="chico gris">${faltan.length} visitas pendientes${total ? ` · ${distancia(total)} en línea recta` : ''}</p></div><button class="redondo f-rojo" data-a="ubicarme" aria-label="Ordenar desde mi ubicación">${icono('ir')}</button></div>
     ${S.errorUbicacion && html`<div class="nota f-ambar">${icono('info')}<span>${S.errorUbicacion}</span></div>`}
     ${conPunto.map((s, i) => html`<button class="parada" data-a="ir" data-v="socio" data-p="${s.codigo}"><span class="num">${i + 1}</span><span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${s.direccion}</span></span><span style="text-align:right"><b class="chico ${color(s.tramo)}" style="display:block">${s.dias} d</b>${tramos[i] ? html`<small class="gris">${distancia(tramos[i])}</small>` : ''}</span></button>`)}
@@ -264,21 +268,19 @@ export function ruta() {
     ${!faltan.length && html`<div class="vacio">${icono('check')}<p>No te quedan visitas para hoy.</p></div>`}
   </main>${nav('ruta')}`;
 }
-/** Croquis propio: no se piden mapas a internet, así nadie externo sabe dónde viven los socios. */
+/** El mapa: las calles las dibuja mapa.js en el canvas; las paradas son botones para poder tocarlas. */
 function plano(paradas) {
-  const W = 400, H = 250, pts = [...(S.aqui ? [S.aqui] : []), ...paradas];
-  if (!pts.length) return html`<svg viewBox="0 0 ${W} ${H}"><text x="200" y="125" fill="#6f6664" style="font-size:14px">Sin ubicaciones para dibujar</text></svg>`;
-  const c = Math.cos((pts[0].lat * Math.PI) / 180), xs = pts.map((p) => p.lon * c), ys = pts.map((p) => p.lat);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const k = Math.min((W - 70) / Math.max(x1 - x0, 1e-4), (H - 70) / Math.max(y1 - y0, 1e-4));
-  const xy = pts.map((_, i) => [W / 2 + (xs[i] - (x0 + x1) / 2) * k, H / 2 - (ys[i] - (y0 + y1) / 2) * k]);
-  const desde = S.aqui ? 1 : 0;
-  return html`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Croquis de la ruta">
-    <g stroke="#fff" stroke-width="5">${[1, 2, 3, 4, 5, 6, 7].map((i) => html`<path d="M${i * 50} 0v${H}"/>`)}${[1, 2, 3, 4].map((i) => html`<path d="M0 ${i * 50}h${W}"/>`)}</g>
-    <polyline points="${xy.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#d81f16" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-    ${S.aqui && html`<circle cx="${xy[0][0]}" cy="${xy[0][1]}" r="18" fill="#2563eb" opacity=".2"/><circle cx="${xy[0][0]}" cy="${xy[0][1]}" r="8" fill="#2563eb" stroke="#fff" stroke-width="3"/>`}
-    ${paradas.map((s, i) => { const [x, y] = xy[i + desde]; return html`<circle cx="${x}" cy="${y}" r="13" fill="#d81f16" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 0.5}" fill="#fff">${i + 1}</text>`; })}
-    <g transform="translate(374 26)"><circle r="15" fill="#fff"/><path d="M0-9 4 2h-8z" fill="#d81f16"/><text y="8" fill="#1e1a1a" style="font-size:9px">N</text></g></svg>`;
+  return html`<div class="plano ${S.mapaGrande ? 'grande' : ''}"><canvas role="img" aria-label="Mapa de la ruta, con ${plural(paradas.length, 'parada', 'paradas')}"></canvas>
+    <div class="puntos">${S.aqui && html`<span class="yo" role="img" aria-label="Estás aquí"></span>`}${paradas.map((s, i) => html`<button class="punto" data-a="punto" data-v="${s.codigo}" aria-label="Parada ${i + 1}: ${s.nombre}" style="z-index:${paradas.length - i}" hidden><b>${i + 1}</b></button>`)}</div>
+    <div class="controles"><button data-a="mapa-zoom" data-v="1.8" aria-label="Acercar">${icono('mas')}</button><button data-a="mapa-zoom" data-v="0.55" aria-label="Alejar">${icono('menos')}</button><button data-a="mapa-todo" aria-label="Ver toda la ruta">${icono('encuadre')}</button><button data-a="mapa-grande" aria-pressed="${!!S.mapaGrande}" aria-label="Agrandar el mapa">${icono(S.mapaGrande ? 'achicar' : 'agrandar')}</button></div>
+    <small class="fuente">© OpenStreetMap</small><div id="punto-elegido" aria-live="polite">${tarjetaPunto()}</div></div>`;
+}
+/** Quién es la parada que se tocó en el mapa. */
+export function tarjetaPunto() {
+  const s = S.punto && socio(S.punto);
+  if (!s) return '';
+  return html`<section class="tarjeta-mapa"><div class="fila"><span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${s.direccion || 'Sin dirección'}</span><span class="min ${color(s.tramo)}" style="font-weight:700">${s.dias} días de mora${S.aqui ? ` · a ${distancia(metros(S.aqui, s))}` : ''}</span></span><button class="redondo" data-a="punto" data-v="" aria-label="Cerrar">${icono('x')}</button></div>
+    <div class="fila"><button class="boton principal" data-a="ir" data-v="socio" data-p="${s.codigo}">Ver ficha</button><button class="boton" data-a="como-llegar" data-v="${s.codigo}">${icono('pin')} Cómo llegar</button></div></section>`;
 }
 
 // ---------- Equipo ----------
@@ -352,6 +354,7 @@ export function sincronizar() {
 export const hojaPerfil = (guardado) => html`<h2>${E.lista?.usuario.nombre || 'Mi celular'}</h2>
   <dl class="datos"><dt>Rol</dt><dd>${E.lista ? (esTitular() ? 'Analista titular' : 'Practicante') : '—'}</dd><dt>Agencia</dt><dd>${E.lista?.agencia || '—'}</dd><dt>Celular</dt><dd>${E.disp.dispositivoId.slice(0, 8).toUpperCase()}</dd><dt>Guardado</dt><dd>${guardado ? 'Protegido contra limpieza automática' : 'Instala la app para protegerlo'}</dd></dl>
   ${S.instalar && html`<button class="boton principal" data-a="instalar">${icono('bajar')} Instalar en este celular</button>`}
+  <button class="boton" data-a="guia">${icono('info')} Ver la guía otra vez</button>
   <button class="boton" data-a="cambiar-pin">${icono('teclado')} Cambiar PIN</button><button class="boton" data-a="bloquear">${icono('candado')} Bloquear ahora</button>
   <button class="boton peligro" data-a="borrar-todo">Borrar los datos de este celular</button><button class="enlace" data-a="cerrar">Cerrar</button>`;
 

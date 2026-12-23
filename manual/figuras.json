@@ -1010,16 +1010,21 @@
    },
    {
     "n": 2,
+    "titulo": "Ver la guía otra vez",
+    "texto": "Repite la guía que señala cada botón, pantalla por pantalla."
+   },
+   {
+    "n": 3,
     "titulo": "Cambiar PIN",
     "texto": "Pide el PIN actual y luego el nuevo."
    },
    {
-    "n": 3,
+    "n": 4,
     "titulo": "Bloquear ahora",
     "texto": "Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso."
    },
    {
-    "n": 4,
+    "n": 5,
     "titulo": "Borrar los datos",
     "texto": "Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR."
    }
@@ -1266,7 +1271,7 @@
   "titulo": "Entrar al escritorio",
   "tipo": "pc",
   "ancho": 1280,
-  "alto": 820,
+  "alto": 916,
   "marcas": [
    {
     "n": 1,
@@ -1280,31 +1285,117 @@
    }
   ]
  },
- "c-ruta": {
-  "titulo": "Ruta",
+ "c-guia": {
+  "titulo": "La guía de la primera vez",
   "tipo": "movil",
   "ancho": 390,
   "alto": 844,
   "marcas": [
    {
     "n": 1,
-    "titulo": "Croquis",
-    "texto": "Tu posición (azul) y las visitas pendientes en orden (rojo). Se dibuja en el celular, sin mapas de internet."
+    "titulo": "Lo que señala",
+    "texto": "La parte que se está explicando queda iluminada. El resto se oscurece."
    },
    {
     "n": 2,
+    "titulo": "En qué paso vas",
+    "texto": "Cada pantalla tiene su propia guía corta."
+   },
+   {
+    "n": 3,
+    "titulo": "Paso anterior",
+    "texto": "Regresa a la explicación de antes."
+   },
+   {
+    "n": 4,
+    "titulo": "Siguiente",
+    "texto": "Pasa a la siguiente parte. En la última dice «Entendido»."
+   },
+   {
+    "n": 5,
+    "titulo": "Saltar la guía",
+    "texto": "La quita de todas las pantallas. Se puede volver a ver desde Mi perfil."
+   }
+  ]
+ },
+ "c-ruta": {
+  "titulo": "Ruta",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 917,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Tú",
+    "texto": "El punto azul es tu ubicación."
+   },
+   {
+    "n": 2,
+    "titulo": "Parada",
+    "texto": "El número es el orden de la visita. Tócalo para ver quién es."
+   },
+   {
+    "n": 3,
+    "titulo": "Acercar y alejar",
+    "texto": "También se puede con dos dedos, o con dos toques seguidos para acercar."
+   },
+   {
+    "n": 4,
+    "titulo": "Ver toda la ruta",
+    "texto": "Acomoda el mapa para que entren todas las paradas."
+   },
+   {
+    "n": 5,
+    "titulo": "Agrandar",
+    "texto": "El mapa ocupa toda la pantalla. Tócalo otra vez para volver a ver la lista."
+   },
+   {
+    "n": 6,
     "titulo": "Desde mi ubicación",
     "texto": "Vuelve a ordenar la ruta desde donde estás ahora."
    },
    {
-    "n": 3,
-    "titulo": "Parada",
+    "n": 7,
+    "titulo": "La lista",
     "texto": "Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha."
    },
    {
-    "n": 4,
+    "n": 8,
     "titulo": "Sin ubicación guardada",
     "texto": "Socios que aún no tienen punto: se guarda en la primera visita."
+   }
+  ]
+ },
+ "c-ruta-punto": {
+  "titulo": "Una parada elegida en el mapa",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 844,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "Parada elegida",
+    "texto": "Se pone negra y más grande."
+   },
+   {
+    "n": 2,
+    "titulo": "Quién es",
+    "texto": "Nombre, dirección, días de mora y a qué distancia estás."
+   },
+   {
+    "n": 3,
+    "titulo": "Ver ficha",
+    "texto": "Abre todos los datos del socio y el botón para registrar la visita."
+   },
+   {
+    "n": 4,
+    "titulo": "Cómo llegar",
+    "texto": "Muestra la distancia y abre la app de mapas del celular."
+   },
+   {
+    "n": 5,
+    "titulo": "Cerrar",
+    "texto": "También se cierra tocando cualquier parte vacía del mapa."
    }
   ]
  },

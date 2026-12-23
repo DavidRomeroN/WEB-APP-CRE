@@ -6,6 +6,9 @@ import { nuevaGestion, pasosDe, validarPaso, datosDeGestion, metros, numeroWhats
 import * as D from './estado.js';
 import * as P from './pantallas.js';
 import { prepararLugar } from './lugar.js';
+import { montarMapa, mapa } from './mapa.js';
+import { crearGuia } from '../../nucleo/guia.js';
+import { GUIAS } from './guias.js';
 
 const { E, cofre } = D;
 const { S } = P;
@@ -58,7 +61,31 @@ function pintar(nueva = false) {
   if (nueva && v === 'registro') entrarPaso(p);
   if (nueva && v === 'ruta' && !S.aqui) ubicarme();
   if (nueva && v === 'escanear') abrirCamara();
+  if (v === 'ruta' && $('.plano')) ponerMapa(); else mapa.quitar();
+  guia.alPintar(cualGuia(), sePuedeGuiar);
 }
+
+// ---------- Mapa de la ruta ----------
+function ponerMapa() {
+  const paradas = P.paradas();
+  if (S.punto && !paradas.some((s) => s.codigo === S.punto)) elegirPunto(null);
+  montarMapa($('.plano'), { aqui: S.aqui, paradas, elegido: S.punto, alVacio: () => elegirPunto(null) }).catch(fallo);
+}
+function elegirPunto(codigo) {
+  S.punto = codigo || null;
+  $('#punto-elegido').innerHTML = html`${P.tarjetaPunto()}`;
+  mapa.elegir(S.punto, true);
+}
+
+// ---------- Guía de la primera vez ----------
+const guia = crearGuia('cmka-guia-campo', GUIAS, () => avisar(cofre.abierto ? 'Puedes verla otra vez en Mi perfil.' : 'Podrás verla otra vez en Mi perfil.'));
+/** Qué guía le toca a lo que está en pantalla. */
+function cualGuia() {
+  const { v, p } = actual();
+  if (v === 'registro') { const l = E.borrador ? pasosDe(E.borrador) : []; return `registro-${l[Math.min(p, l.length - 1)]}`; }
+  return ['hoy', 'ruta', 'equipo', 'sincronizar'].includes(v) && !E.lista ? 'sin-lista' : v;
+}
+const sePuedeGuiar = () => !S.ocupado && !document.hidden;
 async function ponerFotos(r) {
   for (const i of r.querySelectorAll('img[data-foto]')) {
     const u = await D.urlFoto(i.dataset.foto);
@@ -72,6 +99,7 @@ function abrirHoja(h) {
 }
 const cerrarHoja = () => hoja.close();
 hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrarHoja(); });
+hoja.addEventListener('close', () => { if (!hoja.open) guia.alPintar(cualGuia(), sePuedeGuiar); });
 
 function avisar(t, mal = false, boton) {
   const d = document.createElement('div');
@@ -166,7 +194,8 @@ function contar() {
 async function bloquear() {
   if (hoja.open) hoja.close();
   D.soltarFotos(); D.vaciar(); pararGps();
-  Object.assign(S, { paquete: null, envio: null, gps: null, aqui: null, texto: '', filtro: 'todos', ocupado: '' });
+  Object.assign(S, { paquete: null, envio: null, gps: null, aqui: null, texto: '', filtro: 'todos', ocupado: '', punto: null, mapaGrande: false });
+  mapa.olvidar();
   S.equipo = { practicante: null, marcados: new Set(), texto: '' };
   publico = await cofre.publico();
   S.pin = { modo: 'abrir', digitos: '', mensaje: '' };
@@ -223,7 +252,7 @@ const LECTURA_VALE = 60_000, FOTO_VALE = 10 * 60_000;
 let medicion = null, lectura = null;
 const pararGps = () => medicion?.fin();
 const motivoGps = (e) => ({ 1: 'La app no tiene permiso de ubicación. Actívalo en los ajustes del celular.', 2: 'El celular no encuentra su ubicación. Revisa que el GPS esté prendido.', 3: 'La ubicación está tardando demasiado.' }[e?.code] || 'Este celular no da su ubicación.');
-function pintarGps() { const c = $('#gps'), g = E.borrador; if (c && g) c.innerHTML = P.cajaGps(g, D.socio(g.socio_codigo)); }
+function pintarGps() { const c = $('#gps'), g = E.borrador; if (c && g) { c.innerHTML = P.cajaGps(g, D.socio(g.socio_codigo)); guia.recolocar(); } }
 /**
  * Toma la lectura más precisa durante 20 segundos, o antes si ya es buena, y la pone en las fotos que la esperan.
  * Si ya hay una medición en curso para esta gestión, le da 20 segundos más.
@@ -370,13 +399,14 @@ const A = {
   'recuperar-qr': () => { cerrarHoja(); ir('escanear'); }, 'recuperar-codigo': () => { cerrarHoja(); ir('codigo'); },
   perfil: async () => abrirHoja(P.hojaPerfil(await navigator.storage?.persisted?.())),
   instalar: async () => { cerrarHoja(); await S.instalar.prompt(); S.instalar = null; },
+  guia: () => { guia.repetir(); cerrarHoja(); }, // al cerrarse la hoja sale la de esta pantalla
   'cambiar-pin': () => { cerrarHoja(); pedirPin('actual'); },
   bloquear,
   'borrar-todo': () => abrirHoja(P.hojaBorrar(D.porEnviar().length, E.perfil.demo)),
   'ir-sincronizar': () => { cerrarHoja(); ir('sincronizar'); },
   'borrar-si': async () => {
     if ($('#confirmar-borrar')?.value.trim().toUpperCase() !== 'BORRAR') return;
-    cerrarHoja(); D.soltarFotos(); await cofre.borrarTodo(); D.vaciar(); publico = null; S.paquete = null; reiniciar('bienvenida'); },
+    cerrarHoja(); D.soltarFotos(); await cofre.borrarTodo(); D.vaciar(); publico = null; S.paquete = null; S.punto = null; mapa.olvidar(); guia.repetir(); reiniciar('bienvenida'); },
   filtro: (v) => { S.filtro = S.filtro === v ? 'todos' : v; S.limite = 40; pintar(); },
   mas: () => { S.limite += 40; pintar(); },
   'sin-celular': () => avisar('Este socio no tiene celular registrado.', true),
@@ -390,6 +420,15 @@ const A = {
     if (hoja.open) return; // hay otra gestión sin terminar
     poner('canal', canal); pintar();
     location.href = canal === 'whatsapp' ? `whatsapp://send?phone=${numeroWhatsApp(s.celular)}&text=${t}` : `sms:${s.celular}?body=${t}`;
+  },
+  punto: (v) => elegirPunto(v === S.punto ? null : v),
+  'mapa-zoom': (v) => mapa.acercar(Number(v)),
+  'mapa-todo': () => mapa.todo(),
+  'mapa-grande': () => {
+    S.mapaGrande = !S.mapaGrande;
+    $('.plano').classList.toggle('grande', S.mapaGrande);
+    const b = $('[data-a=mapa-grande]');
+    b.setAttribute('aria-pressed', S.mapaGrande); b.innerHTML = icono(S.mapaGrande ? 'achicar' : 'agrandar');
   },
   'como-llegar': (v) => abrirHoja(P.hojaLlegar(D.socio(v))),
   'ver-gestion': (v) => abrirHoja(P.hojaGestion(E.acciones.find((a) => a.id === v))),

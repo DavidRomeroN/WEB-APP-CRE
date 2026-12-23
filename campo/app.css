@@ -132,7 +132,17 @@ input:focus, textarea:focus { outline: none; border-color: var(--rojo); box-shad
 .datos { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 14px; } .datos dt { color: var(--gris); font-weight: 600; } .datos dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 
 /* Ruta */
-.plano { background: #ecefe6; height: 250px; flex: none; position: relative; } .plano svg { width: 100%; height: 100%; display: block; } .plano text { font-weight: 800; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.plano { background: #f1efe9; height: 42dvh; min-height: 230px; flex: none; position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .plano:active { cursor: grabbing; }
+.plano.grande { flex: 1; height: auto; } .plano.grande ~ .contenido { display: none; }
+.plano canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.puntos { position: absolute; inset: 0; isolation: isolate; } .puntos > * { position: absolute; left: 0; top: 0; }
+.punto { width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; touch-action: none; }
+.punto b { min-width: 28px; height: 28px; padding: 0 5px; border-radius: 14px; background: var(--rojo-osc); color: #fff; border: 2.5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .35); font-size: 12px; font-weight: 800; display: grid; place-items: center; transition: transform .14s var(--suave); }
+.punto[aria-pressed=true] { z-index: 9999 !important; } .punto[aria-pressed=true] b { background: var(--tinta); transform: scale(1.35); } .punto:active b { transform: scale(1.15); }
+.yo { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--azul); border: 3px solid #fff; box-shadow: 0 0 0 9px rgb(37 99 235 / .22); pointer-events: none; z-index: 9998; }
+.controles { position: absolute; right: 10px; top: calc(10px + var(--sat)); display: grid; border-radius: 13px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / .18); } .controles button { width: 44px; height: 44px; display: grid; place-items: center; font-size: 18px; } .controles button + button { border-top: 1px solid var(--linea); } .controles button:active { background: var(--fondo); }
+.fuente { position: absolute; left: 6px; top: calc(5px + var(--sat)); font-size: 10px; color: var(--gris); background: rgb(255 255 255 / .75); border-radius: 5px; padding: 1px 5px; pointer-events: none; }
+.tarjeta-mapa { position: absolute; left: 10px; right: 10px; bottom: 10px; background: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 6px 22px rgb(0 0 0 / .22); display: grid; gap: 8px; cursor: auto; animation: baja .2s var(--suave); } .tarjeta-mapa .boton { min-height: 44px; padding: 0 10px; font-size: 14px; }
 .parada { display: flex; gap: 12px; align-items: center; width: 100%; background: #fff; border-radius: 15px; padding: 11px 12px; box-shadow: var(--sombra); }
 .num { width: 30px; height: 30px; border-radius: 50%; background: var(--rojo-osc); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
 
@@ -165,3 +175,14 @@ details.como summary { cursor: pointer; list-style: none; display: flex; justify
 details.como summary::after { content: '+'; font-size: 22px; font-weight: 700; color: var(--gris); } details.como[open] summary::after { content: '−'; }
 details.como summary::-webkit-details-marker { display: none; }
 details.como ol { margin: 10px 0 6px; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; } details.como p { margin: 0; }
+
+/* Guía de la primera vez: oscurece todo menos lo que se está señalando */
+.guia { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: none; overflow: hidden; color: var(--tinta); } .guia::backdrop { background: none; }
+.foco { position: absolute; border-radius: 16px; box-shadow: 0 0 0 200vmax rgb(25 10 8 / .72); outline: 3px solid var(--amarillo); outline-offset: 2px; cursor: pointer; animation: late 1.4s ease-in-out infinite; }
+@keyframes late { 50% { outline-offset: 7px; outline-color: rgb(255 194 14 / .45); } }
+.globo { position: absolute; width: min(330px, calc(100% - 24px)); background: #fff; border-radius: 18px; padding: 16px 16px 10px; box-shadow: 0 10px 34px rgb(0 0 0 / .35); display: grid; gap: 12px; }
+.globo h2 { margin-bottom: 5px; } .globo p { font-size: 14.5px; line-height: 1.45; }
+.globo .boton { width: auto; min-height: 44px; font-size: 14px; } .globo .volver { padding: 0 13px; } .globo .saltar { justify-self: center; color: var(--gris); }
+.flecha { position: absolute; width: 18px; height: 18px; background: #fff; transform: rotate(45deg); border-radius: 3px; left: calc(var(--fx, 50%) - 9px); }
+.globo[data-lado=abajo] .flecha { top: -7px; } .globo[data-lado=arriba] .flecha { bottom: -7px; } .globo[data-lado=derecha] .flecha { left: -7px; top: calc(50% - 9px); } .globo[data-lado=encima] .flecha, .al-centro .flecha { display: none; }
+.guia.al-centro { background: rgb(25 10 8 / .72); } .al-centro .foco { display: none; } .al-centro .globo { left: 50%; top: 50%; transform: translate(-50%, -50%); }

@@ -75,6 +75,8 @@ async function pestana({ movil, contexto }) {
   await cdp('Emulation.setGeolocationOverride', { latitude: CENTRO.lat, longitude: CENTRO.lon, accuracy: 8 }, s);
   // Sin lector de QR en Chrome de PC: uno que nunca encuentra nada, solo para mostrar la pantalla de la cámara.
   await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'window.BarcodeDetector = class { async detect() { return []; } };' }, s);
+  // La guía de la primera vez taparía las capturas: aquí se da por vista (su figura la abre desde Mi perfil).
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `try { for (const k of ['campo', 'agencia']) localStorage.setItem('cmka-guia-' + k, '"todo"'); } catch {}` }, s);
   oyentes.push((m) => {
     if (m.sessionId !== s) return;
     if (m.method === 'Runtime.exceptionThrown') problemas.push(`Error en la página: ${m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text}`);
@@ -229,7 +231,8 @@ async function capturar() {
     ['.lado [data-v=visitas]', '', 'Visitas grupales', 'Para programar visitas en grupo; aparecen en los celulares del equipo.'],
     ['.lado [data-v=gestiones]', '', 'Gestiones', 'Todo lo que informaron los analistas, con fotos y ubicación.'],
     ['.lado [data-v=ajustes]', '', 'Copia y ajustes', 'Copia de seguridad y reglas de días de mora.'],
-    ['.lado .fin', '', 'Bloquear', 'Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso.'],
+    ['.lado [data-a=guia]', '', 'Ver la guía', 'Repite la guía que señala qué presionar en cada sección.'],
+    ['.lado [data-a=salir]', '', 'Bloquear', 'Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso.'],
     ['[data-a=ejemplo]', '', 'Llenar con datos inventados', 'Solo para practicar: carga socios y analistas de mentira. No lo uses con la cartera real.'],
   ]);
 
@@ -533,6 +536,7 @@ async function capturar() {
   await C.toca('button.avatar', '', 700);
   await C.foto('c-perfil', 'Mi perfil', [
     ['#hoja .datos', '', 'Datos', 'Tu rol, agencia, el número de este celular y si los datos están protegidos contra la limpieza automática.'],
+    ['#hoja [data-a=guia]', '', 'Ver la guía otra vez', 'Repite la guía que señala cada botón, pantalla por pantalla.'],
     ['[data-a=cambiar-pin]', '', 'Cambiar PIN', 'Pide el PIN actual y luego el nuevo.'],
     ['[data-a=bloquear]', '', 'Bloquear ahora', 'Cierra la app; se pide el PIN para volver. También se bloquea sola tras 5 minutos sin uso.'],
     ['[data-a=borrar-todo]', '', 'Borrar los datos', 'Solo si dejas de usar este celular. Antes de borrar avisa qué se perdería y pide escribir BORRAR.'],
@@ -617,7 +621,7 @@ async function capturar() {
     ['form[data-form=config] .boton', '', 'Guardar', 'Los cambios llegan a los celulares con la próxima lista.'],
     ['form[data-form=aviso] .marca', '', 'Nombre en el aviso', 'Apagado: el aviso de WhatsApp lleva solo el código del socio. Encendido: también su nombre. Decídanlo con Gerencia.'],
   ]);
-  await A.toca('.lado .fin', '', 1000);
+  await A.toca('.lado [data-a=salir]', '', 1000);
   await A.foto('a-clave-abrir', 'Entrar al escritorio', [
     ['input[name=clave]', '', 'Clave', 'La clave de esta PC. Tras varios errores hay que esperar.'],
     ['.puerta .boton.principal', '', 'Entrar', 'Abre el escritorio.'],
@@ -631,13 +635,36 @@ async function capturar() {
   await D.espera('[data-a=demo]');
   await D.toca('[data-a=demo]', '', 700);
   await D.pin(PIN); await D.pin(PIN); await dormir(2500);
+  await D.toca('button.avatar', '', 700);
+  await D.toca('#hoja [data-a=guia]', '', 1200);
+  await D.toca('.guia .seguir', '', 500);
+  await D.foto('c-guia', 'La guía de la primera vez', [
+    ['.guia .foco', '', 'Lo que señala', 'La parte que se está explicando queda iluminada. El resto se oscurece.'],
+    ['.guia .cuenta', '', 'En qué paso vas', 'Cada pantalla tiene su propia guía corta.'],
+    ['.guia .volver', '', 'Paso anterior', 'Regresa a la explicación de antes.'],
+    ['.guia .seguir', '', 'Siguiente', 'Pasa a la siguiente parte. En la última dice «Entendido».'],
+    ['.guia .saltar', '', 'Saltar la guía', 'La quita de todas las pantallas. Se puede volver a ver desde Mi perfil.'],
+  ], { completa: false });
+  await D.toca('.guia .saltar', '', 500);
   await D.toca('.nav [data-v=ruta]', '', 2500);
   await D.foto('c-ruta', 'Ruta', [
-    ['.plano', '', 'Croquis', 'Tu posición (azul) y las visitas pendientes en orden (rojo). Se dibuja en el celular, sin mapas de internet.'],
+    ['.yo', '', 'Tú', 'El punto azul es tu ubicación.'],
+    ['.punto', '', 'Parada', 'El número es el orden de la visita. Tócalo para ver quién es.'],
+    ['[data-a=mapa-zoom]', '', 'Acercar y alejar', 'También se puede con dos dedos, o con dos toques seguidos para acercar.'],
+    ['[data-a=mapa-todo]', '', 'Ver toda la ruta', 'Acomoda el mapa para que entren todas las paradas.'],
+    ['[data-a=mapa-grande]', '', 'Agrandar', 'El mapa ocupa toda la pantalla. Tócalo otra vez para volver a ver la lista.'],
     ['[data-a=ubicarme]', '', 'Desde mi ubicación', 'Vuelve a ordenar la ruta desde donde estás ahora.'],
-    ['.parada', '', 'Parada', 'Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.'],
+    ['.parada', '', 'La lista', 'Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.'],
     ['h3', 'Sin ubicación', 'Sin ubicación guardada', 'Socios que aún no tienen punto: se guarda en la primera visita.'],
   ]);
+  await D.toca('.punto', '', 900);
+  await D.foto('c-ruta-punto', 'Una parada elegida en el mapa', [
+    ['.punto[aria-pressed=true]', '', 'Parada elegida', 'Se pone negra y más grande.'],
+    ['.tarjeta-mapa .crece', '', 'Quién es', 'Nombre, dirección, días de mora y a qué distancia estás.'],
+    ['.tarjeta-mapa [data-a=ir]', '', 'Ver ficha', 'Abre todos los datos del socio y el botón para registrar la visita.'],
+    ['.tarjeta-mapa [data-a=como-llegar]', '', 'Cómo llegar', 'Muestra la distancia y abre la app de mapas del celular.'],
+    ['.tarjeta-mapa .redondo', '', 'Cerrar', 'También se cierra tocando cualquier parte vacía del mapa.'],
+  ], { completa: false });
   await D.toca('.parada', '', 700);
   await D.toca('.acciones3 > *', '', 700, 2);
   await D.foto('c-llegar', 'Cómo llegar', [
