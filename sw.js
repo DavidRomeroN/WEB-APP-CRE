@@ -1,5 +1,5 @@
 // Generado por version.mjs. No editar a mano.
-const VERSION = 'cmka-3a31a7dcbd';
+const VERSION = 'cmka-72faf64587';
 const ARCHIVOS = [
   "campo/",
   "agencia/",

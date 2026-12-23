@@ -65,11 +65,16 @@
    },
    {
     "n": 7,
+    "titulo": "Ver la guía",
+    "texto": "Repite la guía que señala qué presionar en cada sección."
+   },
+   {
+    "n": 8,
     "titulo": "Bloquear",
     "texto": "Cierra el escritorio. Para volver se pide la clave. Se bloquea solo tras 15 minutos sin uso."
    },
    {
-    "n": 8,
+    "n": 9,
     "titulo": "Llenar con datos inventados",
     "texto": "Solo para practicar: carga socios y analistas de mentira. No lo uses con la cartera real."
    }
@@ -1271,7 +1276,7 @@
   "titulo": "Entrar al escritorio",
   "tipo": "pc",
   "ancho": 1280,
-  "alto": 916,
+  "alto": 820,
   "marcas": [
    {
     "n": 1,
