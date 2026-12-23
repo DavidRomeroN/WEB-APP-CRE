@@ -106,6 +106,17 @@ export function ordenarRuta(inicio, socios) {
   return { conPunto, sinPunto };
 }
 
+/**
+ * La ruta con los cambios que hizo la persona. `primero`: códigos que van adelante, en ese orden; `despues`: los que dejó para el final.
+ * El resto se ordena solo, de lo más cercano a lo más lejano, desde la última parada fijada. Los que no tienen punto van al final.
+ */
+export function armarRuta(inicio, socios, { primero = [], despues = [] } = {}) {
+  const por = new Map(socios.map((s) => [s.codigo, s])), sacar = (l) => l.map((c) => { const s = por.get(c); por.delete(c); return s; }).filter(Boolean);
+  const luego = sacar(despues), fijos = sacar(primero);
+  const { conPunto, sinPunto } = ordenarRuta(fijos.findLast((s) => s.lat != null) || inicio, [...por.values()]);
+  return { orden: [...fijos, ...conPunto, ...sinPunto], despues: luego };
+}
+
 // ---------- Socio ----------
 /** La mora sigue corriendo después del corte del Excel. */
 export function diasMora(socio, corte, hoy = fechaLocal()) {

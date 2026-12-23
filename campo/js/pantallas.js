@@ -3,9 +3,9 @@ import { html, icono, MARCA, tamano } from '../../nucleo/vista.js';
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 import {
   TRAMO, rangoTramo, TIPOS, RELACIONES, RESULTADOS, FRASES, MODALIDADES, HOSTIL, soles, fechaCorta, fechaRelativa, fechaLocal, sumarDias, proximo,
-  diasEntre, iniciales, contarResultado, contarAtencion, mensajeVisita, metros, distancia, rumbo, ordenarRuta, pasosDe, pideNotificacion, aCentimos,
+  diasEntre, iniciales, contarResultado, contarAtencion, mensajeVisita, metros, distancia, rumbo, armarRuta, pasosDe, pideNotificacion, aCentimos,
 } from '../../nucleo/dominio.js';
-import { E, socios, socio, porEnviar, esTitular } from './estado.js';
+import { E, socios, socio, porEnviar, esTitular, rutaDeHoy } from './estado.js';
 
 export const S = {
   pin: null, filtro: 'todos', texto: '', limite: 40, errores: {}, aqui: null, gps: null, errorUbicacion: '',
@@ -250,37 +250,61 @@ export function registro(paso) {
 }
 
 // ---------- Ruta ----------
-/** Las visitas que faltan hoy. */
-const porVisitar = () => socios().filter((s) => s.tramo !== 'llamada' && !s.hechoHoy && !(esTitular() && s.asignado_a));
-export const paradas = () => ordenarRuta(S.aqui, porVisitar()).conPunto;
+/** Lo visitado hoy sin encontrar a nadie: se puede volver más tarde. */
+const noEstaba = (s) => s.hechoHoy?.tipo === 'visita' && s.hechoHoy.atendio === 'nadie';
+/** Las visitas de hoy en su orden, y aparte las que quedaron para después. */
+export function rutaHoy() {
+  const r = rutaDeHoy(), mias = socios().filter((s) => s.tramo !== 'llamada' && !(esTitular() && s.asignado_a));
+  const faltan = mias.filter((s) => !s.hechoHoy || (noEstaba(s) && r.vuelve.includes(s.codigo)));
+  const { orden, despues } = armarRuta(S.aqui, faltan, r);
+  const volver = mias.filter((s) => noEstaba(s) && !r.vuelve.includes(s.codigo));
+  return { orden, despues: [...despues, ...volver], faltan: faltan.length, cambiada: r.primero.length + r.despues.length + r.vuelve.length > 0 };
+}
+/** Lo que se dibuja en el mapa: primero las de la ruta y luego las que quedaron para después. */
+export function enMapa() {
+  const { orden, despues } = rutaHoy(), con = (l) => l.filter((s) => s.lat != null);
+  return { paradas: [...con(orden), ...con(despues)], enRuta: con(orden).length };
+}
+const horaDe = (iso) => new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+const quienParada = (s, sub) => html`<span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${sub}</span></span>`;
+
 export function ruta() {
   if (!E.lista) return sinLista();
-  const faltan = porVisitar();
-  const { conPunto, sinPunto } = ordenarRuta(S.aqui, faltan);
+  const { orden, despues, faltan, cambiada } = rutaHoy();
   let previo = S.aqui, total = 0;
-  const tramos = conPunto.map((s) => { const m = previo ? metros(previo, s) : 0; previo = s; return m; });
-  for (const m of tramos) total += m;
-  return html`${demo()}${plano(conPunto)}
-  <main class="contenido"><div class="fila entre"><div><h1 style="font-size:19px">Ruta de hoy</h1><p class="chico gris">${faltan.length} visitas pendientes${total ? ` · ${distancia(total)} en línea recta` : ''}</p></div><button class="redondo f-rojo" data-a="ubicarme" aria-label="Ordenar desde mi ubicación">${icono('ir')}</button></div>
+  const tramos = orden.map((s) => { if (s.lat == null) return null; const m = previo ? metros(previo, s) : 0; previo = s; total += m; return m; });
+  return html`${demo()}${plano(orden, despues)}
+  <main class="contenido"><div class="fila entre"><div><h1 style="font-size:19px">Ruta de hoy</h1><p class="chico gris">${plural(faltan, 'visita pendiente', 'visitas pendientes')}${total ? ` · ${distancia(total)} en línea recta` : ''}</p></div><button class="redondo f-rojo" data-a="ubicarme" aria-label="Actualizar mi ubicación">${icono('ir')}</button></div>
     ${S.errorUbicacion && html`<div class="nota f-ambar">${icono('info')}<span>${S.errorUbicacion}</span></div>`}
-    ${conPunto.map((s, i) => html`<button class="parada" data-a="ir" data-v="socio" data-p="${s.codigo}"><span class="num">${i + 1}</span><span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${s.direccion}</span></span><span style="text-align:right"><b class="chico ${color(s.tramo)}" style="display:block">${s.dias} d</b>${tramos[i] ? html`<small class="gris">${distancia(tramos[i])}</small>` : ''}</span></button>`)}
-    ${sinPunto.length > 0 && html`<h3>Sin ubicación guardada</h3>${sinPunto.map((s) => html`<button class="parada" data-a="ir" data-v="socio" data-p="${s.codigo}"><span class="num" style="background:var(--gris)">?</span><span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${s.direccion || 'Sin dirección'}</span></span><b class="chico ${color(s.tramo)}">${s.dias} d</b></button>`)}`}
-    ${!faltan.length && html`<div class="vacio">${icono('check')}<p>No te quedan visitas para hoy.</p></div>`}
+    ${cambiada ? html`<div class="nota f-azul" style="align-items:center;padding-block:2px">${icono('cambiar')}<span class="crece">Cambiaste la ruta de hoy.</span><button class="enlace chico azul" data-a="ruta-automatica">Orden automático</button></div>`
+      : orden.length > 1 && html`<p class="min gris">Por cercanía. Para cambiar el orden, arrastra ${icono('asa')}</p>`}
+    <div id="paradas">${orden.map((s, i) => html`<div class="parada" data-codigo="${s.codigo}"><button class="abre" data-a="ir" data-v="socio" data-p="${s.codigo}"><span class="num">${i + 1}</span>${quienParada(s, s.direccion || 'Sin dirección')}<span style="text-align:right"><b class="chico ${color(s.tramo)}" style="display:block">${s.dias} d</b>${s.lat == null ? html`<small class="ambar">Sin ubicación</small>` : tramos[i] ? html`<small class="gris">${distancia(tramos[i])}</small>` : ''}</span></button><button class="asa" data-a="opciones-parada" data-v="${s.codigo}" aria-label="Mover a ${s.nombre}, parada ${i + 1}">${icono('asa')}</button></div>`)}</div>
+    ${despues.length > 0 && html`<h3 style="margin-top:4px">Para después</h3>${despues.map((s) => html`<div class="parada luego"><button class="abre" data-a="ir" data-v="socio" data-p="${s.codigo}"><span class="num">${icono('reloj')}</span>${quienParada(s, noEstaba(s) ? `No había nadie a las ${horaDe(s.hechoHoy.fecha)}` : s.direccion || 'Sin dirección')}</button><button class="enlace chico" data-a="parada-vuelve" data-v="${s.codigo}">Volver a la ruta</button></div>`)}`}
+    ${!orden.length && html`<div class="vacio">${icono('check')}<p>${despues.length ? 'Solo te quedan las que dejaste para después.' : 'No te quedan visitas para hoy.'}</p></div>`}
   </main>${nav('ruta')}`;
 }
 /** El mapa: las calles las dibuja mapa.js en el canvas; las paradas son botones para poder tocarlas. */
-function plano(paradas) {
-  return html`<div class="plano ${S.mapaGrande ? 'grande' : ''}"><canvas role="img" aria-label="Mapa de la ruta, con ${plural(paradas.length, 'parada', 'paradas')}"></canvas>
-    <div class="puntos">${S.aqui && html`<span class="yo" role="img" aria-label="Estás aquí"></span>`}${paradas.map((s, i) => html`<button class="punto" data-a="punto" data-v="${s.codigo}" aria-label="Parada ${i + 1}: ${s.nombre}" style="z-index:${paradas.length - i}" hidden><b>${i + 1}</b></button>`)}</div>
+function plano(orden, despues) {
+  const punto = (s, n, z) => s.lat != null && html`<button class="punto ${n ? '' : 'luego'}" data-a="punto" data-v="${s.codigo}" aria-label="${n ? `Parada ${n}` : 'Para después'}: ${s.nombre}" style="z-index:${z}" hidden><b>${n || icono('reloj')}</b></button>`;
+  return html`<div class="plano ${S.mapaGrande ? 'grande' : ''}"><canvas role="img" aria-label="Mapa de la ruta, con ${plural(orden.length, 'parada', 'paradas')}"></canvas>
+    <div class="puntos">${S.aqui && html`<span class="yo" role="img" aria-label="Estás aquí"></span>`}${orden.map((s, i) => punto(s, i + 1, orden.length - i + 1))}${despues.map((s) => punto(s, 0, 0))}</div>
     <div class="controles"><button data-a="mapa-zoom" data-v="1.8" aria-label="Acercar">${icono('mas')}</button><button data-a="mapa-zoom" data-v="0.55" aria-label="Alejar">${icono('menos')}</button><button data-a="mapa-todo" aria-label="Ver toda la ruta">${icono('encuadre')}</button><button data-a="mapa-grande" aria-pressed="${!!S.mapaGrande}" aria-label="Agrandar el mapa">${icono(S.mapaGrande ? 'achicar' : 'agrandar')}</button></div>
     <small class="fuente">© OpenStreetMap</small><div id="punto-elegido" aria-live="polite">${tarjetaPunto()}</div></div>`;
 }
+/** Los botones para cambiar el lugar de una parada en la ruta. */
+function cambiosParada(s) {
+  const { orden } = rutaHoy(), i = orden.findIndex((x) => x.codigo === s.codigo);
+  if (i < 0) return html`<button class="boton" data-a="parada-vuelve" data-v="${s.codigo}">${icono('cambiar')} Volver a la ruta</button>`;
+  return html`${i > 0 && html`<button class="boton" data-a="parada-primero" data-v="${s.codigo}">${icono('subir')} Ir primero</button>`}<button class="boton" data-a="parada-despues" data-v="${s.codigo}">${icono('reloj')} Para después</button>`;
+}
+export const hojaParada = (s) => html`<h2>${s.nombre}</h2><p class="gris chico">${s.direccion || 'Sin dirección'}</p>${cambiosParada(s)}
+  <p class="min gris">También puedes arrastrar ${icono('asa')} hacia arriba o hacia abajo para ponerla donde quieras.</p><button class="enlace" data-a="cerrar">Cerrar</button>`;
 /** Quién es la parada que se tocó en el mapa. */
 export function tarjetaPunto() {
   const s = S.punto && socio(S.punto);
   if (!s) return '';
   return html`<section class="tarjeta-mapa"><div class="fila"><span class="crece"><b class="corta" style="display:block">${s.nombre}</b><span class="min gris corta" style="display:block">${s.direccion || 'Sin dirección'}</span><span class="min ${color(s.tramo)}" style="font-weight:700">${s.dias} días de mora${S.aqui ? ` · a ${distancia(metros(S.aqui, s))}` : ''}</span></span><button class="redondo" data-a="punto" data-v="" aria-label="Cerrar">${icono('x')}</button></div>
-    <div class="fila"><button class="boton principal" data-a="ir" data-v="socio" data-p="${s.codigo}">Ver ficha</button><button class="boton" data-a="como-llegar" data-v="${s.codigo}">${icono('pin')} Cómo llegar</button></div></section>`;
+    <div class="dos">${cambiosParada(s)}<button class="boton principal" data-a="ir" data-v="socio" data-p="${s.codigo}">Ver ficha</button><button class="boton" data-a="como-llegar" data-v="${s.codigo}">${icono('pin')} Cómo llegar</button></div></section>`;
 }
 
 // ---------- Equipo ----------

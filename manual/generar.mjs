@@ -124,6 +124,8 @@ async function pestana({ movil, contexto }) {
       await js(`document.getElementById('__estilo')?.remove(); const e = document.createElement('style'); e.id = '__estilo'; e.textContent = '${avisos ? '' : '#avisos{visibility:hidden!important}'} *{caret-color:transparent!important}'; document.head.append(e);${mantenerFoco ? '' : ' document.activeElement?.blur?.();'}`);
       let alto = altoBase;
       if (completa) {
+        // El mapa crece con la pantalla: se fija su alto para que al estirarla quepa toda la lista.
+        await js(`const p = document.querySelector('.plano'); if (p) p.style.height = p.offsetHeight + 'px';`);
         const extra = await js(movil
           ? `return Math.max(0, ...[...document.querySelectorAll('.contenido, dialog[open]')].map((e) => e.scrollHeight - e.clientHeight));`
           : `return Math.max(0, document.documentElement.scrollHeight - innerHeight, ...[...document.querySelectorAll('dialog[open]')].map((e) => e.scrollHeight - e.clientHeight));`);
@@ -649,23 +651,35 @@ async function capturar() {
   await D.toca('.nav [data-v=ruta]', '', 2500);
   await D.foto('c-ruta', 'Ruta', [
     ['.yo', '', 'Tú', 'El punto azul es tu ubicación.'],
-    ['.punto', '', 'Parada', 'El número es el orden de la visita. Tócalo para ver quién es.'],
+    ['.puntos .punto', '', 'Parada', 'El número es el orden de la visita. Tócalo para ver quién es.'],
     ['[data-a=mapa-zoom]', '', 'Acercar y alejar', 'También se puede con dos dedos, o con dos toques seguidos para acercar.'],
     ['[data-a=mapa-todo]', '', 'Ver toda la ruta', 'Acomoda el mapa para que entren todas las paradas.'],
     ['[data-a=mapa-grande]', '', 'Agrandar', 'El mapa ocupa toda la pantalla. Tócalo otra vez para volver a ver la lista.'],
-    ['[data-a=ubicarme]', '', 'Desde mi ubicación', 'Vuelve a ordenar la ruta desde donde estás ahora.'],
-    ['.parada', '', 'La lista', 'Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.'],
-    ['h3', 'Sin ubicación', 'Sin ubicación guardada', 'Socios que aún no tienen punto: se guarda en la primera visita.'],
+    ['[data-a=ubicarme]', '', 'Mi ubicación', 'Actualiza dónde estás. Las visitas que tú no ordenaste se acomodan desde ahí.'],
+    ['.parada .abre', '', 'La lista', 'Socio a visitar, con los días de mora y la distancia desde la parada anterior. Toca para abrir su ficha.'],
+    ['.asa', '', 'Cambiar el orden', 'Mantén el dedo en los puntos y arrastra hacia arriba o hacia abajo. Si solo los tocas, salen más opciones.'],
+    ['.parada small.ambar', '', 'Sin ubicación', 'Ese socio aún no tiene punto y no sale en el mapa. Se guarda en la primera visita.'],
   ]);
-  await D.toca('.punto', '', 900);
+  await D.toca('.puntos .punto', '', 900, 2);
   await D.foto('c-ruta-punto', 'Una parada elegida en el mapa', [
-    ['.punto[aria-pressed=true]', '', 'Parada elegida', 'Se pone negra y más grande.'],
+    ['.puntos .punto[aria-pressed=true]', '', 'Parada elegida', 'Se pone negra y más grande.'],
     ['.tarjeta-mapa .crece', '', 'Quién es', 'Nombre, dirección, días de mora y a qué distancia estás.'],
+    ['.tarjeta-mapa [data-a=parada-primero]', '', 'Ir primero', 'Empiezas por este socio. Los demás se ordenan desde ahí.'],
+    ['.tarjeta-mapa [data-a=parada-despues]', '', 'Para después', 'Lo saca de la ruta por ahora y lo deja al final, sin perderlo.'],
     ['.tarjeta-mapa [data-a=ir]', '', 'Ver ficha', 'Abre todos los datos del socio y el botón para registrar la visita.'],
     ['.tarjeta-mapa [data-a=como-llegar]', '', 'Cómo llegar', 'Muestra la distancia y abre la app de mapas del celular.'],
     ['.tarjeta-mapa .redondo', '', 'Cerrar', 'También se cierra tocando cualquier parte vacía del mapa.'],
   ], { completa: false });
-  await D.toca('.parada', '', 700);
+  await D.toca('.tarjeta-mapa [data-a=parada-despues]', '', 600);
+  await D.toca('.tarjeta-mapa .redondo', '', 400);
+  await D.toca('[data-a=mapa-todo]', '', 700);
+  await D.foto('c-ruta-cambiada', 'La ruta después de cambiarla', [
+    ['.puntos .luego', '', 'En el mapa', 'Las que quedaron para después se ven en gris, con un reloj, y la línea ya no pasa por ellas.'],
+    ['[data-a=ruta-automatica]', '', 'Orden automático', 'Borra tus cambios y vuelve a ordenar todo por cercanía.'],
+    ['.parada.luego .abre', '', 'Para después', 'Aquí quedan las que aplazaste y también aquellas donde no había nadie, con la hora en que fuiste.'],
+    ['[data-a=parada-vuelve]', '', 'Volver a la ruta', 'La pone otra vez entre las visitas pendientes.'],
+  ]);
+  await D.toca('.parada .abre', '', 700);
   await D.toca('.acciones3 > *', '', 700, 2);
   await D.foto('c-llegar', 'Cómo llegar', [
     ['#hoja .nota.f-azul', '', 'Distancia', 'A cuántos metros está y en qué dirección, en línea recta.'],

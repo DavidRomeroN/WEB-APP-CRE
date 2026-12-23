@@ -48,9 +48,10 @@ export const GUIAS = {
   ],
   ruta: [
     { sel: '.plano', titulo: 'Tu mapa', texto: 'Arrástralo con un dedo y acércalo con dos. Funciona sin internet. El punto azul eres tú.' },
-    { sel: '.punto:not([hidden])', titulo: 'Cada parada', texto: 'El número es el orden de la visita. Tócalo para ver quién es, abrir su ficha o ver cómo llegar.' },
+    { sel: '.puntos .punto:not([hidden])', titulo: 'Cada parada', texto: 'El número es el orden de la visita. Tócalo para ver quién es, ir primero ahí o dejarlo para después.' },
     { sel: '.controles', titulo: 'Botones del mapa', texto: 'Acercar, alejar, ver toda la ruta y agrandar el mapa.' },
-    { sel: '[data-a=ubicarme]', titulo: 'Desde donde estás', texto: 'Si te moviste, tócalo para volver a ordenar las visitas desde tu ubicación.' },
+    { sel: '.asa', titulo: 'Cambia el orden', texto: 'Arrastra los puntos hacia arriba o hacia abajo para poner la visita donde quieras. Si solo los tocas, salen más opciones.' },
+    { sel: '[data-a=ubicarme]', titulo: 'Desde donde estás', texto: 'Si te moviste, tócalo para actualizar tu ubicación. Lo que tú no ordenaste se acomoda desde ahí.' },
     { sel: '.parada', titulo: 'La lista en orden', texto: 'Las mismas paradas, con la distancia desde la anterior. Toca una para abrir su ficha.' },
   ],
   equipo: [

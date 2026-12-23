@@ -10,7 +10,7 @@ import { lugar } from './lugar.js';
 export const cofre = new Cofre('crediminka-campo');
 const DIAS_GUARDADAS = 45;
 
-export const E = { perfil: null, lista: null, sync: null, acciones: [], borrador: null, disp: null };
+export const E = { perfil: null, lista: null, sync: null, acciones: [], borrador: null, disp: null, ruta: null };
 let cache = null;
 
 const deHex = (s) => new Uint8Array(s.match(/../g).map((x) => parseInt(x, 16)));
@@ -29,17 +29,17 @@ export async function vincular(secreto, pin, demo = false) {
 }
 
 export async function cargar() {
-  const [perfil, lista, sync, borrador, acciones] = await Promise.all([
-    cofre.leer('docs', 'perfil'), cofre.leer('docs', 'lista'), cofre.leer('docs', 'sync'), cofre.leer('docs', 'borrador'), cofre.todos('acciones'),
+  const [perfil, lista, sync, borrador, ruta, acciones] = await Promise.all([
+    cofre.leer('docs', 'perfil'), cofre.leer('docs', 'lista'), cofre.leer('docs', 'sync'), cofre.leer('docs', 'borrador'), cofre.leer('docs', 'ruta'), cofre.todos('acciones'),
   ]);
-  Object.assign(E, { perfil, lista: lista || null, sync, borrador: borrador || null, acciones: acciones.sort((a, b) => a.secuencia - b.secuencia) });
+  Object.assign(E, { perfil, lista: lista || null, sync, borrador: borrador || null, ruta: ruta || null, acciones: acciones.sort((a, b) => a.secuencia - b.secuencia) });
   E.disp = await derivarDispositivo(deHex(perfil.secreto));
   version();
 }
 
 export function vaciar() {
   cofre.cerrar();
-  Object.assign(E, { perfil: null, lista: null, sync: null, acciones: [], borrador: null, disp: null });
+  Object.assign(E, { perfil: null, lista: null, sync: null, acciones: [], borrador: null, disp: null, ruta: null });
   version();
 }
 
@@ -98,7 +98,20 @@ export async function confirmarGestion(datos) {
   const sinSello = fotos.filter((f) => f.base).map((f) => ({ en: 'adjuntos', id: f.base }));
   const a = await registrar('gestion.registrada', datos, { adjuntos, borrar: [{ en: 'docs', id: 'borrador' }, ...sinSello] });
   E.borrador = null;
+  const c = datos.socio_codigo, r = rutaDeHoy(), sin = (l) => l.filter((x) => x !== c);
+  if ([...r.primero, ...r.despues, ...r.vuelve].includes(c)) await guardarRuta({ primero: sin(r.primero), despues: sin(r.despues), vuelve: sin(r.vuelve) });
   return a;
+}
+
+// ---------- Orden de la ruta ----------
+/**
+ * Los cambios que la persona hizo a la ruta de hoy: `primero` y `despues` como en armarRuta;
+ * `vuelve` son los que no estaban y quiere visitar otra vez. Mañana se empieza de nuevo.
+ */
+export const rutaDeHoy = () => (E.ruta?.fecha === fechaLocal() ? E.ruta : { primero: [], despues: [], vuelve: [] });
+export async function guardarRuta(cambios) {
+  E.ruta = { ...rutaDeHoy(), ...cambios, fecha: fechaLocal() };
+  await cofre.escribir([{ en: 'docs', id: 'ruta', valor: E.ruta }]);
 }
 
 // ---------- Fotos ----------

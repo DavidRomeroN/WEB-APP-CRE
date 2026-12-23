@@ -1327,7 +1327,7 @@
   "titulo": "Ruta",
   "tipo": "movil",
   "ancho": 390,
-  "alto": 917,
+  "alto": 915,
   "marcas": [
    {
     "n": 1,
@@ -1356,8 +1356,8 @@
    },
    {
     "n": 6,
-    "titulo": "Desde mi ubicación",
-    "texto": "Vuelve a ordenar la ruta desde donde estás ahora."
+    "titulo": "Mi ubicación",
+    "texto": "Actualiza dónde estás. Las visitas que tú no ordenaste se acomodan desde ahí."
    },
    {
     "n": 7,
@@ -1366,8 +1366,13 @@
    },
    {
     "n": 8,
-    "titulo": "Sin ubicación guardada",
-    "texto": "Socios que aún no tienen punto: se guarda en la primera visita."
+    "titulo": "Cambiar el orden",
+    "texto": "Mantén el dedo en los puntos y arrastra hacia arriba o hacia abajo. Si solo los tocas, salen más opciones."
+   },
+   {
+    "n": 9,
+    "titulo": "Sin ubicación",
+    "texto": "Ese socio aún no tiene punto y no sale en el mapa. Se guarda en la primera visita."
    }
   ]
  },
@@ -1389,18 +1394,56 @@
    },
    {
     "n": 3,
+    "titulo": "Ir primero",
+    "texto": "Empiezas por este socio. Los demás se ordenan desde ahí."
+   },
+   {
+    "n": 4,
+    "titulo": "Para después",
+    "texto": "Lo saca de la ruta por ahora y lo deja al final, sin perderlo."
+   },
+   {
+    "n": 5,
     "titulo": "Ver ficha",
     "texto": "Abre todos los datos del socio y el botón para registrar la visita."
    },
    {
-    "n": 4,
+    "n": 6,
     "titulo": "Cómo llegar",
     "texto": "Muestra la distancia y abre la app de mapas del celular."
    },
    {
-    "n": 5,
+    "n": 7,
     "titulo": "Cerrar",
     "texto": "También se cierra tocando cualquier parte vacía del mapa."
+   }
+  ]
+ },
+ "c-ruta-cambiada": {
+  "titulo": "La ruta después de cambiarla",
+  "tipo": "movil",
+  "ancho": 390,
+  "alto": 980,
+  "marcas": [
+   {
+    "n": 1,
+    "titulo": "En el mapa",
+    "texto": "Las que quedaron para después se ven en gris, con un reloj, y la línea ya no pasa por ellas."
+   },
+   {
+    "n": 2,
+    "titulo": "Orden automático",
+    "texto": "Borra tus cambios y vuelve a ordenar todo por cercanía."
+   },
+   {
+    "n": 3,
+    "titulo": "Para después",
+    "texto": "Aquí quedan las que aplazaste y también aquellas donde no había nadie, con la hora en que fuiste."
+   },
+   {
+    "n": 4,
+    "titulo": "Volver a la ruta",
+    "texto": "La pone otra vez entre las visitas pendientes."
    }
   ]
  },

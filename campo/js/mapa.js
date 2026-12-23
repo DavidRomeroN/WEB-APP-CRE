@@ -51,9 +51,10 @@ const cargar = () => (pedido ||= fetch(new URL('../mapa/juliaca.json', import.me
 
 /**
  * Pone el mapa dentro de `caja`. `paradas` van en orden de visita; `aqui` es la ubicación del analista.
+ * Las primeras `enRuta` van unidas por la línea; las demás quedaron para después.
  * Las paradas son botones con data-a="punto": los toques los atiende app.js como cualquier otro.
  */
-export async function montarMapa(caja, { aqui, paradas, elegido, alVacio }) {
+export async function montarMapa(caja, { aqui, paradas, enRuta = paradas.length, elegido, alVacio }) {
   vivo?.quitar();
   const lienzo = caja.querySelector('canvas'), x = lienzo.getContext('2d'), capa = caja.querySelector('.puntos');
   const botones = [...capa.querySelectorAll('.punto')], yo = capa.querySelector('.yo');
@@ -99,7 +100,7 @@ export async function montarMapa(caja, { aqui, paradas, elegido, alVacio }) {
     }
     x.setTransform(d, 0, 0, d, 0, 0);
     if (datos) rotular(aPx, k, x0, x1, y0, y1);
-    const camino = [...(mio ? [mio] : []), ...pts];
+    const camino = [...(mio ? [mio] : []), ...pts.slice(0, enRuta)];
     if (camino.length > 1) {
       x.beginPath(); camino.forEach((p, i) => { const [a, b] = aPx(p); if (i) x.lineTo(a, b); else x.moveTo(a, b); });
       x.strokeStyle = '#d81f16'; x.lineWidth = 3; x.setLineDash([2, 7]); x.lineCap = 'round'; x.stroke(); x.setLineDash([]);
@@ -172,7 +173,7 @@ export async function montarMapa(caja, { aqui, paradas, elegido, alVacio }) {
     const i = paradas.findIndex((s) => s.codigo === codigo);
     botones.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     // La tarjeta tapa la parte de abajo: el punto se lleva un poco más arriba del centro.
-    if (mover && i >= 0) { const k = Math.max(vista.k, 0.35); irA(pts[i][0], pts[i][1] + alto * 0.2 / k, k); }
+    if (mover && i >= 0) { const k = Math.max(vista.k, 0.35), tapa = caja.querySelector('.tarjeta-mapa')?.offsetHeight || 0; irA(pts[i][0], pts[i][1] + tapa / 2 / k, k); }
   }
 
   const dedos = new Map();
@@ -209,8 +210,8 @@ export async function montarMapa(caja, { aqui, paradas, elegido, alVacio }) {
   });
   on(caja, 'wheel', (e) => { e.preventDefault(); cancelAnimationFrame(anima); escalar(Math.exp(-e.deltaY * 0.0016), ...enCaja(e)); pedir(); }, { passive: false });
 
-  // Al entrar se ven las primeras paradas. Si la ruta no cambió, queda donde la persona la dejó.
-  const clave = JSON.stringify([aqui && [aqui.lat, aqui.lon], paradas.map((s) => s.codigo)]);
+  // Al entrar se ven las primeras paradas. Si las paradas son las mismas, aunque cambie su orden, queda donde la persona la dejó.
+  const clave = JSON.stringify([aqui && [aqui.lat, aqui.lon], paradas.map((s) => s.codigo).sort()]);
   if (vista.clave !== clave) { [vista.x, vista.y, vista.k] = encuadre([...(mio ? [mio] : []), ...pts.slice(0, 12)]); vista.clave = clave; }
   elegir(elegido);
   dibujar();

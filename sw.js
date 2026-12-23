@@ -1,5 +1,5 @@
 // Generado por version.mjs. No editar a mano.
-const VERSION = 'cmka-72faf64587';
+const VERSION = 'cmka-8ef4af3068';
 const ARCHIVOS = [
   "campo/",
   "agencia/",
@@ -12,6 +12,7 @@ const ARCHIVOS = [
   "campo/iconos/icono-mask-512.png",
   "campo/iconos/icono.svg",
   "campo/js/app.js",
+  "campo/js/arrastrar.js",
   "campo/js/estado.js",
   "campo/js/guias.js",
   "campo/js/lugar.js",

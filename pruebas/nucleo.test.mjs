@@ -308,3 +308,12 @@ test('mapa: trae las calles de Juliaca y ningún dato fuera de lo que dibuja', a
   assert.ok(m.lineas.length > 5000);
   for (const [c, n, ...p] of m.lineas) assert.ok(c >= 0 && c <= 5 && m.nombres[n] != null && p.length >= 4 && p.length % 2 === 0 && p.every(Number.isInteger));
 });
+test('ruta: respeta lo que la persona cambió y ordena sola el resto', () => {
+  const s = (codigo, lon) => ({ codigo, lat: lon == null ? null : 0, lon }), l = [s('a', 1), s('b', 2), s('c', 3), s('d', 4), s('x', null)], aqui = { lat: 0, lon: 0 };
+  const ver = (c) => { const r = D.armarRuta(aqui, l, c); return [r.orden.map((y) => y.codigo).join(''), r.despues.map((y) => y.codigo).join('')]; };
+  assert.deepEqual(ver(), ['abcdx', '']);
+  assert.deepEqual(ver({ primero: ['d'] }), ['dcbax', '']);              // empieza por d y sigue por lo más cercano a d
+  assert.deepEqual(ver({ despues: ['a'] }), ['bcdx', 'a']);
+  assert.deepEqual(ver({ primero: ['x', 'c'], despues: ['b'] }), ['xcda', 'b']);
+  assert.deepEqual(ver({ primero: ['ya-no-esta', 'b'], despues: ['tampoco'] })[0].slice(0, 1), 'b');
+});

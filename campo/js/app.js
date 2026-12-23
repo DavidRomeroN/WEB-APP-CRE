@@ -7,6 +7,7 @@ import * as D from './estado.js';
 import * as P from './pantallas.js';
 import { prepararLugar } from './lugar.js';
 import { montarMapa, mapa } from './mapa.js';
+import { reordenable } from './arrastrar.js';
 import { crearGuia } from '../../nucleo/guia.js';
 import { GUIAS } from './guias.js';
 
@@ -67,15 +68,28 @@ function pintar(nueva = false) {
 
 // ---------- Mapa de la ruta ----------
 function ponerMapa() {
-  const paradas = P.paradas();
+  const { paradas, enRuta } = P.enMapa();
   if (S.punto && !paradas.some((s) => s.codigo === S.punto)) elegirPunto(null);
-  montarMapa($('.plano'), { aqui: S.aqui, paradas, elegido: S.punto, alVacio: () => elegirPunto(null) }).catch(fallo);
+  montarMapa($('.plano'), { aqui: S.aqui, paradas, enRuta, elegido: S.punto, alVacio: () => elegirPunto(null) }).catch(fallo);
 }
 function elegirPunto(codigo) {
   S.punto = codigo || null;
   $('#punto-elegido').innerHTML = html`${P.tarjetaPunto()}`;
   mapa.elegir(S.punto, true);
 }
+
+// ---------- Cambiar la ruta ----------
+const sinEl = (l, c) => l.filter((x) => x !== c);
+/** Guarda el cambio y vuelve a dibujar la ruta sin mover el mapa ni la lista. */
+let avisoRuta = null; // solo se ve el último, para que no se amontonen sobre la lista
+async function cambiarRuta(cambios, aviso) {
+  if (hoja.open) cerrarHoja();
+  await D.guardarRuta(cambios);
+  if (actual().v === 'ruta') pintar();
+  avisoRuta?.remove();
+  avisoRuta = aviso ? avisar(aviso) : null;
+}
+reordenable(raiz, (codigos) => cambiarRuta({ primero: codigos }).catch(fallo));
 
 // ---------- Guía de la primera vez ----------
 const guia = crearGuia('cmka-guia-campo', GUIAS, () => avisar(cofre.abierto ? 'Puedes verla otra vez en Mi perfil.' : 'Podrás verla otra vez en Mi perfil.'));
@@ -108,6 +122,7 @@ function avisar(t, mal = false, boton) {
   if (boton) d.querySelector('button').onclick = boton.hacer;
   $('#avisos').append(d);
   if (!boton) setTimeout(() => d.remove(), mal ? 6000 : 3500);
+  return d;
 }
 async function ocupado(texto, hacer) {
   S.ocupado = texto; pintar();
@@ -422,6 +437,11 @@ const A = {
     location.href = canal === 'whatsapp' ? `whatsapp://send?phone=${numeroWhatsApp(s.celular)}&text=${t}` : `sms:${s.celular}?body=${t}`;
   },
   punto: (v) => elegirPunto(v === S.punto ? null : v),
+  'opciones-parada': (v) => abrirHoja(P.hojaParada(D.socio(v))),
+  'parada-primero': (v) => { const r = D.rutaDeHoy(); return cambiarRuta({ primero: [v, ...sinEl(r.primero, v)], despues: sinEl(r.despues, v) }, `Empiezas por ${D.socio(v).nombre}`); },
+  'parada-despues': (v) => { const r = D.rutaDeHoy(); return cambiarRuta({ primero: sinEl(r.primero, v), vuelve: sinEl(r.vuelve, v), despues: D.socio(v).hechoHoy ? r.despues : [...sinEl(r.despues, v), v] }, `${D.socio(v).nombre} queda para después`); },
+  'parada-vuelve': (v) => { const r = D.rutaDeHoy(); return cambiarRuta({ despues: sinEl(r.despues, v), vuelve: D.socio(v).hechoHoy ? [...sinEl(r.vuelve, v), v] : r.vuelve }, `${D.socio(v).nombre} está otra vez en la ruta`); },
+  'ruta-automatica': () => cambiarRuta({ primero: [], despues: [], vuelve: [] }, 'La ruta se ordenó por cercanía'),
   'mapa-zoom': (v) => mapa.acercar(Number(v)),
   'mapa-todo': () => mapa.todo(),
   'mapa-grande': () => {

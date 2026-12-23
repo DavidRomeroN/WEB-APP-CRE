@@ -52,6 +52,8 @@ Vincular un celular (una sola vez): *Analistas* → *Código* y escanearlo en pe
 - Cubre las calles de Juliaca y las carreteras de los alrededores (Puno, Lampa, Huancané). Fuera de la ciudad se ven los puntos, pero no las calles chicas.
 - Para traer calles nuevas de OpenStreetMap: `node mapa.mjs` y después `node version.mjs`. Los datos son © OpenStreetMap (licencia ODbL): el aviso del mapa no se debe quitar.
 
+- El orden se puede cambiar (*Ir primero*, *Para después* o arrastrando, `campo/js/arrastrar.js`). Se guarda cifrado en el celular, vale solo por ese día y no va a la agencia. La regla está en `armarRuta` (`nucleo/dominio.js`).
+
 ## Guía de la primera vez
 
 - Los textos están en `campo/js/guias.js` y `agencia/guias.js`; cómo se muestra, en `nucleo/guia.js`. Si cambia un botón, revisar ahí su selector: un paso cuyo botón no está en la pantalla se salta.
