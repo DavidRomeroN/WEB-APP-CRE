@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base de datos · Crediminka</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../campo/iconos/icono.svg" type="image/svg+xml">
+<!-- Generado por base-de-datos/generar.mjs. Editar plantilla.html, editor.css, editor.js, dbml.js o crediminka.dbml, no este archivo. -->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="barra">
+  <svg class="logo" viewBox="0 0 530 530" aria-hidden="true"><rect width="530" height="530" rx="116" fill="#fe2e24"/><g transform="translate(85 121)"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></g></svg>
+  <div class="titulo"><input id="titulo" aria-label="Nombre del diagrama" spellcheck="false" maxlength="80"><small id="guardado" role="status"></small></div>
+  <details class="menu" id="menu-archivo"><summary class="bt">Archivo</summary><div>
+    <button data-h="abrir">Abrir un archivo…<small>.dbml o .sql</small></button>
+    <hr><p>Descargar</p>
+    <button data-h="bajar" data-v="dbml">Código DBML<small>para seguir editando</small></button>
+    <button data-h="bajar" data-v="png">Imagen PNG</button>
+    <button data-h="bajar" data-v="svg">Imagen SVG<small>no pierde calidad</small></button>
+    <button data-h="imprimir">Imprimir o PDF</button>
+    <button data-h="bajar" data-v="sqlite">SQL para SQLite</button>
+    <button data-h="bajar" data-v="postgres">SQL para PostgreSQL</button>
+    <button data-h="bajar" data-v="mysql">SQL para MySQL</button>
+    <hr>
+    <button data-h="vacio">Empezar uno vacío</button>
+    <button data-h="original">Volver al de Crediminka</button>
+  </div></details>
+  <span class="junto"><button class="bt ico" data-h="deshacer" id="b-deshacer" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="bt ico" data-h="rehacer" id="b-rehacer" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button></span>
+  <button class="bt" data-h="tabla-nueva"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tabla</span></button>
+  <div class="buscar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="buscar" type="search" placeholder="Buscar tabla o campo" aria-label="Buscar tabla o campo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hallados"><ul id="hallados" role="listbox" hidden></ul></div>
+  <button class="bt" data-h="codigo" id="b-codigo" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Código</span></button>
+  <button class="bt ico" data-h="ayuda" title="Cómo se usa" aria-label="Cómo se usa">?</button>
+</header>
+<main id="marco">
+  <section id="codigo" aria-label="Código del diagrama">
+    <div class="hoja"><pre id="numeros" aria-hidden="true"></pre><div class="papel"><pre id="pintado" aria-hidden="true"></pre><textarea id="texto" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Código DBML"></textarea></div></div>
+    <div id="problemas" role="status"></div>
+  </section>
+  <div id="divisor" role="separator" aria-orientation="vertical" aria-label="Ancho del código" tabindex="0"></div>
+  <section id="mesa" aria-label="Diagrama">
+    <svg id="lienzo" xmlns="http://www.w3.org/2000/svg"><g id="mundo"><g id="c-grupos"></g><g id="c-lineas"></g><g id="c-tablas"></g><path id="tirante" class="tirante" d=""/></g></svg>
+    <p id="vacio" hidden>Todavía no hay tablas.<br><button class="bt lleno" data-h="tabla-nueva">Crear la primera tabla</button></p>
+    <div class="flota" role="toolbar" aria-label="Vista">
+      <button class="bt ico" data-h="alejar" aria-label="Alejar" title="Alejar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="bt" data-h="cien" id="b-zoom" title="Ver al 100 %">100 %</button>
+      <button class="bt ico" data-h="acercar" aria-label="Acercar" title="Acercar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="bt" data-h="ajustar" title="Ver todo (tecla 0)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Ver todo</span></button>
+      <i></i>
+      <details class="menu arriba" id="menu-ordenar"><summary class="bt">Ordenar</summary><div>
+        <button data-h="ordenar" data-v="grupos">Por grupos<small>cada tema junto</small></button>
+        <button data-h="ordenar" data-v="niveles">De izquierda a derecha<small>según las relaciones</small></button>
+        <button data-h="ordenar" data-v="compacto">Compacto<small>lo más junto posible</small></button>
+      </div></details>
+      <details class="menu arriba" id="menu-ver"><summary class="bt">Mostrar</summary><div>
+        <button data-h="detalle" data-v="todo" role="menuitemradio">Todos los campos</button>
+        <button data-h="detalle" data-v="llaves" role="menuitemradio">Solo llaves y relaciones</button>
+        <button data-h="detalle" data-v="nombres" role="menuitemradio">Solo los nombres</button>
+        <hr><button data-h="mapita" id="b-mapita" role="menuitemcheckbox">Mapa pequeño</button>
+      </div></details>
+    </div>
+    <svg id="mapita" aria-hidden="true"></svg>
+    <aside id="panel" aria-label="Editar" hidden></aside>
+    <div id="globo" role="tooltip" hidden></div>
+    <div id="aviso" role="status"></div>
+  </section>
+</main>
+<section id="impreso" aria-hidden="true"></section>
+<dialog id="ayuda" aria-labelledby="ay-t"><h2 id="ay-t">Cómo se usa</h2>
+  <dl>
+    <dt>Mover una tabla</dt><dd>Arrástrala. Si arrastras el nombre de un grupo, se mueve todo el grupo.</dd>
+    <dt>Editar una tabla</dt><dd>Haz clic en ella: se abre un panel con su nombre, sus campos y sus relaciones.</dd>
+    <dt>Crear una tabla</dt><dd>Botón «Tabla», o doble clic en un espacio vacío.</dd>
+    <dt>Unir dos tablas</dt><dd>Pasa el mouse por un campo y arrastra el punto que aparece al costado hasta el otro campo. También se puede desde el panel.</dd>
+    <dt>Moverte por el diagrama</dt><dd>Arrastra el fondo o usa la rueda. Con Ctrl y la rueda te acercas. En pantalla táctil, con dos dedos.</dd>
+    <dt>Si te pierdes</dt><dd>Pulsa «Ver todo».</dd>
+    <dt>Escribir el código</dt><dd>El código y el dibujo son lo mismo: si cambias uno, cambia el otro. Es el mismo lenguaje de dbdiagram.io (DBML).</dd>
+    <dt>Guardar</dt><dd>Se guarda solo, en este navegador. Nadie más lo ve. Para llevarlo a otra PC o pasárselo a alguien: Archivo → Código DBML, y allá Archivo → Abrir.</dd>
+  </dl>
+  <p class="nota">Aquí va solo la estructura. No escribas datos de socios.</p>
+  <form method="dialog"><button class="bt lleno">Entendido</button></form>
+</dialog>
+<input type="file" id="archivo" accept=".dbml,.sql,.txt" hidden aria-label="Abrir un archivo">
+<datalist id="tipos"><option>uuid<option>varchar<option>text<option>integer<option>decimal<option>boolean<option>date<option>time<option>timestamp<option>json</datalist>
+<script type="module">/*JS*/</script>
+</body>
+</html>

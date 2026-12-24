@@ -7,6 +7,7 @@ HTML, CSS y JavaScript puros. Sin librerías, sin compilar y sin servidor de dat
 | `campo/` | La app del celular (PWA). Funciona sin internet. |
 | `agencia/` | Pantalla de escritorio: carga el Excel del Core, crea las listas y recibe las gestiones. Reemplaza por ahora al Servidor y a la App Gerencia. |
 | `nucleo/` | Lo que comparten: reglas de mora, cifrado, formato del paquete, lector de Excel. |
+| `base-de-datos/` | Editor del diagrama de la base de datos: solo la estructura, ningún dato. |
 | `pruebas/` | Pruebas automáticas del núcleo. |
 
 ## Probar en esta PC
@@ -86,6 +87,18 @@ node C:\CREDIMINKA\web\manual\generar.mjs
 ```
 
 - Rehacerlo después de cambiar pantallas. Si solo cambió el texto: `node manual/generar.mjs --solo-armar`.
+
+## Editor de la base de datos
+
+- En la web: `base-de-datos/`. También se abre con doble clic en `base-de-datos/index.html`, sin internet.
+- El código y el dibujo son lo mismo: se edita cualquiera de los dos. Usa DBML, el lenguaje de dbdiagram.io, y descarga DBML, PNG, SVG, PDF y SQL.
+- **Lo que cada persona cambia se guarda solo en su navegador.** Para que el cambio sea el oficial: *Archivo → Código DBML*, reemplazar con ese archivo `base-de-datos/crediminka.dbml`, y después:
+
+```powershell
+node C:\CREDIMINKA\web\base-de-datos\generar.mjs
+```
+
+- El SQL que descarga trae tablas, llaves, índices y relaciones. No trae las listas de valores permitidos, los disparadores ni las vistas: eso está en `esquema.sql`, fuera de este repositorio.
 
 ## Archivos por WhatsApp
 

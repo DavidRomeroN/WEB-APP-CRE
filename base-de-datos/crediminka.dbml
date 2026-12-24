@@ -1,0 +1,269 @@
+// Base de datos de Crediminka. Solo la estructura: aquí no va ningún dato de socios.
+// El dinero se guarda en céntimos enteros: 32000 es S/ 320.00.
+
+// ---------- Personas y celulares ----------
+
+Table personas [headercolor: #5B84E0] {
+  id uuid [primary key, note: 'Identifica a la persona. No cambia aunque cambie su nombre.']
+  nombre varchar [not null, note: 'Nombre que se ve en la app y en los reportes.']
+  rol varchar [not null, note: 'Qué puede hacer: el titular reparte a sus practicantes; la oficina carga el Excel y recibe gestiones. Valores: titular, practicante, oficina.']
+  nombre_core varchar [note: 'Cómo figura en el Excel del Core. Sirve para saber qué socios son suyos. Solo titulares.']
+  titular_id uuid [ref: ?>? personas.id, note: 'A qué titular acompaña. Solo practicantes.']
+  usuario varchar [unique, note: 'Con qué usuario entra a la PC. Solo oficina.']
+  clave_hash varchar [note: 'Su clave, guardada de forma que nadie la puede leer. Solo oficina.']
+  activo boolean [not null, note: 'Si sigue trabajando. De alguien dado de baja no se aceptan archivos.']
+  creado_en timestamp [not null, note: 'Cuándo se registró.']
+
+  Note: 'Saber quién es cada quien: el analista titular, el practicante que lo acompaña y la persona de oficina que usa la PC de la agencia.'
+}
+
+Table dispositivos [headercolor: #5B84E0] {
+  id uuid [primary key, note: 'Identifica al celular. Sale del código QR.']
+  persona_id uuid [not null, ref: ?> personas.id, note: 'De quién es.']
+  secreto_cifrado varchar [not null, note: 'La llave que abre sus archivos, guardada cifrada. Es el dato más delicado de toda la base.']
+  estado varchar [not null, note: 'Si vale o no. De un celular perdido o reemplazado no se acepta nada. Valores: activo, reemplazado, perdido.']
+  creado_en timestamp [not null, note: 'Cuándo se creó su código.']
+  cerrado_en timestamp [note: 'Cuándo dejó de valer.']
+
+  Note: 'Saber de qué celular viene cada archivo y tener la llave para abrirlo.'
+}
+
+TableGroup "Personas y celulares" [color: #5B84E0] {
+  personas
+  dispositivos
+}
+
+// ---------- Cartera del Core ----------
+
+Table importaciones [headercolor: #4FA66B] {
+  id uuid [primary key, note: 'Identifica a esa carga.']
+  archivo varchar [not null, note: 'Nombre del Excel.']
+  sha256 varchar [not null, note: 'Huella del archivo. Avisa si se cargó dos veces el mismo.']
+  fecha_corte date [not null, note: 'De qué día son los datos. Desde ahí se siguen contando los días de mora.']
+  importado_en timestamp [not null, note: 'Cuándo se cargó.']
+  importado_por uuid [not null, ref: ?> personas.id, note: 'Quién lo cargó.']
+  filas_leidas integer [not null, note: 'Cuántas filas entraron bien.']
+  problemas json [note: 'Las filas que no se pudieron leer y por qué.']
+
+  Note: 'Saber de qué día son los datos y qué archivo los trajo.'
+}
+
+Table socios [headercolor: #4FA66B] {
+  codigo varchar [primary key, note: 'El código del Core. Es texto para no perder los ceros de adelante.']
+  nombre varchar [not null, note: 'Nombre completo.']
+  celular varchar [note: 'Para llamar o escribirle.']
+  direccion varchar [note: 'Dónde vive o trabaja.']
+  referencia varchar [note: 'Cómo reconocer el lugar.']
+  lat decimal [note: 'Ubicación en el mapa: norte y sur.']
+  lon decimal [note: 'Ubicación en el mapa: este y oeste.']
+  actualizado_en timestamp [not null, note: 'Última vez que cambió la ficha.']
+
+  Note: 'La ficha del socio: cómo ubicarlo y cómo llamarlo. Una sola fila por socio, aunque aparezca en muchos Excel.'
+}
+
+Table cartera [headercolor: #4FA66B] {
+  importacion_id uuid [not null, ref: ?> importaciones.id, note: 'De qué Excel salió.']
+  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'De qué socio es.']
+  analista_core varchar [not null, note: 'El analista tal como lo escribe el Core.']
+  titular_id uuid [ref: ?>? personas.id, note: 'El titular que le corresponde. Vacío si ese analista aún no está registrado.']
+  dias_mora integer [not null, note: 'Días de atraso el día del corte. Define si toca llamar, visitar o notificar.']
+  saldo_vencido integer [not null, note: 'Lo que debe ya vencido, en céntimos.']
+  cuotas_vencidas integer [not null, note: 'Cuántas cuotas debe.']
+  estado varchar [not null, note: 'La situación que da el Core.']
+  ultimo_pago date [note: 'Fecha del último pago en Caja. Sirve para comprobar lo que informó el analista.']
+
+  indexes {
+    (importacion_id, socio_codigo) [pk]
+  }
+
+  Note: 'La deuda del socio en cada Excel. Se guarda la de cada día, no solo la última: así se ve si la mora sube o baja y si pagó después de una visita.'
+}
+
+TableGroup "Cartera del Core" [color: #4FA66B] {
+  importaciones
+  socios
+  cartera
+}
+
+// ---------- Reparto del trabajo ----------
+
+Table asignaciones [headercolor: #D39A2C] {
+  id uuid [primary key, note: 'Identifica a la asignación.']
+  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'Qué socio.']
+  practicante_id uuid [not null, ref: ?> personas.id, note: 'Quién lo atiende.']
+  accion_id uuid [not null, ref: ?> acciones.id, note: 'Con qué registro se asignó. Ahí está qué titular lo hizo.']
+  desde timestamp [not null, note: 'Desde cuándo.']
+  hasta timestamp [note: 'Hasta cuándo. Vacío quiere decir que sigue vigente.']
+
+  Note: 'Saber qué practicante lleva a cada socio, desde cuándo y hasta cuándo.'
+}
+
+Table visitas_grupales [headercolor: #D39A2C] {
+  id uuid [primary key, note: 'Identifica a la salida.']
+  fecha date [not null, note: 'Qué día.']
+  hora time [not null, note: 'A qué hora.']
+  lugar varchar [not null, note: 'Dónde se juntan.']
+  titular_id uuid [ref: ?>? personas.id, note: 'Para qué equipo es. Vacío quiere decir para todos.']
+
+  Note: 'Avisar a los analistas de las salidas en grupo. Les aparece en el celular.'
+}
+
+Table listas [headercolor: #D39A2C] {
+  id uuid [primary key, note: 'Identifica al archivo entregado.']
+  dispositivo_id uuid [not null, ref: ?> dispositivos.id, note: 'Para qué celular es.']
+  importacion_id uuid [not null, ref: ?> importaciones.id, note: 'De qué Excel salieron los datos.']
+  numero integer [not null, note: 'Sube de 1 en 1. El celular rechaza una lista con número menor o igual.']
+  creada_en timestamp [not null, note: 'Cuándo se creó.']
+  cantidad_socios integer [not null, note: 'Cuántos socios llevaba.']
+
+  indexes {
+    (dispositivo_id, numero) [unique]
+  }
+
+  Note: 'Saber qué lista se le dio a cada celular y con datos de qué día. El número evita que se cargue una lista vieja.'
+}
+
+TableGroup "Reparto del trabajo" [color: #D39A2C] {
+  asignaciones
+  visitas_grupales
+  listas
+}
+
+// ---------- Lo que llega del campo ----------
+
+Table paquetes [headercolor: #8F74DB] {
+  id uuid [primary key, note: 'Identifica al archivo recibido.']
+  dispositivo_id uuid [not null, ref: ?> dispositivos.id, note: 'De qué celular vino.']
+  creado_en timestamp [not null, note: 'Hora del celular al prepararlo.']
+  recibido_en timestamp [not null, note: 'Hora de la PC al recibirlo.']
+  secuencia_desde integer [not null, note: 'Primer registro que trae.']
+  secuencia_hasta integer [not null, note: 'Último registro que trae. Si hay un salto, se sabe que falta algo.']
+  nuevas integer [not null, note: 'Cuántos registros eran nuevos.']
+  repetidas integer [not null, note: 'Cuántos ya se tenían. No se duplican.']
+  rechazadas integer [not null, note: 'Cuántos no eran de esa persona.']
+  reloj_adelantado boolean [not null, note: 'Si el celular tenía la hora adelantada más de 10 minutos.']
+
+  Note: 'El cuaderno de entrada: qué archivo llegó, de qué celular y cuándo.'
+}
+
+Table acciones [headercolor: #8F74DB] {
+  id uuid [primary key, note: 'Nace en el celular. Si el mismo registro llega dos veces, se guarda una sola vez.']
+  tipo varchar [not null, note: 'Qué se hizo.']
+  version integer [not null, note: 'Con qué formato se guardó, por si la app cambia más adelante.']
+  persona_id uuid [not null, ref: ?> personas.id, note: 'Quién lo hizo.']
+  paquete_id uuid [not null, ref: ?> paquetes.id, note: 'En qué archivo llegó. Por ahí se sabe el celular.']
+  secuencia integer [not null, note: 'Número de orden en ese celular. Sirve para descubrir si falta alguno.']
+  orden_global integer [not null, unique, note: 'El orden oficial en la agencia. No depende de la hora del celular.']
+  creada_en timestamp [not null, note: 'Fecha y hora del celular: cuándo se hizo.']
+  corrige_a uuid [ref: ?>? acciones.id, note: 'Si es una anulación, a qué registro anula.']
+  datos json [not null, note: 'Todo lo que se llenó, tal como llegó.']
+
+  Note: 'El original de todo lo que se hizo en el celular. Nunca se modifica ni se borra. Si otra tabla se daña, se rehace leyendo esta.'
+}
+
+Table gestiones [headercolor: #8F74DB] {
+  id uuid [primary key, ref: - acciones.id, note: 'El mismo id de su acción: una gestión, una acción.']
+  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'A qué socio.']
+  tipo varchar [not null, note: 'Cómo se le buscó. Valores: visita, llamada, mensaje.']
+  dias_mora integer [not null, note: 'Días de atraso que tenía ese día.']
+  tramo varchar [not null, note: 'Lo que tocaba hacer según su mora. Valores: llamada, visita, notificacion.']
+  atendio varchar [note: 'Quién respondió. Vacío en los mensajes. Valores: socio, tercero, nadie.']
+  tercero_nombre varchar [note: 'Nombre del familiar o vecino, si lo dio.']
+  tercero_relacion varchar [note: 'Qué es del socio.']
+  informe varchar [note: 'Lo que averiguó del titular cuando no lo encontró.']
+  resultado varchar [not null, note: 'En qué quedó. Valores: informacion, pago_campo, compromiso, reestructuracion, hostil, sin_acuerdo, sin_contacto, mensaje_enviado.']
+  monto integer [note: 'Cuánto pagó o cuánto prometió, en céntimos.']
+  recibo varchar [note: 'Número de recibo, si pagó en campo.']
+  fecha_compromiso date [note: 'Qué día prometió pagar.']
+  compromete varchar [note: 'Quién se comprometió. Valores: socio, tercero.']
+  modalidad varchar [note: 'Qué pide, si quiere reestructurar. Valores: refinanciamiento, reprogramacion.']
+  canal varchar [note: 'Por dónde se envió, si fue un mensaje. Valores: whatsapp, sms.']
+  nota varchar [note: 'Comentario libre del analista.']
+  lat decimal [note: 'Dónde estaba el analista: norte y sur.']
+  lon decimal [note: 'Dónde estaba el analista: este y oeste.']
+  precision_m integer [note: 'Margen de error del GPS, en metros.']
+  sin_gps_motivo varchar [note: 'Por qué no hubo ubicación.']
+  punto_domicilio boolean [not null, note: 'Si ese punto pasa a ser la ubicación del socio.']
+  notificacion boolean [note: 'Si dejó la notificación. Solo desde 10 días de mora.']
+  notificacion_motivo varchar [note: 'Por qué no la dejó.']
+
+  Note: 'La tabla principal: qué pasó con el socio. Es el mismo registro de «acciones», pero ordenado en campos para poder buscar y sacar reportes.'
+}
+
+Table conductas [headercolor: #8F74DB] {
+  gestion_id uuid [not null, ref: ?> gestiones.id, note: 'En qué gestión pasó.']
+  conducta varchar [not null, note: 'Qué pasó. Valores: Se negó a pagar, Insultos, Amenazas, Agresión.']
+
+  indexes {
+    (gestion_id, conducta) [pk]
+  }
+
+  Note: 'Anotar qué ocurrió si el socio fue hostil. Va aparte porque en una visita puede pasar más de una cosa.'
+}
+
+Table fotos [headercolor: #8F74DB] {
+  gestion_id uuid [not null, ref: ?> gestiones.id, note: 'De qué visita es.']
+  sha256 varchar [not null, note: 'Huella de la foto. Demuestra que nadie la cambió y le da nombre al archivo.']
+  rol varchar [not null, note: 'Qué muestra. Valores: lugar, notificacion.']
+  bytes integer [not null, note: 'Cuánto pesa.']
+  recibida boolean [not null, note: 'Si la foto llegó bien. Si dice no, hay que pedirla.']
+
+  indexes {
+    (gestion_id, sha256) [pk]
+  }
+
+  Note: 'Saber qué fotos tiene cada visita y dónde están. La foto no va dentro de la base: va en una carpeta cifrada, para que la base no pese tanto.'
+}
+
+TableGroup "Lo que llega del campo" [color: #8F74DB] {
+  paquetes
+  acciones
+  gestiones
+  conductas
+  fotos
+}
+
+// ---------- Control de la agencia ----------
+
+Table ajustes [headercolor: #8A94A6] {
+  id integer [primary key, note: 'Siempre es 1: solo hay una fila.']
+  agencia varchar [not null, note: 'Nombre de la agencia.']
+  llamada_hasta integer [not null, note: 'Hasta cuántos días de mora basta con llamar.']
+  visita_hasta integer [not null, note: 'Hasta cuántos días toca visitar. Después, visita y notificación.']
+  aviso_con_nombre boolean [not null, note: 'Si el aviso de WhatsApp lleva el nombre del socio. Por defecto, solo el código.']
+
+  Note: 'Las reglas que la agencia puede cambiar sin tocar el programa. Tiene una sola fila.'
+}
+
+Table bitacora [headercolor: #8A94A6] {
+  id integer [primary key, note: 'Número de orden.']
+  fecha timestamp [not null, note: 'Cuándo.']
+  persona_id uuid [not null, ref: ?> personas.id, note: 'Quién.']
+  que_hizo varchar [not null, note: 'Qué hizo.']
+  sobre varchar [note: 'A qué o a quién afectó.']
+
+  Note: 'Saber quién hizo cada cambio importante en la oficina: una baja, un cambio de celular, una copia o un reporte descargado.'
+}
+
+TableGroup "Control de la agencia" [color: #8A94A6] {
+  ajustes
+  bitacora
+}
+
+// ---------- Para más adelante ----------
+
+Table prospectos [headercolor: #8A94A6] {
+  id uuid [primary key, ref: - acciones.id, note: 'El mismo id de su acción.']
+  nombre varchar [not null, note: 'Nombre completo.']
+  dni varchar [note: 'Solo si acepta darlo.']
+  celular varchar [note: 'Para llamarlo.']
+  direccion varchar [note: 'Dónde encontrarlo.']
+  actividad varchar [note: 'En qué trabaja.']
+  acepto_en timestamp [not null, note: 'Cuándo aceptó que se guarden sus datos.']
+
+  Note: 'Anotar a personas interesadas en ser socios. La app todavía no tiene esta pantalla, así que no hace falta crear la tabla ahora.'
+}
+
+TableGroup "Para más adelante" [color: #8A94A6] {
+  prospectos
+}

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base de datos · Crediminka</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../campo/iconos/icono.svg" type="image/svg+xml">
+<!-- Generado por base-de-datos/generar.mjs. Editar plantilla.html, editor.css, editor.js, dbml.js o crediminka.dbml, no este archivo. -->
+<style>:root { --rojo: #fe2e24; --rojo-osc: #c81b12; --rojo-s: #ffeceb; --tinta: #1e1a1a; --gris: #6f6664; --fondo: #f7f4f2; --linea: #e6dfdb; --azul: #2563eb; --ambar: #8a5a00; --ambar-s: #fff6d6;
+  --noche: #231e1d; --letra: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; --codigo: 420px;
+  color-scheme: light; font-family: var(--letra); color: var(--tinta); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { display: flex; flex-direction: column; height: 100dvh; font-size: 14px; line-height: 1.4; background: var(--fondo); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; text-align: left; }
+button, summary { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+.i { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.barra { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--linea); position: relative; z-index: 5; }
+.logo { width: 32px; height: 32px; flex: none; }
+.titulo { flex: 1 1 160px; min-width: 90px; display: flex; flex-direction: column; }
+.titulo input { border: 0; background: none; font-weight: 700; font-size: 15px; padding: 1px 6px; border-radius: 6px; width: 100%; text-overflow: ellipsis; }
+.titulo small { color: var(--gris); font-size: 12px; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .titulo small.mal { color: var(--rojo-osc); font-weight: 600; }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 12px; border-radius: 9px; font-weight: 600; white-space: nowrap; list-style: none; cursor: pointer; }
+.bt.ico { padding: 0; width: 36px; } .junto { display: flex; }
+.bt::-webkit-details-marker { display: none; }
+.bt:active { background: var(--linea); } .bt[aria-pressed=true], .menu[open] > .bt { background: var(--fondo); }
+.bt:disabled { opacity: .35; cursor: default; }
+.bt.lleno { background: var(--rojo-osc); color: #fff; } .bt.lleno:active { background: #a5140c; }
+.bt.borde { border: 1px solid var(--linea); background: #fff; } .bt.peligro { color: var(--rojo-osc); }
+@media (hover: hover) { .bt:hover:not(:disabled) { background: var(--fondo); } .bt.lleno:hover:not(:disabled) { background: #a5140c; } }
+
+.menu { position: relative; } .menu > div { position: absolute; top: calc(100% + 6px); left: 0; min-width: 236px; background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px rgb(60 25 18 / .16); z-index: 20; max-height: min(74vh, 560px); overflow-y: auto; }
+.menu.arriba > div { top: auto; bottom: calc(100% + 10px); }
+.menu > div button { display: flex; flex-direction: column; width: 100%; padding: 8px 10px; border-radius: 8px; font-weight: 600; } .menu small { color: var(--gris); font-weight: 400; font-size: 12px; }
+.menu > div button:active { background: var(--linea); } @media (hover: hover) { .menu > div button:hover { background: var(--fondo); } }
+.menu hr { border: 0; border-top: 1px solid var(--linea); margin: 6px 4px; } .menu p { font-size: 12px; color: var(--gris); padding: 4px 10px 2px; }
+.menu [aria-checked=true] { padding-left: 28px; position: relative; } .menu [aria-checked=false] { padding-left: 28px; } .menu [aria-checked=true]::before { content: '✓'; position: absolute; left: 10px; color: var(--rojo-osc); }
+
+.buscar { position: relative; flex: 0 1 230px; min-width: 110px; } .buscar .i { position: absolute; left: 10px; top: 10px; color: var(--gris); }
+.buscar input { width: 100%; height: 36px; border: 1px solid var(--linea); border-radius: 9px; padding: 0 8px 0 34px; background: var(--fondo); }
+#hallados { position: absolute; right: 0; top: 42px; width: max(100%, 280px); list-style: none; padding: 6px; background: #fff; border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 10px 30px rgb(60 25 18 / .16); max-height: 340px; overflow-y: auto; }
+#hallados li { padding: 7px 10px; border-radius: 8px; cursor: pointer; } #hallados li small { color: var(--gris); display: block; } #hallados [aria-selected=true] { background: var(--fondo); } #hallados .nada { color: var(--gris); cursor: default; }
+
+main { flex: 1; min-height: 0; display: flex; position: relative; }
+#codigo { flex: none; color-scheme: dark; scrollbar-color: #6b5f5c transparent; width: var(--codigo); min-width: 0; background: var(--noche); color: #f4eeeb; display: flex; flex-direction: column; }
+.sin-codigo #codigo, .sin-codigo #divisor { display: none; }
+#divisor { flex: none; width: 7px; margin: 0 -3px; cursor: col-resize; z-index: 3; touch-action: none; } #divisor:hover, #divisor:active { background: rgb(37 99 235 / .5); }
+.hoja { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: flex-start; overscroll-behavior: contain; }
+.hoja pre, .hoja textarea { font: 13px/20px var(--mono); tab-size: 2; white-space: pre; margin: 0; letter-spacing: 0; font-variant-ligatures: none; }
+#numeros { position: sticky; left: 0; z-index: 2; background: var(--noche); color: #9b8f8b; text-align: right; padding: 12px 10px 40px 14px; min-height: 100%; user-select: none; } #numeros .mal { color: #fff; background: var(--rojo-osc); border-radius: 4px; box-shadow: 0 0 0 3px var(--rojo-osc); }
+.papel { position: relative; flex: 1; min-width: max-content; min-height: 100%; }
+#pintado { padding: 12px 24px 40px 4px; pointer-events: none; min-height: 100%; }
+#texto { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px 24px 40px 4px; border: 0; background: none; color: transparent; caret-color: #fff; resize: none; overflow: hidden; outline: none; }
+#texto::selection { background: rgb(255 194 14 / .35); }
+.hoja:focus-within { box-shadow: inset 0 0 0 2px rgb(255 194 14 / .45); }
+#pintado .k { color: #ff9088; } #pintado .t { color: #ffd166; } #pintado .s { color: #a5dcb0; } #pintado .c { color: #a89d99; } #pintado .n { color: #9ec5ff; } #pintado .mal { text-decoration: underline wavy #ff5a50; text-underline-offset: 3px; } #pintado .ojo { text-decoration: underline wavy #ffc20e; text-underline-offset: 3px; }
+#pintado .aqui { background: rgb(255 255 255 / .07); display: inline-block; min-width: 100%; }
+#problemas { flex: none; max-height: 34%; overflow-y: auto; border-top: 1px solid #453c3a; } #problemas:empty { display: none; }
+#problemas button { display: flex; gap: 10px; width: 100%; padding: 8px 14px; font-size: 13px; } #problemas b { flex: none; color: #ffb3ad; } #problemas .ojo b { color: #ffd166; }
+
+#mesa { flex: 1; min-width: 0; position: relative; overflow: hidden; }
+#lienzo { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: radial-gradient(circle, #ded6d1 1px, transparent 1.2px) 0 0 / 22px 22px; }
+#lienzo.moviendo { cursor: grabbing; } #lienzo:focus { outline: none; }
+.tabla { cursor: grab; } .tabla:focus { outline: none; } .grupo text { cursor: grab; }
+.tabla:focus-visible .marco { stroke: var(--azul); stroke-width: 2.5; }
+.punto { opacity: 0; cursor: crosshair; } @media (hover: hover) { .fila:hover .punto { opacity: 1; } .fila:hover .piso { fill: #f7f4f2; } }
+.fila.destino .piso { fill: #ffe9b0; }
+.tirante { fill: none; stroke: var(--azul); stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
+.rel { cursor: pointer; }
+#vacio { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: var(--gris); pointer-events: none; } #vacio button { pointer-events: auto; }
+.flota { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 4px; box-shadow: 0 4px 16px rgb(60 25 18 / .1); z-index: 4; max-width: calc(100% - 24px); }
+.flota > i { width: 1px; height: 22px; background: var(--linea); margin: 0 4px; } #b-zoom { min-width: 62px; font-variant-numeric: tabular-nums; padding: 0 4px; }
+#mapita { position: absolute; right: 12px; bottom: 12px; width: 190px; height: 130px; background: rgb(255 255 255 / .94); border: 1px solid var(--linea); border-radius: 10px; cursor: pointer; touch-action: none; }
+#globo { position: absolute; max-width: 290px; background: var(--tinta); color: #fff; border-radius: 10px; padding: 9px 12px; font-size: 13px; pointer-events: none; z-index: 8; } #globo b { display: block; } #globo small { color: #d9cfcb; display: block; } #globo p { margin-top: 4px; }
+#aviso { position: absolute; left: 50%; bottom: 74px; transform: translate(-50%, 12px); background: var(--tinta); color: #fff; border-radius: 11px; padding: 10px 16px; display: flex; gap: 14px; align-items: center; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 9; width: max-content; max-width: calc(100% - 24px); } #aviso.sale { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } #aviso button { color: #ffd166; font-weight: 700; min-height: 28px; }
+
+#panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(340px, 100%); background: #fff; border-left: 1px solid var(--linea); overflow-y: auto; overscroll-behavior: contain; z-index: 6; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+#panel > * { flex: none; } #panel header { display: flex; gap: 8px; align-items: center; } #panel h2 { font-size: 13px; font-weight: 700; } #panel header h2 { flex: 1; font-size: 16px; }
+#panel label { display: grid; gap: 4px; font-size: 12px; color: var(--gris); font-weight: 600; min-width: 0; }
+#panel input:not([type=checkbox], [type=color]), #panel textarea, #panel select { width: 100%; border: 1px solid #cfc5c0; border-radius: 8px; padding: 7px 9px; background: #fff; color: var(--tinta); font-size: 14px; font-weight: 400; min-width: 0; } #panel textarea { resize: vertical; min-height: 58px; field-sizing: content; max-height: 220px; }
+#panel .malo { border-color: var(--rojo-osc) !important; } #panel .error { color: var(--rojo-osc); font-size: 12px; font-weight: 600; }
+.colores { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .colores button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cfc5c0; } .colores [aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--tinta); } .colores .auto { width: auto; border-radius: 13px; font-size: 12px; font-weight: 600; padding: 0 9px; }
+.campos { border: 1px solid var(--linea); border-radius: 11px; overflow: hidden; } .campos details + details { border-top: 1px solid var(--linea); }
+.campos summary { display: flex; align-items: center; gap: 8px; padding: 8px 11px; cursor: pointer; list-style: none; font-weight: 600; min-height: 38px; } .campos summary::-webkit-details-marker { display: none; } .campos summary span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .campos summary small { color: var(--gris); font-weight: 400; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .campos summary .i { width: 13px; height: 13px; color: var(--ambar); }
+.campos details[open] { background: var(--fondo); } .campos .dentro { padding: 4px 11px 12px; display: grid; gap: 10px; } .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#panel label.si { display: flex; align-items: center; gap: 8px; color: var(--tinta); font-size: 13px; font-weight: 500; min-height: 28px; } .si input { width: 17px; height: 17px; accent-color: var(--rojo-osc); flex: none; }
+.pie { display: flex; flex-wrap: wrap; gap: 6px; } .pie .bt { min-height: 34px; padding: 0 10px; font-size: 13px; } .pie .fin { margin-left: auto; }
+.rels { list-style: none; padding: 0; display: grid; gap: 8px; } .rels li { border: 1px solid var(--linea); border-radius: 11px; padding: 10px 11px; display: grid; gap: 8px; } .rels p { font-size: 13px; overflow-wrap: anywhere; } .rels p b { font-weight: 600; } .suave { color: var(--gris); font-size: 13px; }
+
+dialog { margin: auto; border: 0; border-radius: 18px; padding: 24px; width: min(560px, calc(100vw - 24px)); max-height: 88dvh; overflow-y: auto; color: var(--tinta); } dialog::backdrop { background: rgb(30 10 8 / .45); } dialog h2 { font-size: 20px; margin-bottom: 12px; } dt { font-weight: 700; margin-top: 11px; } dd { margin: 0; color: #4b4341; } dialog .nota { background: var(--ambar-s); color: #5c3c00; border-radius: 10px; padding: 9px 12px; margin: 16px 0; font-weight: 600; }
+
+@media (max-width: 1100px) { .barra .bt > span { display: none; } .barra .bt:has(> span) { padding: 0; width: 36px; } }
+@media (max-width: 760px) {
+  .barra { gap: 4px; padding: 6px 8px; flex-wrap: wrap; } .titulo { order: 0; flex-basis: 45%; } .titulo { flex-basis: calc(100% - 190px); } .buscar { flex: 1 1 100px; order: 3; } .barra > [data-h=ayuda] { order: 4; } .barra > .bt { order: 3; } .menu > div { left: auto; right: 0; } .flota .menu > div { right: auto; left: auto; } #menu-ver > div { right: 0; }
+  #codigo { position: absolute; inset: 0; width: 100%; z-index: 7; } #divisor, #mapita { display: none; }
+  .flota .bt > span { display: none; } .flota .bt { padding: 0 9px; }
+  #panel { top: auto; width: 100%; height: 62%; border-left: 0; border-top: 1px solid var(--linea); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgb(60 25 18 / .16); }
+}
+@media (pointer: coarse) { input, textarea, select, #panel input:not([type=checkbox], [type=color]), #panel textarea, #panel select { font-size: 16px; } .bt { min-height: 42px; } .bt.ico { width: 42px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+#impreso { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body { height: auto; overflow: visible; background: #fff; display: block; } .barra, main, dialog { display: none !important; }
+  #impreso { display: block; font-size: 10px; } #impreso svg { width: 100%; height: 178mm; display: block; } #impreso h1 { font-size: 15px; height: 7mm; } #impreso h2 { font-size: 13px; margin: 5mm 0 1mm; break-after: avoid; } #impreso p { margin-bottom: 1.5mm; } #impreso .hoja1 { break-after: page; }
+  #impreso table { width: 100%; border-collapse: collapse; } #impreso tr { break-inside: avoid; } #impreso th { text-align: left; } #impreso :is(td, th) { border-bottom: .3mm solid #ddd; padding: .8mm 1.5mm; vertical-align: top; } #impreso td:nth-child(1) { width: 20%; font-weight: 600; } #impreso td:nth-child(2) { width: 12%; } #impreso td:nth-child(3) { width: 20%; }
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <svg class="logo" viewBox="0 0 530 530" aria-hidden="true"><rect width="530" height="530" rx="116" fill="#fe2e24"/><g transform="translate(85 121)"><path fill="#fff" d="M150 2L284 2L270 28L172 28L70 206L168 206L154 232L2 232z"/><path fill="#ffd200" d="M179 42L234 134L262 77L357 232L284 232L284 286L256 286L256 232L169 232L184 208L310 208L262 128L234 172L177 88L135 176L182 176L168 198L84 198z"/></g></svg>
+  <div class="titulo"><input id="titulo" aria-label="Nombre del diagrama" spellcheck="false" maxlength="80"><small id="guardado" role="status"></small></div>
+  <details class="menu" id="menu-archivo"><summary class="bt">Archivo</summary><div>
+    <button data-h="abrir">Abrir un archivo…<small>.dbml o .sql</small></button>
+    <hr><p>Descargar</p>
+    <button data-h="bajar" data-v="dbml">Código DBML<small>para seguir editando</small></button>
+    <button data-h="bajar" data-v="png">Imagen PNG</button>
+    <button data-h="bajar" data-v="svg">Imagen SVG<small>no pierde calidad</small></button>
+    <button data-h="imprimir">Imprimir o PDF</button>
+    <button data-h="bajar" data-v="sqlite">SQL para SQLite</button>
+    <button data-h="bajar" data-v="postgres">SQL para PostgreSQL</button>
+    <button data-h="bajar" data-v="mysql">SQL para MySQL</button>
+    <hr>
+    <button data-h="vacio">Empezar uno vacío</button>
+    <button data-h="original">Volver al de Crediminka</button>
+  </div></details>
+  <span class="junto"><button class="bt ico" data-h="deshacer" id="b-deshacer" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="bt ico" data-h="rehacer" id="b-rehacer" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button></span>
+  <button class="bt" data-h="tabla-nueva"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tabla</span></button>
+  <div class="buscar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="buscar" type="search" placeholder="Buscar tabla o campo" aria-label="Buscar tabla o campo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hallados"><ul id="hallados" role="listbox" hidden></ul></div>
+  <button class="bt" data-h="codigo" id="b-codigo" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Código</span></button>
+  <button class="bt ico" data-h="ayuda" title="Cómo se usa" aria-label="Cómo se usa">?</button>
+</header>
+<main id="marco">
+  <section id="codigo" aria-label="Código del diagrama">
+    <div class="hoja"><pre id="numeros" aria-hidden="true"></pre><div class="papel"><pre id="pintado" aria-hidden="true"></pre><textarea id="texto" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Código DBML"></textarea></div></div>
+    <div id="problemas" role="status"></div>
+  </section>
+  <div id="divisor" role="separator" aria-orientation="vertical" aria-label="Ancho del código" tabindex="0"></div>
+  <section id="mesa" aria-label="Diagrama">
+    <svg id="lienzo" xmlns="http://www.w3.org/2000/svg"><g id="mundo"><g id="c-grupos"></g><g id="c-lineas"></g><g id="c-tablas"></g><path id="tirante" class="tirante" d=""/></g></svg>
+    <p id="vacio" hidden>Todavía no hay tablas.<br><button class="bt lleno" data-h="tabla-nueva">Crear la primera tabla</button></p>
+    <div class="flota" role="toolbar" aria-label="Vista">
+      <button class="bt ico" data-h="alejar" aria-label="Alejar" title="Alejar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="bt" data-h="cien" id="b-zoom" title="Ver al 100 %">100 %</button>
+      <button class="bt ico" data-h="acercar" aria-label="Acercar" title="Acercar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="bt" data-h="ajustar" title="Ver todo (tecla 0)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Ver todo</span></button>
+      <i></i>
+      <details class="menu arriba" id="menu-ordenar"><summary class="bt">Ordenar</summary><div>
+        <button data-h="ordenar" data-v="grupos">Por grupos<small>cada tema junto</small></button>
+        <button data-h="ordenar" data-v="niveles">De izquierda a derecha<small>según las relaciones</small></button>
+        <button data-h="ordenar" data-v="compacto">Compacto<small>lo más junto posible</small></button>
+      </div></details>
+      <details class="menu arriba" id="menu-ver"><summary class="bt">Mostrar</summary><div>
+        <button data-h="detalle" data-v="todo" role="menuitemradio">Todos los campos</button>
+        <button data-h="detalle" data-v="llaves" role="menuitemradio">Solo llaves y relaciones</button>
+        <button data-h="detalle" data-v="nombres" role="menuitemradio">Solo los nombres</button>
+        <hr><button data-h="mapita" id="b-mapita" role="menuitemcheckbox">Mapa pequeño</button>
+      </div></details>
+    </div>
+    <svg id="mapita" aria-hidden="true"></svg>
+    <aside id="panel" aria-label="Editar" hidden></aside>
+    <div id="globo" role="tooltip" hidden></div>
+    <div id="aviso" role="status"></div>
+  </section>
+</main>
+<section id="impreso" aria-hidden="true"></section>
+<dialog id="ayuda" aria-labelledby="ay-t"><h2 id="ay-t">Cómo se usa</h2>
+  <dl>
+    <dt>Mover una tabla</dt><dd>Arrástrala. Si arrastras el nombre de un grupo, se mueve todo el grupo.</dd>
+    <dt>Editar una tabla</dt><dd>Haz clic en ella: se abre un panel con su nombre, sus campos y sus relaciones.</dd>
+    <dt>Crear una tabla</dt><dd>Botón «Tabla», o doble clic en un espacio vacío.</dd>
+    <dt>Unir dos tablas</dt><dd>Pasa el mouse por un campo y arrastra el punto que aparece al costado hasta el otro campo. También se puede desde el panel.</dd>
+    <dt>Moverte por el diagrama</dt><dd>Arrastra el fondo o usa la rueda. Con Ctrl y la rueda te acercas. En pantalla táctil, con dos dedos.</dd>
+    <dt>Si te pierdes</dt><dd>Pulsa «Ver todo».</dd>
+    <dt>Escribir el código</dt><dd>El código y el dibujo son lo mismo: si cambias uno, cambia el otro. Es el mismo lenguaje de dbdiagram.io (DBML).</dd>
+    <dt>Guardar</dt><dd>Se guarda solo, en este navegador. Nadie más lo ve. Para llevarlo a otra PC o pasárselo a alguien: Archivo → Código DBML, y allá Archivo → Abrir.</dd>
+  </dl>
+  <p class="nota">Aquí va solo la estructura. No escribas datos de socios.</p>
+  <form method="dialog"><button class="bt lleno">Entendido</button></form>
+</dialog>
+<input type="file" id="archivo" accept=".dbml,.sql,.txt" hidden aria-label="Abrir un archivo">
+<datalist id="tipos"><option>uuid<option>varchar<option>text<option>integer<option>decimal<option>boolean<option>date<option>time<option>timestamp<option>json</datalist>
+<script type="module">const B = (() => {
+// Lee y modifica código DBML (el de dbdiagram.io), y lo convierte desde y hacia SQL. Sin pantalla: se prueba con node --test.
+// Cada parte leída recuerda en qué posición del texto está (a = desde, b = hasta). Así un cambio hecho en el dibujo
+// toca solo ese pedazo del código, y los comentarios y el orden de quien lo escribió no se pierden.
+
+const RE = /(?<sp>[ \t\r\n\u00a0\ufeff]+|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(?<s3>'''(?:\\[\s\S]|(?!''')[\s\S])*''')|(?<s>'(?:\\[\s\S]|[^'\\\n])*')|(?<q>"[^"\n]*")|(?<e>`[^`]*`)|(?<c>#[0-9a-fA-F]{3,8}\b)|(?<n>\d+(?:\.\d+)?(?![\p{L}\p{N}_]))|(?<i>[\p{L}\p{N}_]+)|(?<r>\?*(?:<>|<|>|-)\?*)|(?<p>[\s\S])/gu;
+
+class ErrorDbml extends Error { constructor(m, a, b) { super(m); this.a = a; this.b = b ?? a + 1; } }
+
+function trozos(texto) {
+  const l = []; let linea = 1;
+  for (const m of texto.matchAll(RE)) {
+    const t = Object.keys(m.groups).find((k) => m.groups[k] !== undefined), v = m[0];
+    if (t !== 'sp') l.push({ t, v, a: m.index, b: m.index + v.length, l: linea });
+    for (const x of v) if (x === '\n') linea++;
+    if (t !== 'sp') l.at(-1).lf = linea;
+  }
+  return l;
+}
+
+const texto3 = (v) => { const l = v.slice(3, -3).replace(/\r/g, '').split('\n'); while (l.length && !l[0].trim()) l.shift(); while (l.length && !l.at(-1).trim()) l.pop();
+  const s = Math.min(...l.filter((x) => x.trim()).map((x) => x.match(/^ */)[0].length), 99); return l.map((x) => x.slice(s)).join('\n'); };
+const valor = (k) => (k.t === 's3' ? texto3(k.v) : k.t === 's' ? k.v.slice(1, -1) : k.t === 'q' || k.t === 'e' ? k.v.slice(1, -1) : k.v).replace(/\\([\s\S])/g, (m, c) => (k.t[0] === 's' ? (c === '\n' ? '' : c) : m));
+const comillas = (s) => (/\n/.test(s) ? `'''${s.replace(/\\/g, '\\\\').replace(/'''/g, "\\'''")}'''` : `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`);
+const nombre = (s) => (/^[\p{L}\p{N}_]+$/u.test(s) ? s : `"${s.replace(/["\n]/g, '')}"`);
+const op = (v) => { const [, i, s, d] = v.match(/^(\?*)(<>|<|>|-)(\?*)$/); return { signo: s, izq: !!i, der: !!d }; };
+
+/** Lee el código. Si una parte está mal escrita la anota en `errores` y sigue con la siguiente. */
+function leer(texto) {
+  const k = trozos(texto), fin = { t: 'fin', v: '', a: texto.length, b: texto.length, l: (k.at(-1)?.lf || 1) + 1 };
+  const d = { tablas: [], relaciones: [], grupos: [], enums: [], errores: [], avisos: [] };
+  let p = 0;
+  const ve = (n = 0) => k[p + n] || fin, come = () => k[p++] || fin, es = (v, n = 0) => { const x = ve(n); return x.t !== 's' && x.t !== 'q' && x.v.toLowerCase() === v; };
+  const falla = (m, x = ve()) => { throw new ErrorDbml(x.t === 'fin' ? `${m}, pero el código termina ahí` : m, Math.min(x.a, texto.length - 1), x.b); };
+  const pide = (v, m) => (es(v) ? come() : falla(m || `Falta «${v}»`));
+  const palabra = (m) => (['i', 'q', 'n'].includes(ve().t) ? come() : falla(m));
+  const parte = (x) => ({ v: valor(x), a: x.a, b: x.b });
+  // tabla, o esquema.tabla
+  const ruta = (m) => { let x = parte(palabra(m)), e = null; if (es('.') && ['i', 'q'].includes(ve(1).t)) { come(); e = x.v; x = parte(palabra(m)); } return { ...x, esquema: e }; };
+  const extremo = () => {
+    const l = [parte(palabra('Falta la tabla de la relación'))]; let campos = null;
+    while (es('.')) { come(); if (es('(')) { come(); campos = [parte(palabra('Falta el campo'))]; while (es(',')) { come(); campos.push(parte(palabra('Falta el campo'))); } pide(')'); break; } l.push(parte(palabra('Falta el campo de la relación'))); }
+    if (!campos) { if (l.length < 2) falla('Falta el campo: se escribe tabla.campo'); campos = [l.pop()]; }
+    return { tabla: l.at(-1), campos };
+  };
+  const signo = () => (ve().t === 'r' ? come() : falla('Falta el tipo de relación: > , < , - o <>'));
+  // [clave: valor, clave]
+  const opciones = () => {
+    const o = { lista: [], a: ve().a }; pide('[');
+    while (!es(']')) {
+      const i = ve(); let c = '';
+      while (['i', 'q', 'n'].includes(ve().t)) c += (c ? ' ' : '') + come().v.toLowerCase();
+      if (!c) falla('Hay algo mal escrito entre los corchetes');
+      const x = { c, a: i.a };
+      if (es(':')) {
+        come();
+        if (c === 'ref') { const s = signo(); x.ref = { ...op(s.v), a: s.a, b: s.b, hacia: extremo() }; } else {
+          let n = 0; const v0 = ve(); if (es(',') || es(']')) falla(`Falta el valor de «${c}»`);
+          if (/^(note|nota)$/.test(c) && v0.t[0] !== 's') falla('El texto de la nota va entre comillas simples');
+          while (ve().t !== 'fin' && (n || !(es(',') || es(']')))) { if (es('(')) n++; if (es(')')) n--; come(); }
+          x.valor = k[p - 1] === v0 ? valor(v0) : texto.slice(v0.a, k[p - 1].b); x.clase = v0.t;
+        }
+      }
+      x.b = k[p - 1].b; x.crudo = texto.slice(x.a, x.b); o.lista.push(x);
+      if (es(',')) come(); else if (!es(']')) falla('Falta una coma o el corchete «]»');
+    }
+    o.b = come().b; return o;
+  };
+  const nota = () => { const a = come().a; let v; if (es(':')) { come(); v = ve(); if (v.t[0] !== 's') falla('El texto de la nota va entre comillas simples'); come(); } else { pide('{'); v = ve(); if (v.t[0] !== 's') falla('El texto de la nota va entre comillas simples'); come(); pide('}'); } return { v: valor(v), a, b: k[p - 1].b }; };
+  const esNota = () => es('note') && (es(':', 1) || es('{', 1));
+  const salta = () => { while (ve().t !== 'fin' && !es('{')) come(); let n = 0; do { if (es('{')) n++; if (es('}')) n--; come(); } while (n > 0 && ve().t !== 'fin'); };
+
+  const campo = () => {
+    const n = palabra('Aquí va el nombre de un campo'), c = { n: parte(n), a: n.a, op: null };
+    if (!['i', 'q'].includes(ve().t) || ve().l !== n.lf) falla(`Falta el tipo del campo «${c.n.v}» (por ejemplo: varchar)`, n);
+    const t0 = come(); while (es('.')) { come(); palabra('Falta el tipo'); }
+    if (es('(')) { while (!es(')')) { if (ve().t === 'fin' || ve().l !== n.lf) falla('Falta cerrar el paréntesis del tipo'); come(); } come(); }
+    while (es('[') && es(']', 1)) { come(); come(); }
+    c.tipo = t0.t === 'q' && k[p - 1] === t0 ? valor(t0) : texto.slice(t0.a, k[p - 1].b);
+    if (es('[')) c.op = opciones();
+    c.b = k[p - 1].b;
+    if (!es('}') && ve().l === k[p - 1].lf && ve().t !== 'fin') falla(`Sobra algo después del campo «${c.n.v}»`);
+    const o = c.op?.lista || [], hay = (...x) => o.some((y) => x.includes(y.c));
+    Object.assign(c, { pk: hay('pk', 'primary key'), unico: hay('unique'), aumenta: hay('increment'), obligatorio: hay('not null') || hay('pk', 'primary key'), nota: o.find((x) => x.c === 'note')?.valor || '', defecto: o.find((x) => x.c === 'default') || null });
+    return c;
+  };
+  const indices = (t) => {
+    come(); pide('{');
+    while (!es('}')) {
+      const x = { campos: [], a: ve().a }; const uno = () => (ve().t === 'e' ? { v: valor(ve()), expr: true, a: ve().a, b: come().b } : parte(palabra('Falta el campo del índice')));
+      if (es('(')) { come(); x.campos.push(uno()); while (es(',')) { come(); x.campos.push(uno()); } pide(')'); } else x.campos.push(uno());
+      const o = es('[') ? opciones().lista : []; x.pk = o.some((y) => /^(pk|primary key)$/.test(y.c)); x.unico = o.some((y) => y.c === 'unique'); x.b = k[p - 1].b; t.indices.push(x);
+    }
+    come();
+  };
+  const tabla = (a) => {
+    const n = ruta('Falta el nombre de la tabla'), t = { n, a, campos: [], indices: [], nota: null, op: null, alias: null };
+    if (es('as')) { come(); t.alias = parte(palabra('Falta el alias')).v; }
+    if (es('[')) t.op = opciones();
+    t.llave = pide('{', `Falta «{» después de la tabla «${n.v}»`).a;
+    while (!es('}')) {
+      if (ve().t === 'fin') falla(`Falta cerrar la tabla «${n.v}» con «}»`, { ...k.at(-1), t: 'x' });
+      if (esNota()) t.nota = nota(); else if (es('indexes') && es('{', 1)) indices(t); else if (es('checks') && es('{', 1)) salta(); else if (es('~')) { come(); come(); d.avisos.push({ m: 'Los TablePartial no se dibujan', a: k[p - 1].a, b: k[p - 1].b }); } else t.campos.push(campo());
+    }
+    t.cierre = ve().a; t.b = come().b;
+    for (const i of t.indices) if (i.pk) for (const c of t.campos) if (i.campos.some((x) => x.v === c.n.v)) { c.pk = true; c.obligatorio = true; }
+    t.color = t.op?.lista.find((x) => x.c === 'headercolor')?.valor || null; d.tablas.push(t);
+  };
+  const relacion = (a) => {
+    if (!es(':') && !es('{')) ruta('Falta el nombre de la relación');
+    const una = () => { const i = ve().a, de = extremo(), s = signo(), x = { ...op(s.v), opa: s.a, opb: s.b, de, hacia: extremo(), a: i }; if (es('[')) x.op = opciones(); x.b = k[p - 1].b; d.relaciones.push(x); return x; };
+    if (es(':')) { come(); una().a = a; } else { pide('{', 'Falta «:» en la relación'); const desde = d.relaciones.length; while (!es('}')) una(); const b = come().b; if (d.relaciones.length === desde + 1) Object.assign(d.relaciones[desde], { a, b }); }
+  };
+  const grupo = (a) => {
+    const g = { n: ruta('Falta el nombre del grupo'), a, tablas: [], nota: null }; if (es('[')) g.op = opciones(); g.color = g.op?.lista.find((x) => x.c === 'color')?.valor || null; pide('{', 'Falta «{» después del grupo');
+    while (!es('}')) { if (esNota()) g.nota = nota(); else g.tablas.push(ruta('Falta el nombre de una tabla del grupo')); }
+    g.cierre = ve().a; g.b = come().b; d.grupos.push(g);
+  };
+  const enumera = (a) => { const e = { n: ruta('Falta el nombre de la lista de valores'), a, valores: [] }; pide('{'); while (!es('}')) { e.valores.push(valor(palabra('Falta un valor'))); if (es('[')) opciones(); } e.b = come().b; d.enums.push(e); };
+
+  while (p < k.length) {
+    const i = p, x = come(), c = x.t === 'i' ? x.v.toLowerCase() : '';
+    try {
+      if (c === 'table') tabla(x.a); else if (c === 'ref') relacion(x.a); else if (c === 'tablegroup') grupo(x.a); else if (c === 'enum') enumera(x.a);
+      else if (['project', 'note', 'tablepartial', 'records', 'diagramview'].includes(c)) { if (c === 'note' && es(':')) { come(); come(); } else salta(); } else falla(`No se entiende «${x.v.slice(0, 30)}». Aquí va Table, Ref, TableGroup o Enum`, x);
+    } catch (e) {
+      if (!(e instanceof ErrorDbml)) throw e;
+      d.errores.push({ m: e.message, a: e.a, b: e.b });
+      // sigue en la próxima palabra clave que empieza una línea
+      p = Math.max(p, i + 1); while (p < k.length && !(k[p].t === 'i' && /^(table|ref|tablegroup|enum|project)$/i.test(k[p].v) && k[p].l !== k[p - 1].lf && /^[ \t]*$/.test(texto.slice(texto.lastIndexOf('\n', k[p].a - 1) + 1, k[p].a)) && k[p].a - texto.lastIndexOf('\n', k[p].a - 1) === 1)) p++;
+    }
+  }
+  // Con algo mal escrito, avisar además que «esa tabla no existe» solo confunde: primero se corrige lo primero.
+  const escritura = d.errores.slice(); revisar(d); if (escritura.length) { d.errores = escritura; d.avisos = []; }
+  for (const x of [...d.errores, ...d.avisos]) x.linea = texto.slice(0, x.a).split('\n').length;
+  return d;
+}
+
+function revisar(d) {
+  const err = (m, x) => d.errores.push({ m, a: x.a, b: x.b }), avisa = (m, x) => d.avisos.push({ m, a: x.a, b: x.b });
+  const mapa = new Map();
+  for (const t of d.tablas) {
+    if (mapa.has(t.n.v)) err(`Hay dos tablas llamadas «${t.n.v}»`, t.n); else mapa.set(t.n.v, t);
+    if (t.alias && !mapa.has(t.alias)) mapa.set(t.alias, t);
+    const v = new Set(); for (const c of t.campos) { if (v.has(c.n.v)) err(`El campo «${c.n.v}» está dos veces en «${t.n.v}»`, c.n); v.add(c.n.v); }
+    for (const i of t.indices) for (const c of i.campos) if (!c.expr && !v.has(c.v)) err(`El índice usa «${c.v}», que no es un campo de «${t.n.v}»`, c);
+    if (!t.campos.length) avisa(`La tabla «${t.n.v}» no tiene campos`, t.n); else if (!t.campos.some((c) => c.pk)) avisa(`La tabla «${t.n.v}» no tiene llave principal`, t.n);
+    for (const c of t.campos) for (const o of c.op?.lista || []) if (o.ref) d.relaciones.push({ ...o.ref, opa: o.ref.a, opb: o.ref.b, de: { tabla: t.n, campos: [c.n] }, a: o.a, b: o.b, enCampo: c.n.v });
+  }
+  d.relaciones.sort((x, y) => x.a - y.a);
+  d.relaciones = d.relaciones.filter((r) => {
+    for (const e of [r.de, r.hacia]) {
+      const t = mapa.get(e.tabla.v); if (!t) { err(`La relación usa la tabla «${e.tabla.v}», que no existe`, e.tabla); return false; }
+      e.t = t.n.v; e.c = e.campos.map((x) => t.campos.find((c) => c.n.v === x.v));
+      const i = e.c.indexOf(undefined); if (i >= 0) { err(`«${t.n.v}» no tiene el campo «${e.campos[i].v}»`, e.campos[i]); return false; }
+    }
+    if (r.de.campos.length !== r.hacia.campos.length) { err('La relación tiene distinta cantidad de campos en cada lado', r); return false; }
+    r.de.c.forEach((c, i) => { const h = r.hacia.c[i]; if (c.tipo.toLowerCase() !== h.tipo.toLowerCase()) avisa(`«${r.de.t}.${c.n.v}» es ${c.tipo} y «${r.hacia.t}.${h.n.v}» es ${h.tipo}: deberían ser iguales`, r); });
+    // «varios» y «vacío» de cada lado, para dibujar las puntas
+    const nulo = (e) => e.c.some((c) => !c.obligatorio);
+    r.puntas = { de: { varios: '><>'.includes(r.signo) && r.signo !== '<', vacio: r.izq }, hacia: { varios: r.signo === '<' || r.signo === '<>', vacio: r.der } };
+    if (r.signo === '>' || r.signo === '-') r.puntas.hacia.vacio ||= nulo(r.de); if (r.signo === '<') r.puntas.de.vacio ||= nulo(r.hacia);
+    r.id = `${r.de.t}.${r.de.campos.map((c) => c.v)}-${r.hacia.t}.${r.hacia.campos.map((c) => c.v)}`; return true;
+  });
+  const g = new Set(); for (const x of d.grupos) for (const t of x.tablas) { const h = mapa.get(t.v); if (!h) err(`El grupo «${x.n.v}» incluye «${t.v}», que no existe`, t); else if (g.has(h.n.v)) err(`«${t.v}» está en dos grupos`, t); else { g.add(h.n.v); h.grupo = x; } }
+}
+
+// ---------- Cambios desde el dibujo: cada función devuelve el código nuevo ----------
+
+const aplicar = (s, l) => { for (const [a, b, v] of [...l].sort((x, y) => y[0] - x[0] || y[1] - x[1])) s = s.slice(0, a) + v + s.slice(b); return s; };
+const tablaDe = (d, n) => d.tablas.find((t) => t.n.v === n);
+const lineaEntera = (s, a, b) => { let i = a, j = b; while (i > 0 && /[ \t]/.test(s[i - 1])) i--; while (j < s.length && /[ \t\r]/.test(s[j])) j++; if ((i === 0 || s[i - 1] === '\n') && (j >= s.length || s[j] === '\n')) return [i, Math.min(j + 1, s.length)]; return [a, b]; };
+const bloque = (s, a, b) => { let [i, j] = lineaEntera(s, a, b); if (s[j] === '\n' && (i === 0 || s[i - 2] === '\n')) j++; return [i, j]; };
+const tipoEscrito = (t) => (/^[\p{L}\p{N}_.]+(\([^()\n]*\))?(\[\])*$/u.test(t) ? t : `"${t.replace(/["\n]/g, '')}"`);
+const escribirOp = (l) => (l.length ? ` [${l.join(', ')}]` : '');
+
+function agregarTabla(s, n, grupo) {
+  const d = leer(s), t = `Table ${nombre(n)} {\n  id integer [primary key]\n}`; s = `${s.replace(/\s*$/, '')}${s.trim() ? '\n\n' : ''}${t}\n`;
+  return grupo ? ponerGrupo(s, n, grupo) : s;
+}
+function borrarTabla(s, n) {
+  const d = leer(s), t = tablaDe(d, n), l = [[...bloque(s, t.a, t.b), '']];
+  for (const r of d.relaciones) if (r.de.t === n || r.hacia.t === n) { if (r.enCampo) { if (r.de.t !== n) l.push(quitarRef(s, d, r)); } else l.push([...lineaEntera(s, r.a, r.b), '']); }
+  for (const g of d.grupos) for (const x of g.tablas) if (x.v === n || x.v === t.alias) l.push([...lineaEntera(s, x.a, x.b), '']);
+  return aplicar(s, unir(l, s));
+}
+// Un campo puede perder varias relaciones a la vez: se vuelve a escribir una sola vez.
+const unir = (l, s) => { const v = new Map(); for (const x of l) { const c = x.campo ? `${x.campo.a}` : `${x[0]}-${x[1]}`; if (v.has(c) && x.campo) v.get(c).quitar.push(...x.quitar); else v.set(c, x); } return [...v.values()].map((x) => (x.campo ? textoCampo(x.campo, {}, x.quitar) : x)); };
+const quitarRef = (s, d, r) => ({ campo: tablaDe(d, r.de.t).campos.find((c) => c.n.v === r.enCampo), quitar: [r.a] });
+function textoCampo(c, cambio, quitar = []) {
+  const o = (c.op?.lista || []).filter((x) => !quitar.includes(x.a)).map((x) => ({ c: /^pk$/.test(x.c) ? 'primary key' : x.c, v: x.crudo, ref: x.ref }));
+  const pon = (clave, v, antes) => { const i = o.findIndex((x) => x.c === clave); if (v === null) { if (i >= 0) o.splice(i, 1); } else if (i >= 0) o[i].v = v; else if (antes) o.unshift({ c: clave, v }); else { const j = o.findIndex((x) => x.c === 'note'); o.splice(j < 0 ? o.length : j, 0, { c: clave, v }); } };
+  if ('unico' in cambio) pon('unique', cambio.unico ? 'unique' : null, true);
+  if ('obligatorio' in cambio) { pon('null', null); pon('not null', cambio.obligatorio ? 'not null' : null, true); for (const x of o) if (x.ref && '>-'.includes(x.ref.signo)) x.v = x.v.replace(/(\?*[>-])\?*/, `$1${cambio.obligatorio ? '' : '?'}`); }
+  if ('pk' in cambio) { pon('primary key', cambio.pk ? 'primary key' : null, true); if (cambio.pk) pon('not null', null); }
+  if ('aumenta' in cambio) pon('increment', cambio.aumenta ? 'increment' : null);
+  if ('defecto' in cambio) pon('default', cambio.defecto.trim() ? `default: ${/^(`[^`]*`|'[^'\n]*'|-?\d+(\.\d+)?|true|false|null)$/i.test(cambio.defecto.trim()) ? cambio.defecto.trim() : comillas(cambio.defecto.trim())}` : null);
+  if ('nota' in cambio) { pon('note', null); if (cambio.nota.trim()) o.push({ c: 'note', v: `note: ${comillas(cambio.nota.trim())}` }); }
+  if (cambio.ref) pon(Symbol(), cambio.ref);
+  return [c.a, c.b, `${nombre(c.n.v)} ${tipoEscrito(cambio.tipo ?? c.tipo)}${escribirOp(o.map((x) => x.v))}`];
+}
+function agregarCampo(s, t, n, tipo = 'varchar', despues) {
+  const x = tablaDe(leer(s), t), linea = `  ${nombre(n)} ${tipoEscrito(tipo)}\n`, c = despues ? x.campos.find((y) => y.n.v === despues) : x.campos.at(-1);
+  if (!c) { const v = s.slice(x.llave + 1, x.cierre).trim(); return aplicar(s, [[x.llave + 1, v ? x.llave + 1 : x.cierre, `\n${linea}`]]); }
+  const f = s.indexOf('\n', c.b); if (f < 0 || f > x.cierre) return aplicar(s, [[x.cierre, x.cierre, `\n${linea}`]]);
+  return aplicar(s, [[f + 1, f + 1, linea]]);
+}
+/** cambio: { tipo, pk, obligatorio, unico, aumenta, defecto, nota } */
+function cambiarCampo(s, t, n, cambio) {
+  const x = tablaDe(leer(s), t), c = x.campos.find((y) => y.n.v === n), l = [];
+  const i = x.indices.find((y) => y.pk);
+  if ('pk' in cambio && (i || (cambio.pk && x.campos.some((y) => y.pk && y !== c)))) { // llave de varios campos: va en «indexes»
+    const m = x.campos.filter((y) => (y === c ? cambio.pk : y.pk)).map((y) => nombre(y.n.v));
+    for (const y of x.campos) if (y.op?.lista.some((o) => /^(pk|primary key)$/.test(o.c))) l.push(textoCampo(y, { pk: false, ...(y === c ? {} : { obligatorio: true }) }));
+    const v = `(${m.join(', ')}) [pk]`;
+    if (m.length === 1) { const z = x.campos.find((y) => nombre(y.n.v) === m[0]); l.splice(0, l.length, ...l.filter((e) => e[0] !== z.a), textoCampo(z, { pk: true })); if (i) l.push(x.indices.length === 1 ? quitarIndices(s, i) : [...lineaEntera(s, i.a, i.b), '']); return aplicar(s, l); }
+    if (i) l.push(m.length ? [i.a, i.b, v] : x.indices.length === 1 ? quitarIndices(s, i) : [...lineaEntera(s, i.a, i.b), '']);
+    else if (x.indices.length) l.push([x.indices[0].a, x.indices[0].a, `${v}\n    `]);
+    else { const u = x.campos.at(-1), f = s.indexOf('\n', u.b); const en = f < 0 || f > x.cierre ? x.cierre : f + 1; l.push([en, en, `\n  indexes {\n    ${v}\n  }\n`]); }
+    return aplicar(s, l);
+  }
+  return aplicar(s, [textoCampo(c, cambio)]);
+}
+const quitarIndices = (s, i) => { const a = s.slice(0, i.a).match(/indexes\s*\{[^{}]*$/i).index, b = s.indexOf('}', i.b) + 1; return [...bloque(s, a, b), '']; };
+function borrarCampo(s, t, n) {
+  const d = leer(s), x = tablaDe(d, t), c = x.campos.find((y) => y.n.v === n), l = [[...lineaEntera(s, c.a, c.b), '']];
+  const usa = (e) => e.t === t && e.campos.some((y) => y.v === n);
+  for (const r of d.relaciones) if (usa(r.de) || usa(r.hacia)) { if (!r.enCampo) l.push([...lineaEntera(s, r.a, r.b), '']); else if (!(r.de.t === t && r.enCampo === n)) l.push(quitarRef(s, d, r)); }
+  const m = x.indices.filter((i) => i.campos.some((y) => y.v === n)); if (m.length && m.length === x.indices.length) l.push(quitarIndices(s, x.indices[0])); else for (const i of m) l.push([...lineaEntera(s, i.a, i.b), '']);
+  return aplicar(s, unir(l, s));
+}
+function moverCampo(s, t, n, paso) {
+  const c = tablaDe(leer(s), t).campos, i = c.findIndex((x) => x.n.v === n), o = c[i + paso]; if (!o) return s;
+  return aplicar(s, [[c[i].a, c[i].b, s.slice(o.a, o.b)], [o.a, o.b, s.slice(c[i].a, c[i].b)]]);
+}
+function renombrarTabla(s, n, nuevo) {
+  const d = leer(s), l = new Map(), pon = (x) => l.set(x.a, [x.a, x.b, nombre(nuevo)]); pon(tablaDe(d, n).n);
+  for (const r of d.relaciones) for (const e of [r.de, r.hacia]) if (e.tabla.v === n) pon(e.tabla);
+  for (const g of d.grupos) for (const x of g.tablas) if (x.v === n) pon(x);
+  return aplicar(s, [...l.values()]);
+}
+function renombrarCampo(s, t, n, nuevo) {
+  const d = leer(s), x = tablaDe(d, t), l = new Map(), pon = (y) => l.set(y.a, [y.a, y.b, nombre(nuevo)]); pon(x.campos.find((y) => y.n.v === n).n);
+  for (const i of x.indices) for (const y of i.campos) if (!y.expr && y.v === n) pon(y);
+  for (const r of d.relaciones) for (const e of [r.de, r.hacia]) if (e.t === t) for (const y of e.campos) if (y.v === n) pon(y);
+  return aplicar(s, [...l.values()]);
+}
+function notaTabla(s, t, v) {
+  const x = tablaDe(leer(s), t), n = v.trim() ? `Note: ${comillas(v.trim())}` : '';
+  if (x.nota) return aplicar(s, [n ? [x.nota.a, x.nota.b, n] : [...bloque(s, x.nota.a, x.nota.b), '']]);
+  if (!n) return s; const nl = s[x.cierre - 1] === '\n' ? '' : '\n'; return aplicar(s, [[x.cierre, x.cierre, `${nl}\n  ${n}\n`]]);
+}
+function colorTabla(s, t, color) {
+  const x = tablaDe(leer(s), t), o = (x.op?.lista || []).filter((y) => y.c !== 'headercolor').map((y) => y.crudo); if (color) o.push(`headercolor: ${color}`);
+  if (x.op) return aplicar(s, [[x.op.a - (o.length ? 0 : s[x.op.a - 1] === ' ' ? 1 : 0), x.op.b, o.length ? `[${o.join(', ')}]` : '']]); return color ? aplicar(s, [[x.llave, x.llave, `[${o[0]}] `]]) : s;
+}
+/** Pasa la tabla a un grupo; si no existe lo crea. Con '' la deja sin grupo. */
+function ponerGrupo(s, t, g) {
+  const d = leer(s), l = []; const de = d.grupos.find((x) => x.tablas.some((y) => y.v === t)); if ((de?.n.v || '') === g) return s;
+  if (de) { const x = de.tablas.find((y) => y.v === t); l.push([...lineaEntera(s, x.a, x.b), '']); }
+  const a = d.grupos.find((x) => x.n.v === g);
+  if (a) l.push([a.cierre, a.cierre, `${s[a.cierre - 1] === '\n' ? '' : '\n'}  ${nombre(t)}\n`]);
+  s = aplicar(s, l); return g && !a ? `${s.replace(/\s*$/, '')}\n\nTableGroup ${nombre(g)} {\n  ${nombre(t)}\n}\n` : s;
+}
+/** Une dos campos. El lado que se repite es siempre `de` («varios»), y ahí se escribe. */
+function agregarRelacion(s, t1, c1, t2, c2, tipo = '>') {
+  const d = leer(s), campo = (t, c) => tablaDe(d, t).campos.find((x) => x.n.v === c), unica = (t, c) => { const f = campo(t, c); return f.unico || (f.pk && tablaDe(d, t).campos.filter((x) => x.pk).length === 1); };
+  if (tipo === '>' && unica(t1, c1) && !unica(t2, c2)) [t1, c1, t2, c2] = [t2, c2, t1, c1];
+  if (d.relaciones.some((r) => [[r.de, r.hacia], [r.hacia, r.de]].some(([a, b]) => a.t === t1 && b.t === t2 && a.campos[0].v === c1 && b.campos[0].v === c2))) return s;
+  return aplicar(s, [textoCampo(campo(t1, c1), { ref: `ref: ${signoDe(tipo, campo(t1, c1))} ${nombre(t2)}.${nombre(c2)}` })]);
+}
+const signoDe = (tipo, c) => (tipo === '>' ? `?>${c.obligatorio ? '' : '?'}` : tipo === '-' ? `-${c.obligatorio ? '' : '?'}` : tipo);
+const buscarRel = (d, id) => d.relaciones.find((r) => r.id === id);
+function tipoRelacion(s, id, tipo) { const r = buscarRel(leer(s), id); return aplicar(s, [[r.opa, r.opb, signoDe(tipo, r.de.c[0])]]); }
+function borrarRelacion(s, id) { const d = leer(s), r = buscarRel(d, id); return aplicar(s, r.enCampo ? unir([quitarRef(s, d, r)], s) : [[...lineaEntera(s, r.a, r.b), '']]); }
+
+// ---------- SQL ----------
+
+function aSql(d, motor = 'sqlite') {
+  const my = motor === 'mysql', pg = motor === 'postgres', li = motor === 'sqlite';
+  const q = (n) => (my ? `\`${n.replace(/`/g, '')}\`` : `"${n}"`), tx = (v) => `'${(my ? v.replace(/\\/g, '\\\\') : v).replace(/'/g, "''")}'`;
+  const en = new Map(d.enums.map((e) => [e.n.v, e.valores]));
+  const tipo = (c) => {
+    const t = c.tipo.toLowerCase(), b = t.replace(/\(.*$/, '').trim(), arg = c.tipo.match(/\(.*\)/)?.[0] || '';
+    if (en.has(c.tipo)) return li ? 'TEXT' : pg ? q(c.tipo) : `enum(${en.get(c.tipo).map(tx).join(', ')})`;
+    if (li) return /int|^bool|serial/.test(b) ? 'INTEGER' : /real|floa|doub|dec|num|money/.test(b) ? 'REAL' : /blob|bytea|binary/.test(b) ? 'BLOB' : 'TEXT';
+    if (pg) return { datetime: 'timestamp', double: 'double precision', json: 'jsonb', blob: 'bytea', int: 'integer' }[b] || c.tipo;
+    return { uuid: 'char(36)', varchar: `varchar${arg || '(255)'}`, timestamp: 'datetime', timestamptz: 'datetime', jsonb: 'json', bytea: 'blob', integer: 'int', decimal: `decimal${arg || '(18,6)'}`, serial: 'int' }[b] || c.tipo;
+  };
+  const def = (c) => { const x = c.defecto; if (!x) return ''; const v = x.valor; let s = x.clase === 'e' ? v : x.clase[0] === 's' ? tx(v) : v; if (/^now\(\)$/i.test(s)) s = 'CURRENT_TIMESTAMP'; else if (li && /^(true|false)$/i.test(s)) s = /t/i.test(s[0]) ? '1' : '0'; else if (x.clase === 'e' && !pg && !/^CURRENT_/i.test(s)) s = `(${s})`; return ` DEFAULT ${s}`; };
+  // Todas las relaciones, dichas como «este campo apunta a aquel»
+  const fk = [], union = [];
+  for (const r of d.relaciones) { const x = r.signo === '<' ? { de: r.hacia, a: r.de } : { de: r.de, a: r.hacia }; (r.signo === '<>' ? union : fk).push(x); }
+  const llave = (x) => `FOREIGN KEY (${x.de.campos.map((c) => q(c.v)).join(', ')}) REFERENCES ${q(x.a.t)} (${x.a.campos.map((c) => q(c.v)).join(', ')})`;
+  const sal = [`-- ${{ sqlite: 'SQLite', postgres: 'PostgreSQL', mysql: 'MySQL' }[motor]}. Generado desde el diagrama: tablas, llaves, índices y relaciones.`]; if (li) sal.push('PRAGMA foreign_keys = ON;');
+  if (pg) for (const e of d.enums) sal.push(`CREATE TYPE ${q(e.n.v)} AS ENUM (${e.valores.map(tx).join(', ')});`);
+  for (const t of d.tablas) {
+    const pk = t.campos.filter((c) => c.pk), l = t.campos.map((c, i) => {
+      let s = `  ${q(c.n.v)} ${tipo(c)}`; const una = c.pk && pk.length === 1;
+      if (una) s += ' PRIMARY KEY'; if (c.aumenta) s += pg ? ' GENERATED BY DEFAULT AS IDENTITY' : my ? ' AUTO_INCREMENT' : una ? ' AUTOINCREMENT' : '';
+      if (c.obligatorio && (!una || (li && tipo(c) !== 'INTEGER'))) s += ' NOT NULL'; if (c.unico) s += ' UNIQUE'; s += def(c); if (li && en.has(c.tipo)) s += ` CHECK (${q(c.n.v)} IN (${en.get(c.tipo).map(tx).join(', ')}))`; if (my && c.nota) s += ` COMMENT ${tx(c.nota)}`;
+      return { s, nota: li ? c.nota.replace(/\s+/g, ' ') : '' };
+    });
+    if (pk.length > 1) l.push({ s: `  PRIMARY KEY (${pk.map((c) => q(c.n.v)).join(', ')})` });
+    if (li) for (const x of fk) if (x.de.t === t.n.v) l.push({ s: `  ${llave(x)}` });
+    if (!l.length) continue;
+    sal.push(`${t.nota && li ? `-- ${t.nota.v.replace(/\s+/g, ' ')}\n` : ''}CREATE TABLE ${q(t.n.v)} (\n${l.map((x, i) => x.s + (i < l.length - 1 ? ',' : '') + (x.nota ? `  -- ${x.nota}` : '')).join('\n')}\n)${my && t.nota ? ` COMMENT ${tx(t.nota.v)}` : ''};`);
+    t.indices.forEach((i, n) => { if (!i.pk) sal.push(`CREATE ${i.unico ? 'UNIQUE ' : ''}INDEX ${q(`${t.n.v}_indice_${n + 1}`)} ON ${q(t.n.v)} (${i.campos.map((c) => (c.expr ? `(${c.v})` : q(c.v))).join(', ')});`); });
+    if (pg) { if (t.nota) sal.push(`COMMENT ON TABLE ${q(t.n.v)} IS ${tx(t.nota.v)};`); for (const c of t.campos) if (c.nota) sal.push(`COMMENT ON COLUMN ${q(t.n.v)}.${q(c.n.v)} IS ${tx(c.nota)};`); }
+  }
+  for (const x of union) { // varios con varios: necesita una tabla en medio
+    const l = [x.de, x.a].map((e, i) => ({ n: `${e.t}_${e.campos[0].v}${i && x.de.t === x.a.t ? '_2' : ''}`, c: e.c[0], e }));
+    sal.push(`CREATE TABLE ${q(`${x.de.t}_${x.a.t}`)} (\n${l.map((y) => `  ${q(y.n)} ${tipo(y.c)} NOT NULL,`).join('\n')}\n  PRIMARY KEY (${l.map((y) => q(y.n)).join(', ')}),\n${l.map((y) => `  FOREIGN KEY (${q(y.n)}) REFERENCES ${q(y.e.t)} (${q(y.e.campos[0].v)})`).join(',\n')}\n);`);
+  }
+  if (!li) for (const x of fk) sal.push(`ALTER TABLE ${q(x.de.t)} ADD ${llave(x)};`);
+  return `${sal.join('\n\n')}\n`;
+}
+
+/** Trae las tablas de un archivo SQL (CREATE TABLE y ALTER TABLE … FOREIGN KEY). Lo demás se deja fuera. */
+function deSql(sql) {
+  const k = [...sql.matchAll(/--[^\n]*|\/\*[\s\S]*?\*\/|\s+|'(?:''|\\.|[^'])*'|"[^"]*"|`[^`]*`|\[[^\]\n]*\]|[\p{L}\p{N}_$]+|[\s\S]/gu)].map((m) => m[0]).filter((x) => !/^(--|\/\*|\s)/.test(x));
+  const lim = (x = '') => x.replace(/^["`[]|["`\]]$/g, ''), M = (x = '') => x.toUpperCase(), tablas = [], refs = []; let p = 0;
+  const parentesis = () => { let n = 0; const i = p; do { if (k[p] === '(') n++; if (k[p] === ')') n--; p++; } while (n > 0 && p < k.length); return k.slice(i + 1, p - 1); };
+  const ruta = () => { let n = lim(k[p++]); while (k[p] === '.') { p++; n = lim(k[p++]); } return n; };
+  const comas = (l) => { const s = [[]]; let n = 0; for (const x of l) { if (x === '(') n++; if (x === ')') n--; if (x === ',' && !n) s.push([]); else s.at(-1).push(x); } return s.filter((x) => x.length); };
+  const lista = (l, i) => { if (l[i] !== '(') return []; const f = l.indexOf(')', i); return l.slice(i + 1, f).filter((x) => x !== ',').map(lim); };
+  const cad = (x) => x.slice(1, -1).replace(/''/g, "'");
+  const apunta = (l, i) => { let j = i + 1, n = lim(l[j++]); while (l[j] === '.') { n = lim(l[j + 1]); j += 2; } return { t: n, c: lista(l, j) }; };
+  const regla = (t, l) => { // PRIMARY KEY (...), UNIQUE (...), FOREIGN KEY (...) REFERENCES ...
+    if (M(l[0]) === 'CONSTRAINT') l = l.slice(M(l[1]).match(/^(PRIMARY|UNIQUE|FOREIGN|CHECK)$/) ? 1 : 2);
+    const c = M(l[0]), i = l.indexOf('('), v = lista(l, i);
+    if (c === 'PRIMARY') { if (v.length === 1) { const x = t.campos.find((y) => y.n === v[0]); if (x) x.pk = true; } else t.pk = v; return true; }
+    if (c === 'FOREIGN') { const r = l.findIndex((x) => M(x) === 'REFERENCES'), h = apunta(l, r); refs.push({ de: t.n, c: v, ...{ a: h.t, ac: h.c } }); return true; }
+    if ((c === 'UNIQUE' || c === 'KEY' || c === 'INDEX') && i > 0 && i < 4) { (t.ind ||= []).push({ v, u: c === 'UNIQUE' }); return true; }
+    return ['CHECK', 'EXCLUDE', 'LIKE', 'FULLTEXT'].includes(c) && (l[1] === '(' || c !== 'CHECK');
+  };
+  while (p < k.length) {
+    const c = M(k[p]);
+    if (c === 'CREATE') {
+      let i = p + 1; while (/^(TEMP|TEMPORARY|UNIQUE|GLOBAL|LOCAL|UNLOGGED)$/.test(M(k[i]))) i++;
+      if (M(k[i]) === 'TABLE') {
+        p = i + 1; if (M(k[p]) === 'IF') p += 3; const t = { n: ruta(), campos: [] }; if (k[p] !== '(') continue; tablas.push(t);
+        const reglas = [];
+        for (const l of comas(parentesis())) {
+          if (/^(CONSTRAINT|PRIMARY|UNIQUE|FOREIGN|CHECK|EXCLUDE|LIKE|KEY|INDEX|FULLTEXT)$/.test(M(l[0])) && !/^["`[]/.test(l[0]) && (M(l[0]) === 'CONSTRAINT' || l.slice(1, 4).includes('('))) { reglas.push(l); continue; }
+          const x = { n: lim(l[0]), tipo: '' }; let j = 1; const corta = /^(NOT|NULL|PRIMARY|UNIQUE|DEFAULT|REFERENCES|CHECK|CONSTRAINT|COLLATE|GENERATED|AUTO_INCREMENT|AUTOINCREMENT|COMMENT|ON|AS|UNSIGNED|CHARACTER)$/;
+          while (j < l.length && !(corta.test(M(l[j])) && !(M(l[j]) === 'CHARACTER' && j === 1))) { if (l[j] === '(') { const f = l.indexOf(')', j); x.tipo += `(${l.slice(j + 1, f).join('')})`; j = f + 1; } else { x.tipo += (x.tipo && !/^[\])]$/.test(l[j]) ? ' ' : '') + lim(l[j]); j++; } }
+          x.tipo = x.tipo.replace(/^(TEXT|INTEGER|REAL|BLOB|VARCHAR|INT|BIGINT|NUMERIC|DECIMAL|DATE|TIMESTAMP|BOOLEAN)\b/, (v) => v.toLowerCase()) || 'text';
+          for (let n = 0; j < l.length; j++) { const y = M(l[j]); if (y === '(') { n++; } if (y === ')') n--; if (n) continue;
+            if (y === 'NOT' && M(l[j + 1]) === 'NULL') x.nn = true; if (y === 'PRIMARY') x.pk = true; if (y === 'UNIQUE') x.u = true; if (/^AUTO_?INCREMENT$/.test(y) || y === 'IDENTITY') x.inc = true;
+            if (y === 'COMMENT' && l[j + 1]?.[0] === "'") x.nota = cad(l[j + 1]); if (y === 'REFERENCES') { const h = apunta(l, j); refs.push({ de: t.n, c: [x.n], a: h.t, ac: h.c }); }
+            if (y === 'DEFAULT') { let v = l[j + 1]; if (v === '-') v += l[j + 2]; if (v === '(' || l[j + 2] === '(') { let m = 0, f = j + 1; do { if (l[f] === '(') m++; if (l[f] === ')') m--; f++; } while ((m || l[f] === '(') && f < l.length); v = `\`${l.slice(j + 1, f).join(' ').replace(/ ?([()]) ?/g, '$1')}\``; } else if (!/^('|-?\d)/.test(v) && !/^(true|false|null)$/i.test(v)) v = `\`${v}\``; x.def = v[0] === "'" ? comillas(cad(v)) : v; } }
+          t.campos.push(x);
+        }
+        for (const l of reglas) regla(t, l);
+        while (p < k.length && k[p] !== ';') { if (M(k[p]) === 'COMMENT') { const v = k[p + 1] === '=' ? k[p + 2] : k[p + 1]; if (v?.[0] === "'") t.nota = cad(v); } p++; } continue;
+      }
+      if (M(k[i]) === 'TRIGGER') { while (p < k.length && M(k[p]) !== 'BEGIN') p++; while (p < k.length && !(M(k[p]) === 'END' && (k[p + 1] === ';' || p + 1 >= k.length))) p++; }
+      if (M(k[i]) === 'INDEX') { const u = M(k[i - 1]) === 'UNIQUE'; p = i + 1; while (M(k[p]) !== 'ON' && k[p] !== ';' && p < k.length) p++; p++; const n = ruta(), t = tablas.find((x) => x.n === n); while (k[p] !== '(' && k[p] !== ';' && p < k.length) p++; if (k[p] === '(') { const v = comas(parentesis()).map((x) => (x.includes('(') ? null : lim(x[0]))); if (t && M(k[p]) !== 'WHERE' && v.every((x) => t.campos.some((y) => y.n === x))) (t.ind ||= []).push({ v, u }); } }
+    } else if (c === 'ALTER' && M(k[p + 1]) === 'TABLE') { p += 2; if (M(k[p]) === 'ONLY') p++; const n = ruta(), t = tablas.find((x) => x.n === n), i = p; while (p < k.length && k[p] !== ';') p++; if (t) for (const l of comas(k.slice(i, p))) if (M(l[0]) === 'ADD') regla(t, l.slice(1)); } else if (c === 'COMMENT' && M(k[p + 1]) === 'ON') { const f = M(k[p + 2]); let i = p + 3; const l = []; while (M(k[i]) !== 'IS' && i < k.length) { if (k[i] !== '.') l.push(lim(k[i])); i++; } const v = k[i + 1]; if (v?.[0] === "'") { const t = tablas.find((x) => x.n === (f === 'TABLE' ? l.at(-1) : l.at(-2))); if (f === 'TABLE' && t) t.nota = cad(v); else { const y = t?.campos.find((x) => x.n === l.at(-1)); if (y) y.nota = cad(v); } } }
+    while (p < k.length && k[p] !== ';') p++; p++;
+  }
+  if (!tablas.length) throw new Error('Ese archivo no tiene ninguna tabla (CREATE TABLE)');
+  const llaves = (n) => { const t = tablas.find((x) => x.n === n); return t?.pk || t?.campos.filter((x) => x.pk).map((x) => x.n) || []; };
+  const sueltas = [];
+  for (const r of refs) { r.ac = r.ac.length ? r.ac : llaves(r.a); const x = r.c.length === 1 && tablas.find((t) => t.n === r.de)?.campos.find((y) => y.n === r.c[0]); if (!r.ac.length || !tablas.some((t) => t.n === r.a)) continue; if (x) (x.refs ||= []).push(r); else sueltas.push(r); }
+  return `${tablas.map((t) => { const una = llaves(t.n).length === 1, ind = [...(t.pk?.length > 1 ? [`(${t.pk.map(nombre).join(', ')}) [pk]`] : llaves(t.n).length > 1 && !t.pk ? [`(${llaves(t.n).map(nombre).join(', ')}) [pk]`] : []), ...(t.ind || []).map((i) => `(${i.v.map(nombre).join(', ')})${i.u ? ' [unique]' : ''}`)];
+    return `Table ${nombre(t.n)} {\n${t.campos.map((c) => { const pk = c.pk && una, o = [pk && 'primary key', !pk && c.nn && 'not null', c.u && 'unique', c.inc && 'increment', c.def && `default: ${c.def}`, ...(c.refs || []).map((r) => `ref: ${pk ? '-' : `?>${c.nn || c.pk ? '' : '?'}`} ${nombre(r.a)}.${nombre(r.ac[0])}`), c.nota && `note: ${comillas(c.nota)}`].filter(Boolean); return `  ${nombre(c.n)} ${tipoEscrito(c.tipo)}${escribirOp(o)}\n`; }).join('')}${ind.length ? `\n  indexes {\n${ind.map((i) => `    ${i}\n`).join('')}  }\n` : ''}${t.nota ? `\n  Note: ${comillas(t.nota)}\n` : ''}}`; }).join('\n\n')}\n${sueltas.map((r) => `\nRef: ${nombre(r.de)}.(${r.c.map(nombre).join(', ')}) > ${nombre(r.a)}.(${r.ac.map(nombre).join(', ')})\n`).join('')}`;
+}
+
+// ---------- Posiciones de las tablas: viajan en un comentario al final del archivo ----------
+const conPosiciones = (s, pos) => `${s.replace(/\s*$/, '')}\n\n// posiciones: ${JSON.stringify(Object.fromEntries(Object.entries(pos).map(([n, p]) => [n, [Math.round(p.x), Math.round(p.y)]])))}\n`;
+function sinPosiciones(s) {
+  const m = s.match(/\n*\/\/ posiciones: (\{.*\})[ \t\r]*\n?$/); if (!m) return { texto: s, pos: null };
+  try { const pos = {}; for (const [n, v] of Object.entries(JSON.parse(m[1]))) if (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite)) pos[n] = { x: v[0], y: v[1] }; return { texto: `${s.slice(0, m.index)}\n`, pos }; } catch { return { texto: s, pos: null }; }
+}
+
+return { ErrorDbml, trozos, comillas, nombre, leer, agregarTabla, borrarTabla, agregarCampo, cambiarCampo, borrarCampo, moverCampo, renombrarTabla, renombrarCampo, notaTabla, colorTabla, ponerGrupo, agregarRelacion, tipoRelacion, borrarRelacion, aSql, deSql, conPosiciones, sinPosiciones };
+})();
+// El editor: dibujo (SVG), código y panel. El código DBML es lo único que manda; el dibujo sale de él.
+const ORIGINAL = "// Base de datos de Crediminka. Solo la estructura: aquí no va ningún dato de socios.\n// El dinero se guarda en céntimos enteros: 32000 es S/ 320.00.\n\n// ---------- Personas y celulares ----------\n\nTable personas [headercolor: #5B84E0] {\n  id uuid [primary key, note: 'Identifica a la persona. No cambia aunque cambie su nombre.']\n  nombre varchar [not null, note: 'Nombre que se ve en la app y en los reportes.']\n  rol varchar [not null, note: 'Qué puede hacer: el titular reparte a sus practicantes; la oficina carga el Excel y recibe gestiones. Valores: titular, practicante, oficina.']\n  nombre_core varchar [note: 'Cómo figura en el Excel del Core. Sirve para saber qué socios son suyos. Solo titulares.']\n  titular_id uuid [ref: ?>? personas.id, note: 'A qué titular acompaña. Solo practicantes.']\n  usuario varchar [unique, note: 'Con qué usuario entra a la PC. Solo oficina.']\n  clave_hash varchar [note: 'Su clave, guardada de forma que nadie la puede leer. Solo oficina.']\n  activo boolean [not null, note: 'Si sigue trabajando. De alguien dado de baja no se aceptan archivos.']\n  creado_en timestamp [not null, note: 'Cuándo se registró.']\n\n  Note: 'Saber quién es cada quien: el analista titular, el practicante que lo acompaña y la persona de oficina que usa la PC de la agencia.'\n}\n\nTable dispositivos [headercolor: #5B84E0] {\n  id uuid [primary key, note: 'Identifica al celular. Sale del código QR.']\n  persona_id uuid [not null, ref: ?> personas.id, note: 'De quién es.']\n  secreto_cifrado varchar [not null, note: 'La llave que abre sus archivos, guardada cifrada. Es el dato más delicado de toda la base.']\n  estado varchar [not null, note: 'Si vale o no. De un celular perdido o reemplazado no se acepta nada. Valores: activo, reemplazado, perdido.']\n  creado_en timestamp [not null, note: 'Cuándo se creó su código.']\n  cerrado_en timestamp [note: 'Cuándo dejó de valer.']\n\n  Note: 'Saber de qué celular viene cada archivo y tener la llave para abrirlo.'\n}\n\nTableGroup \"Personas y celulares\" [color: #5B84E0] {\n  personas\n  dispositivos\n}\n\n// ---------- Cartera del Core ----------\n\nTable importaciones [headercolor: #4FA66B] {\n  id uuid [primary key, note: 'Identifica a esa carga.']\n  archivo varchar [not null, note: 'Nombre del Excel.']\n  sha256 varchar [not null, note: 'Huella del archivo. Avisa si se cargó dos veces el mismo.']\n  fecha_corte date [not null, note: 'De qué día son los datos. Desde ahí se siguen contando los días de mora.']\n  importado_en timestamp [not null, note: 'Cuándo se cargó.']\n  importado_por uuid [not null, ref: ?> personas.id, note: 'Quién lo cargó.']\n  filas_leidas integer [not null, note: 'Cuántas filas entraron bien.']\n  problemas json [note: 'Las filas que no se pudieron leer y por qué.']\n\n  Note: 'Saber de qué día son los datos y qué archivo los trajo.'\n}\n\nTable socios [headercolor: #4FA66B] {\n  codigo varchar [primary key, note: 'El código del Core. Es texto para no perder los ceros de adelante.']\n  nombre varchar [not null, note: 'Nombre completo.']\n  celular varchar [note: 'Para llamar o escribirle.']\n  direccion varchar [note: 'Dónde vive o trabaja.']\n  referencia varchar [note: 'Cómo reconocer el lugar.']\n  lat decimal [note: 'Ubicación en el mapa: norte y sur.']\n  lon decimal [note: 'Ubicación en el mapa: este y oeste.']\n  actualizado_en timestamp [not null, note: 'Última vez que cambió la ficha.']\n\n  Note: 'La ficha del socio: cómo ubicarlo y cómo llamarlo. Una sola fila por socio, aunque aparezca en muchos Excel.'\n}\n\nTable cartera [headercolor: #4FA66B] {\n  importacion_id uuid [not null, ref: ?> importaciones.id, note: 'De qué Excel salió.']\n  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'De qué socio es.']\n  analista_core varchar [not null, note: 'El analista tal como lo escribe el Core.']\n  titular_id uuid [ref: ?>? personas.id, note: 'El titular que le corresponde. Vacío si ese analista aún no está registrado.']\n  dias_mora integer [not null, note: 'Días de atraso el día del corte. Define si toca llamar, visitar o notificar.']\n  saldo_vencido integer [not null, note: 'Lo que debe ya vencido, en céntimos.']\n  cuotas_vencidas integer [not null, note: 'Cuántas cuotas debe.']\n  estado varchar [not null, note: 'La situación que da el Core.']\n  ultimo_pago date [note: 'Fecha del último pago en Caja. Sirve para comprobar lo que informó el analista.']\n\n  indexes {\n    (importacion_id, socio_codigo) [pk]\n  }\n\n  Note: 'La deuda del socio en cada Excel. Se guarda la de cada día, no solo la última: así se ve si la mora sube o baja y si pagó después de una visita.'\n}\n\nTableGroup \"Cartera del Core\" [color: #4FA66B] {\n  importaciones\n  socios\n  cartera\n}\n\n// ---------- Reparto del trabajo ----------\n\nTable asignaciones [headercolor: #D39A2C] {\n  id uuid [primary key, note: 'Identifica a la asignación.']\n  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'Qué socio.']\n  practicante_id uuid [not null, ref: ?> personas.id, note: 'Quién lo atiende.']\n  accion_id uuid [not null, ref: ?> acciones.id, note: 'Con qué registro se asignó. Ahí está qué titular lo hizo.']\n  desde timestamp [not null, note: 'Desde cuándo.']\n  hasta timestamp [note: 'Hasta cuándo. Vacío quiere decir que sigue vigente.']\n\n  Note: 'Saber qué practicante lleva a cada socio, desde cuándo y hasta cuándo.'\n}\n\nTable visitas_grupales [headercolor: #D39A2C] {\n  id uuid [primary key, note: 'Identifica a la salida.']\n  fecha date [not null, note: 'Qué día.']\n  hora time [not null, note: 'A qué hora.']\n  lugar varchar [not null, note: 'Dónde se juntan.']\n  titular_id uuid [ref: ?>? personas.id, note: 'Para qué equipo es. Vacío quiere decir para todos.']\n\n  Note: 'Avisar a los analistas de las salidas en grupo. Les aparece en el celular.'\n}\n\nTable listas [headercolor: #D39A2C] {\n  id uuid [primary key, note: 'Identifica al archivo entregado.']\n  dispositivo_id uuid [not null, ref: ?> dispositivos.id, note: 'Para qué celular es.']\n  importacion_id uuid [not null, ref: ?> importaciones.id, note: 'De qué Excel salieron los datos.']\n  numero integer [not null, note: 'Sube de 1 en 1. El celular rechaza una lista con número menor o igual.']\n  creada_en timestamp [not null, note: 'Cuándo se creó.']\n  cantidad_socios integer [not null, note: 'Cuántos socios llevaba.']\n\n  indexes {\n    (dispositivo_id, numero) [unique]\n  }\n\n  Note: 'Saber qué lista se le dio a cada celular y con datos de qué día. El número evita que se cargue una lista vieja.'\n}\n\nTableGroup \"Reparto del trabajo\" [color: #D39A2C] {\n  asignaciones\n  visitas_grupales\n  listas\n}\n\n// ---------- Lo que llega del campo ----------\n\nTable paquetes [headercolor: #8F74DB] {\n  id uuid [primary key, note: 'Identifica al archivo recibido.']\n  dispositivo_id uuid [not null, ref: ?> dispositivos.id, note: 'De qué celular vino.']\n  creado_en timestamp [not null, note: 'Hora del celular al prepararlo.']\n  recibido_en timestamp [not null, note: 'Hora de la PC al recibirlo.']\n  secuencia_desde integer [not null, note: 'Primer registro que trae.']\n  secuencia_hasta integer [not null, note: 'Último registro que trae. Si hay un salto, se sabe que falta algo.']\n  nuevas integer [not null, note: 'Cuántos registros eran nuevos.']\n  repetidas integer [not null, note: 'Cuántos ya se tenían. No se duplican.']\n  rechazadas integer [not null, note: 'Cuántos no eran de esa persona.']\n  reloj_adelantado boolean [not null, note: 'Si el celular tenía la hora adelantada más de 10 minutos.']\n\n  Note: 'El cuaderno de entrada: qué archivo llegó, de qué celular y cuándo.'\n}\n\nTable acciones [headercolor: #8F74DB] {\n  id uuid [primary key, note: 'Nace en el celular. Si el mismo registro llega dos veces, se guarda una sola vez.']\n  tipo varchar [not null, note: 'Qué se hizo.']\n  version integer [not null, note: 'Con qué formato se guardó, por si la app cambia más adelante.']\n  persona_id uuid [not null, ref: ?> personas.id, note: 'Quién lo hizo.']\n  paquete_id uuid [not null, ref: ?> paquetes.id, note: 'En qué archivo llegó. Por ahí se sabe el celular.']\n  secuencia integer [not null, note: 'Número de orden en ese celular. Sirve para descubrir si falta alguno.']\n  orden_global integer [not null, unique, note: 'El orden oficial en la agencia. No depende de la hora del celular.']\n  creada_en timestamp [not null, note: 'Fecha y hora del celular: cuándo se hizo.']\n  corrige_a uuid [ref: ?>? acciones.id, note: 'Si es una anulación, a qué registro anula.']\n  datos json [not null, note: 'Todo lo que se llenó, tal como llegó.']\n\n  Note: 'El original de todo lo que se hizo en el celular. Nunca se modifica ni se borra. Si otra tabla se daña, se rehace leyendo esta.'\n}\n\nTable gestiones [headercolor: #8F74DB] {\n  id uuid [primary key, ref: - acciones.id, note: 'El mismo id de su acción: una gestión, una acción.']\n  socio_codigo varchar [not null, ref: ?> socios.codigo, note: 'A qué socio.']\n  tipo varchar [not null, note: 'Cómo se le buscó. Valores: visita, llamada, mensaje.']\n  dias_mora integer [not null, note: 'Días de atraso que tenía ese día.']\n  tramo varchar [not null, note: 'Lo que tocaba hacer según su mora. Valores: llamada, visita, notificacion.']\n  atendio varchar [note: 'Quién respondió. Vacío en los mensajes. Valores: socio, tercero, nadie.']\n  tercero_nombre varchar [note: 'Nombre del familiar o vecino, si lo dio.']\n  tercero_relacion varchar [note: 'Qué es del socio.']\n  informe varchar [note: 'Lo que averiguó del titular cuando no lo encontró.']\n  resultado varchar [not null, note: 'En qué quedó. Valores: informacion, pago_campo, compromiso, reestructuracion, hostil, sin_acuerdo, sin_contacto, mensaje_enviado.']\n  monto integer [note: 'Cuánto pagó o cuánto prometió, en céntimos.']\n  recibo varchar [note: 'Número de recibo, si pagó en campo.']\n  fecha_compromiso date [note: 'Qué día prometió pagar.']\n  compromete varchar [note: 'Quién se comprometió. Valores: socio, tercero.']\n  modalidad varchar [note: 'Qué pide, si quiere reestructurar. Valores: refinanciamiento, reprogramacion.']\n  canal varchar [note: 'Por dónde se envió, si fue un mensaje. Valores: whatsapp, sms.']\n  nota varchar [note: 'Comentario libre del analista.']\n  lat decimal [note: 'Dónde estaba el analista: norte y sur.']\n  lon decimal [note: 'Dónde estaba el analista: este y oeste.']\n  precision_m integer [note: 'Margen de error del GPS, en metros.']\n  sin_gps_motivo varchar [note: 'Por qué no hubo ubicación.']\n  punto_domicilio boolean [not null, note: 'Si ese punto pasa a ser la ubicación del socio.']\n  notificacion boolean [note: 'Si dejó la notificación. Solo desde 10 días de mora.']\n  notificacion_motivo varchar [note: 'Por qué no la dejó.']\n\n  Note: 'La tabla principal: qué pasó con el socio. Es el mismo registro de «acciones», pero ordenado en campos para poder buscar y sacar reportes.'\n}\n\nTable conductas [headercolor: #8F74DB] {\n  gestion_id uuid [not null, ref: ?> gestiones.id, note: 'En qué gestión pasó.']\n  conducta varchar [not null, note: 'Qué pasó. Valores: Se negó a pagar, Insultos, Amenazas, Agresión.']\n\n  indexes {\n    (gestion_id, conducta) [pk]\n  }\n\n  Note: 'Anotar qué ocurrió si el socio fue hostil. Va aparte porque en una visita puede pasar más de una cosa.'\n}\n\nTable fotos [headercolor: #8F74DB] {\n  gestion_id uuid [not null, ref: ?> gestiones.id, note: 'De qué visita es.']\n  sha256 varchar [not null, note: 'Huella de la foto. Demuestra que nadie la cambió y le da nombre al archivo.']\n  rol varchar [not null, note: 'Qué muestra. Valores: lugar, notificacion.']\n  bytes integer [not null, note: 'Cuánto pesa.']\n  recibida boolean [not null, note: 'Si la foto llegó bien. Si dice no, hay que pedirla.']\n\n  indexes {\n    (gestion_id, sha256) [pk]\n  }\n\n  Note: 'Saber qué fotos tiene cada visita y dónde están. La foto no va dentro de la base: va en una carpeta cifrada, para que la base no pese tanto.'\n}\n\nTableGroup \"Lo que llega del campo\" [color: #8F74DB] {\n  paquetes\n  acciones\n  gestiones\n  conductas\n  fotos\n}\n\n// ---------- Control de la agencia ----------\n\nTable ajustes [headercolor: #8A94A6] {\n  id integer [primary key, note: 'Siempre es 1: solo hay una fila.']\n  agencia varchar [not null, note: 'Nombre de la agencia.']\n  llamada_hasta integer [not null, note: 'Hasta cuántos días de mora basta con llamar.']\n  visita_hasta integer [not null, note: 'Hasta cuántos días toca visitar. Después, visita y notificación.']\n  aviso_con_nombre boolean [not null, note: 'Si el aviso de WhatsApp lleva el nombre del socio. Por defecto, solo el código.']\n\n  Note: 'Las reglas que la agencia puede cambiar sin tocar el programa. Tiene una sola fila.'\n}\n\nTable bitacora [headercolor: #8A94A6] {\n  id integer [primary key, note: 'Número de orden.']\n  fecha timestamp [not null, note: 'Cuándo.']\n  persona_id uuid [not null, ref: ?> personas.id, note: 'Quién.']\n  que_hizo varchar [not null, note: 'Qué hizo.']\n  sobre varchar [note: 'A qué o a quién afectó.']\n\n  Note: 'Saber quién hizo cada cambio importante en la oficina: una baja, un cambio de celular, una copia o un reporte descargado.'\n}\n\nTableGroup \"Control de la agencia\" [color: #8A94A6] {\n  ajustes\n  bitacora\n}\n\n// ---------- Para más adelante ----------\n\nTable prospectos [headercolor: #8A94A6] {\n  id uuid [primary key, ref: - acciones.id, note: 'El mismo id de su acción.']\n  nombre varchar [not null, note: 'Nombre completo.']\n  dni varchar [note: 'Solo si acepta darlo.']\n  celular varchar [note: 'Para llamarlo.']\n  direccion varchar [note: 'Dónde encontrarlo.']\n  actividad varchar [note: 'En qué trabaja.']\n  acepto_en timestamp [not null, note: 'Cuándo aceptó que se guarden sus datos.']\n\n  Note: 'Anotar a personas interesadas en ser socios. La app todavía no tiene esta pantalla, así que no hace falta crear la tabla ahora.'\n}\n\nTableGroup \"Para más adelante\" [color: #8A94A6] {\n  prospectos\n}\n";
+
+const $ = (s) => document.querySelector(s), LLAVE = 'cmka-base-de-datos', NOMBRE = 'Base de datos de Crediminka';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const svg = $('#lienzo'), mundo = $('#mundo'), area = $('#texto'), panel = $('#panel'), mesa = $('#mesa'), marco = $('#marco');
+const COLORES = ['#5B84E0', '#4FA66B', '#D39A2C', '#8F74DB', '#D9594C', '#2A9D9D', '#C2619B', '#8A94A6'], NEUTRO = '#8A94A6';
+const color = (c) => (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c || '') ? c : null), colorDe = (t) => color(t.color) || color(t.grupo?.color) || NEUTRO;
+const de0 = B.sinPosiciones(ORIGINAL);
+const E = { texto: '', pos: {}, d: B.leer(''), malo: false, vista: { x: 0, y: 0, z: 1 }, titulo: NOMBRE, detalle: 'todo', mapita: true, sel: null, atras: [], adelante: [], abiertos: new Set() };
+let cajas = {};
+
+// ---------- Guardar ----------
+let tGuardar;
+function guardar() { clearTimeout(tGuardar); tGuardar = setTimeout(guardarYa, 250); }
+function guardarYa() {
+  clearTimeout(tGuardar); tGuardar = null; const igual = E.texto === de0.texto && JSON.stringify(E.pos) === JSON.stringify(posIniciales) && E.titulo === NOMBRE;
+  try { localStorage.setItem(LLAVE, JSON.stringify({ ...(igual ? {} : { texto: E.texto, pos: E.pos, titulo: E.titulo }), detalle: E.detalle, mapita: E.mapita, codigo: !marco.classList.contains('sin-codigo'), ancho: E.ancho })); estado(E.malo ? 'Guardado. El dibujo espera a que corrijas el código' : 'Guardado en este navegador', E.malo); } catch { estado('No se pudo guardar aquí: descarga el código', true); }
+}
+function estado(t, mal) { const g = $('#guardado'); g.textContent = t; g.classList.toggle('mal', !!mal); }
+const foto = () => JSON.stringify([E.texto, E.pos]);
+let ultimo = { t: 0, tipo: '' };
+function anotar(antes, tipo) { const ya = Date.now(); if (!(tipo && tipo === ultimo.tipo && ya - ultimo.t < 900)) { E.atras.push(antes); if (E.atras.length > 200) E.atras.shift(); } ultimo = { t: ya, tipo }; E.adelante.length = 0; botones(); guardar(); }
+function volver(de, a) { if (!de.length) return; a.push(foto()); const [t, p] = JSON.parse(de.pop()); E.pos = p; ultimo.tipo = ''; poner(t); botones(); guardar(); }
+function botones() { $('#b-deshacer').disabled = !E.atras.length; $('#b-rehacer').disabled = !E.adelante.length; }
+
+// ---------- Texto → dibujo ----------
+function poner(texto, desdeEditor) {
+  E.texto = texto; if (!desdeEditor && area.value !== texto) { const s = area.selectionStart; area.value = texto; area.setSelectionRange(Math.min(s, texto.length), Math.min(s, texto.length)); }
+  const d = B.leer(texto); E.nuevo = d; E.malo = d.errores.length > 0;
+  if (!E.malo) { heredar(E.d, d); E.d = d; if (E.sel?.t && !d.tablas.some((t) => t.n.v === E.sel.t)) E.sel = null; if (E.sel?.r && !d.relaciones.some((r) => r.id === E.sel.r)) E.sel = null; dibujar(); pintarPanel(); }
+  pintarCodigo();
+}
+// Una tabla renombrada escribiendo en el código conserva su lugar. Las nuevas van a un sitio libre.
+function heredar(a, d) {
+  const antes = a.tablas.map((t) => t.n.v), ahora = d.tablas.map((t) => t.n.v), va = antes.filter((n) => !ahora.includes(n)), vi = ahora.filter((n) => !antes.includes(n));
+  if (va.length === 1 && vi.length === 1 && antes.indexOf(va[0]) === ahora.indexOf(vi[0]) && !E.pos[vi[0]]) E.pos[vi[0]] = E.pos[va[0]];
+  medir(d); const faltan = d.tablas.filter((t) => !E.pos[t.n.v]); if (!faltan.length) return;
+  if (faltan.length > 1 && faltan.length > d.tablas.length / 2) { ordenar('grupos', d); return; }
+  for (const t of faltan) E.pos[t.n.v] = libre(d, t, centro());
+}
+const centro = () => { const r = mesa.getBoundingClientRect(); return { x: (r.width / 2 - E.vista.x) / E.vista.z, y: (r.height / 2 - E.vista.y) / E.vista.z }; };
+function libre(d, t, c) {
+  const { w, h } = cajas[t.n.v], x0 = c.x - w / 2, y0 = c.y - h / 2, m = 24, o = d.tablas.filter((u) => u !== t && E.pos[u.n.v]).map((u) => ({ ...E.pos[u.n.v], ...cajas[u.n.v] }));
+  for (let r = 0; r < 60; r++) for (let i = 0; i < Math.max(1, r * 6); i++) { const g = (i / Math.max(1, r * 6)) * 2 * Math.PI, x = x0 + Math.cos(g) * r * 60, y = y0 + Math.sin(g) * r * 60; if (!o.some((u) => x < u.x + u.w + m && u.x < x + w + m && y < u.y + u.h + m && u.y < y + h + m)) return { x: Math.round(x), y: Math.round(y) }; }
+  return { x: x0, y: y0 };
+}
+/** Aplica un cambio hecho en el dibujo o en el panel. */
+function cambiar(f, aviso) {
+  if (E.malo) { avisar(`Primero corrige el código (línea ${E.nuevo.errores[0].linea})`, 'Ir', () => irA(E.nuevo.errores[0])); return false; }
+  const antes = foto(), t = f(E.texto); if (t === E.texto) return true;
+  const v = B.leer(t); if (v.errores.length) { avisar(v.errores[0].m); return false; }
+  anotar(antes); poner(t); if (aviso) avisar(aviso, 'Deshacer', () => volver(E.atras, E.adelante)); return true;
+}
+
+// ---------- Medidas ----------
+const F = 26, CAB = 38, tinta = document.createElement('canvas').getContext('2d'), LETRA = getComputedStyle(document.documentElement).getPropertyValue('--letra');
+const ancho = (t, f) => { tinta.font = `${f} ${LETRA}`; return tinta.measureText(t).width; };
+function visibles(t, d) { if (E.detalle === 'todo') return t.campos; if (E.detalle === 'nombres') return []; const u = new Set(d.relaciones.flatMap((r) => [r.de, r.hacia]).filter((e) => e.t === t.n.v).flatMap((e) => e.campos.map((c) => c.v))); return t.campos.filter((c) => c.pk || u.has(c.n.v)); }
+const tipoDe = (c) => c.tipo + (c.obligatorio ? '' : ' ?');
+function medir(d) {
+  cajas = {}; for (const t of d.tablas) { const v = visibles(t, d); let w = ancho(t.n.v, '700 14px') + 34; for (const c of v) w = Math.max(w, ancho(c.n.v, '600 13px') + ancho(tipoDe(c), '12px') + 62); cajas[t.n.v] = { w: Math.ceil(Math.min(Math.max(w, 150), 420)), h: CAB + v.length * F + (v.length ? 6 : 0), v }; }
+}
+const caja = (n) => ({ ...E.pos[n], ...cajas[n] });
+function limites(l = E.d.tablas) { let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (const t of l) { const k = caja(t.n.v); a = Math.min(a, k.x); b = Math.min(b, k.y); c = Math.max(c, k.x + k.w); e = Math.max(e, k.y + k.h); } return l.length ? { x: a, y: b, w: c - a, h: e - b } : { x: 0, y: 0, w: 400, h: 300 }; }
+
+// ---------- Dibujo ----------
+// El estilo va dentro del dibujo para que la imagen descargada salga igual.
+const ESTILO = `text{font-family:${LETRA};fill:#1e1a1a}.marco{fill:#fff;stroke:#d5cac5}.nom{font-weight:700;font-size:14px}.cam{font-size:13px;font-weight:500}.pk .cam{font-weight:700}.tip{font-size:12px;fill:#6f6664;text-anchor:end}.piso{fill:#fff}.llave{fill:none;stroke:#8a5a00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.union{fill:none;stroke:#8a7f7b;stroke-width:1.8;stroke-linecap:round}.rel path{fill:none;stroke:#a3978f;stroke-width:1.5}.rel circle{fill:#f7f4f2;stroke:#a3978f;stroke-width:1.5}.rel .toca{stroke:transparent;stroke-width:14}.grupo rect{stroke-width:1.5;stroke-dasharray:6 5}.grupo text{font-size:16px;font-weight:700}.rel.viva path:not(.toca),.rel.viva circle{stroke:#c81b12;stroke-width:2.4}.sel .marco{stroke:#c81b12;stroke-width:2.5}.fila.viva .piso{fill:#ffeceb}`;
+const corto = (t, f, w) => { if (ancho(t, f) <= w) return t; let n = t.length; while (n > 1 && ancho(`${t.slice(0, n)}…`, f) > w) n--; return `${t.slice(0, n)}…`; };
+function dibujar() {
+  medir(E.d); const relac = new Set(E.d.relaciones.flatMap((r) => r.de.campos.map((c) => `${r.de.t}.${c.v}`)));
+  for (const n of Object.keys(E.pos)) if (!cajas[n]) delete E.pos[n];
+  $('#c-tablas').innerHTML = E.d.tablas.map((t) => {
+    const n = t.n.v, { w, h, v } = cajas[n], c = colorDe(t), p = E.pos[n], ab = h - 5;
+    return `<g class="tabla" data-t="${esc(n)}" tabindex="0" role="button" aria-label="Tabla ${esc(n)}, ${t.campos.length} campos" transform="translate(${p.x} ${p.y})"><rect class="marco" width="${w}" height="${h}" rx="9"/><path d="M0 ${CAB}V9a9 9 0 019-9H${w - 9}a9 9 0 019 9V${CAB}z" fill="${c}" fill-opacity=".2"/><path d="M0 9a9 9 0 019-9H${w - 9}a9 9 0 019 9V5H0z" fill="${c}"/><text class="nom" x="13" y="26">${esc(corto(n, '700 14px', w - 26))}</text>${v.map((f, i) => {
+      const y = CAB + 3 + i * F, k = `${n}.${f.n.v}`, tw = Math.min(ancho(tipoDe(f), '12px'), w * .5);
+      return `<g class="fila${f.pk ? ' pk' : ''}" data-c="${esc(f.n.v)}" transform="translate(0 ${y})"><rect class="piso" x="1.5" width="${w - 3}" height="${F}"/>${f.pk ? '<path class="llave" d="M18 13.5h9m-3 0v3.2m3-3.2v3.2M18 13.5a3 3 0 10-6 0 3 3 0 006 0"/>' : relac.has(k) ? '<path class="union" d="M12 13.5h9m-3.5-3.5l3.5 3.5-3.5 3.5"/>' : ''}<text class="cam" x="34" y="17.5">${esc(corto(f.n.v, '600 13px', w - tw - 54))}</text><text class="tip" x="${w - 12}" y="17.5">${esc(corto(tipoDe(f), '12px', w * .5))}</text><circle class="punto" data-union cx="0" cy="${F / 2}" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/><circle class="punto" data-union cx="${w}" cy="${F / 2}" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/></g>`; }).join('')}</g>`;
+  }).join('');
+  $('#vacio').hidden = E.d.tablas.length > 0; grupos(); lineas(); resaltar(); verMapita();
+}
+const PAD = 22, TIT = 34;
+function cajaGrupo(g) { const l = E.d.tablas.filter((t) => t.grupo === g); if (!l.length) return null; const b = limites(l); return { x: b.x - PAD, y: b.y - PAD - TIT, w: b.w + PAD * 2, h: b.h + PAD * 2 + TIT, l }; }
+// El marco de un grupo se dibuja solo si adentro no quedó ninguna tabla de otro grupo.
+function grupos() {
+  $('#c-grupos').innerHTML = E.d.grupos.map((g) => { const b = cajaGrupo(g); if (!b || E.d.tablas.some((t) => { if (t.grupo === g) return false; const k = caja(t.n.v); return k.x < b.x + b.w && b.x < k.x + k.w && k.y < b.y + b.h && b.y < k.y + k.h; })) return ''; const c = color(g.color) || NEUTRO;
+    return `<g class="grupo" data-g="${esc(g.n.v)}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".6"/><text x="${b.x + PAD}" y="${b.y + 32}">${esc(g.n.v)}</text></g>`; }).join('');
+}
+
+// ---------- Líneas: prueba varios caminos y se queda con el que pisa menos tablas ----------
+const yDe = (e, k) => { const i = k.v.findIndex((c) => c.n.v === e.campos[0].v); return k.y + (i < 0 ? CAB / 2 + 2 : CAB + 3 + i * F + F / 2); };
+function camino(r, K, turno, titulos) {
+  const a = K[r.de.t], b = K[r.hacia.t], y1 = yDe(r.de, a), y2 = yDe(r.hacia, b), G = 26 + turno * 5; let mejor = null;
+  const prueba = (p, extra = 0) => {
+    let costo = extra; for (let i = 1; i < p.length; i++) { const [x, y] = p[i - 1], [u, v] = p[i]; costo += Math.abs(u - x) + Math.abs(v - y) + 12; const x0 = Math.min(x, u), x1 = Math.max(x, u), t0 = Math.min(y, v), t1 = Math.max(y, v); for (const n in K) { const k = K[n]; if (x0 < k.x + k.w - 1 && x1 > k.x + 1 && t0 < k.y + k.h - 1 && t1 > k.y + 1) costo += 900; if (mejor && costo > mejor.costo) return; } for (const k of titulos) if (x0 < k.x + k.w && x1 > k.x && t0 < k.y + k.h && t1 > k.y) costo += 400; }
+    mejor = { costo, p };
+  };
+  for (const s of [1, -1]) for (const t of [1, -1]) {
+    const x1 = s > 0 ? a.x + a.w : a.x, x2 = t > 0 ? b.x + b.w : b.x, m1 = x1 + s * G, m2 = x2 + t * G;
+    for (const m of [m2, m1, (x1 + x2) / 2 + turno * 5]) if ((m - x1) * s >= 20 && (m - x2) * t >= 20) prueba([[x1, y1], [m, y1], [m, y2], [x2, y2]]);
+    if (!mejor || mejor.costo > 400) for (const y of [...Object.values(K).flatMap((k) => [k.y - 14 - turno * 3, k.y + k.h + 14 + turno * 3]), ...titulos.map((k) => k.y - 24 - turno * 4)]) prueba([[x1, y1], [m1, y1], [m1, y], [m2, y], [m2, y2], [x2, y2]], 40);
+  }
+  return mejor.p;
+}
+function curva(p) { let d = `M${p[0]}`; for (let i = 1; i < p.length - 1; i++) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]], n = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]), r = Math.min(9, n(a, b) / 2, n(b, c) / 2), h = (u) => { const l = n(u, b) || 1; return [b[0] + ((u[0] - b[0]) / l) * r, b[1] + ((u[1] - b[1]) / l) * r]; }; d += `L${h(a)}Q${b} ${h(c)}`; } return `${d}L${p.at(-1)}`; }
+const punta = ([x, y], s, { varios, vacio }) => (varios ? `<path d="M${x} ${y - 6}L${x + s * 12} ${y}L${x} ${y + 6}"/>` : `<path d="M${x + s * 7} ${y - 6}v12"/>`) + (vacio ? `<circle cx="${x + s * 16}" cy="${y}" r="4"/>` : `<path d="M${x + s * (varios ? 15 : 12)} ${y - 6}v12"/>`);
+function lineas() {
+  const K = {}; for (const t of E.d.tablas) K[t.n.v] = caja(t.n.v); const orden = [...new Set(E.d.relaciones.map((r) => r.hacia.t))], titulos = [...$('#c-grupos').children].map((g) => { const t = g.lastChild, x = +t.getAttribute('x'), y = +t.getAttribute('y'); return { x: x - 6, y: y - 18, w: ancho(t.textContent, '700 16px') + 12, h: 25 }; });
+  $('#c-lineas').innerHTML = E.d.relaciones.map((r) => { const p = camino(r, K, orden.indexOf(r.hacia.t) % 6, titulos), d = curva(p); return `<g class="rel" data-r="${esc(r.id)}"><path d="${d}"/>${punta(p[0], Math.sign(p[1][0] - p[0][0]), r.puntas.de)}${punta(p.at(-1), Math.sign(p.at(-2)[0] - p.at(-1)[0]), r.puntas.hacia)}<path class="toca" d="${d}"/></g>`; }).join('');
+}
+function resaltar(sobre) {
+  const s = sobre || E.sel || {}, vivas = E.d.relaciones.filter((r) => r.id === s.r || (s.t && (r.de.t === s.t || r.hacia.t === s.t) && (!s.c || [r.de, r.hacia].some((e) => e.t === s.t && e.campos.some((c) => c.v === s.c))))), ids = new Set(vivas.map((r) => r.id)), campos = new Set(vivas.flatMap((r) => [r.de, r.hacia].flatMap((e) => e.campos.map((c) => `${e.t}\n${c.v}`))));
+  for (const g of [...$('#c-lineas').children]) { const v = ids.has(g.dataset.r); g.classList.toggle('viva', v); if (v) g.parentNode.append(g); }
+  for (const g of $('#c-tablas').children) { g.classList.toggle('sel', E.sel?.t === g.dataset.t); for (const f of g.querySelectorAll('.fila')) f.classList.toggle('viva', campos.has(`${g.dataset.t}\n${f.dataset.c}`)); }
+}
+
+// ---------- Vista ----------
+let minimo = .1;
+function mirar(v, suave) {
+  const r = mesa.getBoundingClientRect(), b = limites(), z = Math.min(2.5, Math.max(minimo, v.z)), m = 90;
+  // Nunca deja que el diagrama se salga por completo de la pantalla
+  const x = Math.min(r.width - m - b.x * z, Math.max(m - (b.x + b.w) * z, v.x)), y = Math.min(r.height - m - b.y * z, Math.max(m - (b.y + b.h) * z, v.y));
+  cancelAnimationFrame(mirar.f); E.entero = false; const a = E.vista, f = { x, y, z };
+  if (suave && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(), paso = (t) => { const k = Math.min(1, (t - t0) / 220), q = 1 - (1 - k) ** 3; E.vista = { x: a.x + (f.x - a.x) * q, y: a.y + (f.y - a.y) * q, z: a.z + (f.z - a.z) * q }; aplicaVista(); if (k < 1) mirar.f = requestAnimationFrame(paso); }; mirar.f = requestAnimationFrame(paso); if (document.hidden) { cancelAnimationFrame(mirar.f); E.vista = f; aplicaVista(); } } else { E.vista = f; aplicaVista(); }
+}
+function aplicaVista() { const { x, y, z } = E.vista; mundo.setAttribute('transform', `translate(${x} ${y}) scale(${z})`); svg.style.backgroundPosition = `${x}px ${y}px`; const g = 22 * z * (z < .5 ? 2 : 1); svg.style.backgroundSize = `${g}px ${g}px`; $('#b-zoom').textContent = `${Math.round(z * 100)} %`; verMapita(true); }
+const tapado = () => (panel.hidden || matchMedia('(max-width: 760px)').matches ? 0 : panel.offsetWidth);
+function encuadre() { const r = mesa.getBoundingClientRect(), b = limites(), g = E.d.grupos.length ? PAD + TIT : 0, w = r.width - tapado(), h = r.height - 66, z = Math.min(1, (w - 40) / (b.w + g), (h - 30) / (b.h + g * 1.4)); return { z, x: (w - b.w * z) / 2 - b.x * z, y: 12 + (h - (b.h - g * .7) * z) / 2 - b.y * z }; }
+function ajustar(suave) { const v = encuadre(); if (!(v.z > 0)) return; minimo = Math.min(.4, v.z * .6); mirar(v, suave); E.entero = true; }
+function acercar(f, cx, cy) { const r = mesa.getBoundingClientRect(); cx ??= (r.width - tapado()) / 2; cy ??= r.height / 2; const { x, y, z } = E.vista, n = Math.min(2.5, Math.max(minimo, z * f)); mirar({ z: n, x: cx - ((cx - x) / z) * n, y: cy - ((cy - y) / z) * n }); }
+function enfocar(n, z = Math.max(E.vista.z, .8)) { const r = mesa.getBoundingClientRect(), k = caja(n), w = r.width - tapado(), alto = matchMedia('(max-width: 760px)').matches && !panel.hidden ? r.height * .38 : r.height; mirar({ z, x: w / 2 - (k.x + k.w / 2) * z, y: Math.max(20, alto / 2 - (k.h / 2) * z) - k.y * z }, true); }
+let escalaMapa = null;
+function verMapita(soloVista) {
+  const m = $('#mapita'); m.style.display = E.mapita && E.d.tablas.length && panel.hidden ? '' : 'none'; if (m.style.display) return;
+  const W = 190, H = 130; if (!soloVista || !escalaMapa) { const b = limites(), z = Math.min((W - 20) / b.w, (H - 20) / b.h); escalaMapa = { z, x: (W - b.w * z) / 2 - b.x * z, y: (H - b.h * z) / 2 - b.y * z }; const e = escalaMapa; m.innerHTML = E.d.tablas.map((t) => { const k = caja(t.n.v); return `<rect x="${k.x * e.z + e.x}" y="${k.y * e.z + e.y}" width="${k.w * e.z}" height="${k.h * e.z}" rx="1.5" fill="${colorDe(t)}" fill-opacity=".75"/>`; }).join('') + '<rect id="ventana" fill="#2563eb" fill-opacity=".08" stroke="#2563eb" stroke-width="1.5" rx="2"/>'; }
+  const e = escalaMapa, r = mesa.getBoundingClientRect(), v = E.vista, q = $('#ventana'), x0 = Math.max(1, (-v.x / v.z) * e.z + e.x), y0 = Math.max(1, (-v.y / v.z) * e.z + e.y), x1 = Math.min(W - 1, ((r.width - v.x) / v.z) * e.z + e.x), y1 = Math.min(H - 1, ((r.height - v.y) / v.z) * e.z + e.y);
+  for (const [a, n] of Object.entries({ x: x0, y: y0, width: Math.max(2, x1 - x0), height: Math.max(2, y1 - y0) })) q.setAttribute(a, n);
+}
+
+// ---------- Ordenar ----------
+function niveles(d) { const n = {}, ve = (t, c) => { if (n[t] !== undefined) return n[t]; if (c.has(t)) return -1; c.add(t); let m = 0; for (const r of d.relaciones) if (r.de.t === t && r.hacia.t !== t) m = Math.max(m, ve(r.hacia.t, c) + 1); c.delete(t); return (n[t] = m); }; for (const t of d.tablas) ve(t.n.v, new Set()); return n; }
+function columnas(l, c, gx, gy) { const h = Array(c).fill(0), w = Array(c).fill(0), p = {}, col = {}; for (const t of l) { const i = h.indexOf(Math.min(...h)), k = cajas[t.n.v]; col[t.n.v] = i; p[t.n.v] = { x: 0, y: h[i] }; h[i] += k.h + gy; w[i] = Math.max(w[i], k.w); } const x = w.map((_, i) => w.slice(0, i).reduce((a, b) => a + b + gx, 0)); for (const n in p) p[n].x = x[col[n]]; return { p, w: w.reduce((a, b) => a + b + gx, -gx), h: Math.max(...h) - gy }; }
+const mejorDe = (l, f) => l.reduce((m, x) => { const v = f(x); return !m || v < m.v ? { v, x } : m; }, null).x;
+function ordenar(modo, d = E.d) {
+  if (!d.tablas.length) return; const n = niveles(d), P = {}, forma = (o, k) => Math.max(o.w / k, o.h);
+  const intentos = (l, gx, gy, k) => mejorDe(l.map((_, i) => columnas(l, i + 1, gx, gy)), (o) => forma(o, k));
+  if (modo === 'compacto') Object.assign(P, intentos([...d.tablas].sort((a, b) => cajas[b.n.v].h - cajas[a.n.v].h), 70, 34, 1.7).p);
+  else if (modo === 'niveles') {
+    const con = new Set(d.relaciones.flatMap((r) => [r.de.t, r.hacia.t])), sueltas = d.tablas.filter((t) => !con.has(t.n.v)), c = []; for (const t of d.tablas) if (con.has(t.n.v)) (c[n[t.n.v]] ||= []).push(t.n.v);
+    const y = {}, apila = (l) => { let a = 0; for (const t of l) { y[t] = a; a += cajas[t].h + 40; } for (const t of l) y[t] -= a / 2; }; c.forEach(apila);
+    for (let i = 0; i < 8; i++) for (const l of i % 2 ? [...c].reverse() : c) { const peso = (t) => { const v = d.relaciones.flatMap((r) => (r.de.t === t ? [r.hacia] : r.hacia.t === t ? [r.de] : [])).filter((e) => e.t !== t).map((e) => y[e.t] + cajas[e.t].h / 2); return v.reduce((a, b) => a + b, 0) / v.length; }, w = Object.fromEntries(l.map((t) => [t, peso(t)])); l.sort((a, b) => w[a] - w[b]); apila(l); }
+    let x = 0; for (const l of c) { for (const t of l) P[t] = { x, y: y[t] }; x += Math.max(...l.map((t) => cajas[t].w)) + 120; }
+    const abajo = Math.max(0, ...Object.keys(P).map((t) => P[t].y + cajas[t].h)); x = 0; for (const t of sueltas) { P[t.n.v] = { x, y: abajo + 60 }; x += cajas[t.n.v].w + 60; }
+  } else {
+    const g = [...d.grupos, undefined].map((q) => ({ l: d.tablas.filter((t) => t.grupo === q).sort((a, b) => n[a.n.v] - n[b.n.v]) })).filter((q) => q.l.length).map((q) => { const o = intentos(q.l, 76, 34, 1.15); return { ...o, w: o.w + PAD * 2, h: o.h + PAD * 2 + TIT }; });
+    const filas = (W) => { let x = 0, y = 0, alto = 0, w = 0; const p = []; for (const q of g) { if (x && x + q.w > W) { x = 0; y += alto + 70; alto = 0; } p.push([q, x, y]); x += q.w + 90; w = Math.max(w, x - 90); alto = Math.max(alto, q.h); } return { p, w, h: y + alto }; };
+    const total = g.reduce((a, q) => a + q.w + 90, 0), o = mejorDe(Array.from({ length: 24 }, (_, i) => filas((total * (i + 1)) / 24)), (f) => forma(f, 1.7)); for (const [q, x, y] of o.p) for (const t in q.p) P[t] = { x: x + PAD + q.p[t].x, y: y + PAD + TIT + q.p[t].y };
+  }
+  for (const t in P) E.pos[t] = { x: Math.round(P[t].x), y: Math.round(P[t].y) };
+}
+
+// ---------- Mouse, dedos y lápiz ----------
+const dedos = new Map(); let gesto = null;
+const local = (e) => { const r = mesa.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, enMundo = (e) => { const [x, y] = local(e), v = E.vista; return [(x - v.x) / v.z, (y - v.y) / v.z]; };
+svg.addEventListener('pointerdown', (e) => {
+  if (e.button > 1) return; cerrarMenus(); globo(); cancelAnimationFrame(mirar.f); dedos.set(e.pointerId, local(e)); svg.setPointerCapture(e.pointerId); if (document.activeElement !== document.body) document.activeElement.blur?.();
+  if (dedos.size === 2) { if (gesto?.antes) { E.pos = JSON.parse(gesto.antes)[1]; dibujar(); } const [a, b] = [...dedos.values()]; gesto = { t: 'pellizco', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v: { ...E.vista } }; $('#tirante').setAttribute('d', ''); return; }
+  const t = e.target.closest('.tabla'), f = e.target.closest('.fila'), g = e.target.closest('.grupo text')?.parentNode, i = local(e);
+  if (e.target.closest('[data-union]') && !E.malo) { gesto = { t: 'unir', de: [t.dataset.t, f.dataset.c], m: enMundo(e) }; return; }
+  const mueve = e.button === 1 ? [] : t ? [t.dataset.t] : g ? E.d.tablas.filter((x) => x.grupo?.n.v === g.dataset.g).map((x) => x.n.v) : [];
+  gesto = { t: mueve.length ? 'tablas' : 'fondo', i, v: { ...E.vista }, mueve, p0: Object.fromEntries(mueve.map((n) => [n, { ...E.pos[n] }])), antes: mueve.length ? foto() : null, toca: { t: t?.dataset.t, c: f?.dataset.c, r: e.target.closest('.rel')?.dataset.r } };
+});
+let cuadro = 0, evento = null;
+svg.addEventListener('pointermove', (e) => { if (dedos.has(e.pointerId)) { dedos.set(e.pointerId, local(e)); evento = e; cuadro ||= requestAnimationFrame(mover); } else if (e.pointerType === 'mouse') pasar(e); });
+function mover() {
+  cuadro = 0; const e = evento; if (!gesto || !e) return; const [x, y] = local(e);
+  if (gesto.t === 'pellizco') { if (dedos.size < 2) return; const [a, b] = [...dedos.values()], c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v = gesto.v, z = Math.min(2.5, Math.max(minimo, (v.z * Math.hypot(a[0] - b[0], a[1] - b[1])) / gesto.d)); mirar({ z, x: c[0] - ((gesto.c[0] - v.x) / v.z) * z, y: c[1] - ((gesto.c[1] - v.y) / v.z) * z }); return; }
+  if (gesto.t === 'unir') { const [u, v] = enMundo(e), [a, b] = gesto.m; $('#tirante').setAttribute('d', `M${a} ${b}L${u} ${v}`); const f = bajo(e); $('.destino')?.classList.remove('destino'); if (f) f.classList.add('destino'); return; }
+  const dx = x - gesto.i[0], dy = y - gesto.i[1]; if (!gesto.va && Math.hypot(dx, dy) < 4) return; gesto.va = true; svg.classList.add('moviendo');
+  if (gesto.t === 'fondo') { mirar({ ...gesto.v, x: gesto.v.x + dx, y: gesto.v.y + dy }); return; }
+  for (const n of gesto.mueve) { const p = gesto.p0[n]; E.pos[n] = { x: Math.round(p.x + dx / E.vista.z), y: Math.round(p.y + dy / E.vista.z) }; mundo.querySelector(`[data-t="${CSS.escape(n)}"]`).setAttribute('transform', `translate(${E.pos[n].x} ${E.pos[n].y})`); }
+  grupos(); lineas(); resaltar();
+}
+const bajo = (e) => { const f = document.elementFromPoint(e.clientX, e.clientY)?.closest('.fila'); return f && !(f.dataset.c === gesto.de[1] && f.parentNode.dataset.t === gesto.de[0]) ? f : null; };
+function soltar(e) {
+  if (!dedos.has(e.pointerId)) return; if (cuadro) { cancelAnimationFrame(cuadro); mover(); } dedos.delete(e.pointerId); const g = gesto; if (g?.t === 'pellizco') { if (!dedos.size) gesto = null; return; } gesto = null; svg.classList.remove('moviendo'); if (!g) return;
+  if (g.t === 'unir') { $('#tirante').setAttribute('d', ''); $('.destino')?.classList.remove('destino'); gesto = g; const f = e.type === 'pointerup' && bajo(e); gesto = null; if (f) unir(g.de[0], g.de[1], f.parentNode.dataset.t, f.dataset.c); return; }
+  if (g.va) { if (g.antes) { anotar(g.antes); verMapita(); } return; } if (e.type !== 'pointerup') return;
+  if (g.toca.t) elegir({ t: g.toca.t }, g.toca.c); else if (g.toca.r) elegir({ r: g.toca.r }); else elegir(null);
+}
+svg.addEventListener('pointerup', soltar); svg.addEventListener('pointercancel', soltar);
+svg.addEventListener('dblclick', (e) => { if (!e.target.closest('.tabla, .rel, .grupo text')) { const [x, y] = enMundo(e); nuevaTabla({ x, y }); } });
+svg.addEventListener('wheel', (e) => { e.preventDefault(); globo(); const k = e.deltaMode === 1 ? 32 : 1; if (e.ctrlKey || e.metaKey) { const [x, y] = local(e); acercar(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * k)) * .006), x, y); } else mirar({ ...E.vista, x: E.vista.x - (e.shiftKey ? e.deltaY : e.deltaX) * k, y: E.vista.y - (e.shiftKey ? 0 : e.deltaY) * k }); }, { passive: false });
+function unir(t1, c1, t2, c2) { const n = E.d.relaciones.length; if (!cambiar((s) => B.agregarRelacion(s, t1, c1, t2, c2))) return; if (E.d.relaciones.length === n) { avisar('Esos dos campos ya están unidos'); return; } const r = E.d.relaciones.find((x) => [[x.de, x.hacia], [x.hacia, x.de]].some(([a, b]) => a.t === t1 && a.campos[0].v === c1 && b.t === t2 && b.campos[0].v === c2)); elegir({ r: r.id }); avisar('Relación creada', 'Deshacer', () => volver(E.atras, E.adelante)); }
+
+// Globo con la explicación
+let tGlobo, sobreAntes = '';
+function pasar(e) {
+  const t = e.target.closest('.tabla'), f = e.target.closest('.fila'), r = e.target.closest('.rel'), k = [t?.dataset.t, f?.dataset.c, r?.dataset.r].join('\n'); if (k === sobreAntes) return; sobreAntes = k; globo();
+  resaltar(t ? { t: t.dataset.t, c: f && E.d.relaciones.some((x) => [x.de, x.hacia].some((q) => q.t === t.dataset.t && q.campos.some((c) => c.v === f.dataset.c))) ? f.dataset.c : undefined } : r ? { r: r.dataset.r } : null); if (!t && !r) return;
+  const [x, y] = local(e); tGlobo = setTimeout(() => { const m = E.d.tablas.find((q) => q.n.v === t?.dataset.t), c = m?.campos.find((q) => q.n.v === f?.dataset.c), rel = E.d.relaciones.find((q) => q.id === r?.dataset.r);
+    globo(c ? `<b>${esc(c.n.v)}</b><small>${esc([c.tipo, c.pk && 'llave principal', c.unico && 'no se repite', c.obligatorio ? 'obligatorio' : 'puede quedar vacío'].filter(Boolean).join(' · '))}</small>${c.nota ? `<p>${esc(c.nota)}</p>` : ''}` : m ? `<b>${esc(m.n.v)}</b>${m.nota ? `<p>${esc(m.nota.v)}</p>` : `<small>${m.campos.length} campos</small>`}` : rel ? `<b>${esc(rel.de.t)} → ${esc(rel.hacia.t)}</b><p>${frase(rel)}</p>` : '', x, y); }, 380);
+}
+svg.addEventListener('pointerleave', () => { sobreAntes = ''; globo(); if (!gesto) resaltar(); });
+function globo(h, x, y) { clearTimeout(tGlobo); const g = $('#globo'); g.hidden = !h; if (!h) return; g.innerHTML = h; const r = mesa.getBoundingClientRect(); g.style.left = `${Math.max(8, Math.min(x + 14, r.width - g.offsetWidth - 8))}px`; g.style.top = `${y + 20 + g.offsetHeight > r.height ? Math.max(8, y - g.offsetHeight - 12) : y + 20}px`; }
+const irMapita = (e) => { if (e.type === 'pointermove' && !e.buttons) return; const r = $('#mapita').getBoundingClientRect(), m = mesa.getBoundingClientRect(), k = escalaMapa, v = E.vista; if (e.type === 'pointerdown') e.target.setPointerCapture?.(e.pointerId); mirar({ ...v, x: m.width / 2 - ((e.clientX - r.left - k.x) / k.z) * v.z, y: m.height / 2 - ((e.clientY - r.top - k.y) / k.z) * v.z }); };
+$('#mapita').addEventListener('pointerdown', irMapita); $('#mapita').addEventListener('pointermove', irMapita);
+
+// ---------- Panel ----------
+function elegir(s, campo) {
+  E.sel = s; E.abiertos.clear(); if (campo) E.abiertos.add(campo); resaltar(); pintarPanel(); pintarCodigo(); if (!s) return;
+  if (campo) panel.querySelector('details[open]')?.scrollIntoView({ block: 'nearest' }); else panel.scrollTop = 0;
+  if (s.t) { const k = caja(s.t), v = E.vista, r = mesa.getBoundingClientRect(), x = k.x * v.z + v.x, x2 = (k.x + k.w) * v.z + v.x, w = r.width - tapado(), chico = matchMedia('(max-width: 760px)').matches; if (x2 > w && !chico) mirar({ ...v, x: v.x - Math.min(x2 - w + 30, Math.max(0, x - 20)) }, true); else if (chico && k.y * v.z + v.y > r.height * .3) mirar({ ...v, y: v.y - (k.y * v.z + v.y - 24) }, true); }
+}
+const frase = (r) => ({ '>': `Varias filas de <b>${esc(r.de.t)}</b> pueden apuntar a una misma de <b>${esc(r.hacia.t)}</b>.`, '<': `Una fila de <b>${esc(r.de.t)}</b> puede tener varias en <b>${esc(r.hacia.t)}</b>.`, '-': `A cada fila de <b>${esc(r.de.t)}</b> le toca como máximo una de <b>${esc(r.hacia.t)}</b>.`, '<>': `Varias de <b>${esc(r.de.t)}</b> con varias de <b>${esc(r.hacia.t)}</b>. Al crear la base hará falta una tabla en medio.` })[r.signo];
+const opc = (l, v) => l.map(([a, b]) => `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(b)}</option>`).join('');
+const htmlRel = (r) => `<li data-r="${esc(r.id)}"><p><b>${esc(r.de.t)}.${esc(r.de.campos.map((c) => c.v).join(', '))}</b> → <b>${esc(r.hacia.t)}.${esc(r.hacia.campos.map((c) => c.v).join(', '))}</b></p><p class="suave">${frase(r)}</p><div class="pie"><select data-p="tipo-rel" data-k="rel-${esc(r.id)}" aria-label="Tipo de relación" style="flex:1">${opc([r.signo === '<' ? ['<', 'Uno a varios'] : ['>', 'Varios a uno'], ['-', 'Uno a uno'], ['<>', 'Varios a varios']], r.signo)}</select><button class="bt peligro" data-p="borrar-rel">Quitar</button></div></li>`;
+const X = '<button class="bt ico" data-p="cerrar" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+let pintarPanel = function () {
+  const s = E.sel, foco = panel.contains(document.activeElement) ? document.activeElement.dataset.k : null, antes = panel.hidden; panel.hidden = !s; if (antes !== !s) verMapita(); if (!s) { panel.innerHTML = ''; return; }
+  if (s.r) { panel.innerHTML = `<header><h2>Relación</h2>${X}</header><ul class="rels">${htmlRel(E.d.relaciones.find((r) => r.id === s.r))}</ul>`; if (foco) panel.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus(); return; }
+  const t = E.d.tablas.find((x) => x.n.v === s.t), rels = E.d.relaciones.filter((r) => r.de.t === s.t || r.hacia.t === s.t), arriba = panel.scrollTop, propio = color(t.color);
+  const uno = (c, i) => `<details data-c="${esc(c.n.v)}"${E.abiertos.has(c.n.v) ? ' open' : ''}><summary data-k="s-${esc(c.n.v)}">${c.pk ? '<svg class="i" viewBox="0 0 24 24" aria-label="Llave principal"><circle cx="7" cy="12" r="4"/><path d="M11 12h10m-4 0v4m4-4v4"/></svg>' : ''}<span>${esc(c.n.v)}</span><small>${esc(tipoDe(c))}</small></summary><div class="dentro">
+    <div class="dos"><label>Nombre<input data-p="nombre-campo" data-k="n-${i}" value="${esc(c.n.v)}" spellcheck="false" autocapitalize="off"></label><label>Tipo<input data-p="tipo" data-k="t-${i}" value="${esc(c.tipo)}" list="tipos" spellcheck="false" autocapitalize="off"></label></div>
+    <label>Para qué sirve<textarea data-p="nota" data-k="o-${i}">${esc(c.nota)}</textarea></label>
+    <div class="dos"><label class="si"><input type="checkbox" data-p="pk" data-k="p-${i}"${c.pk ? ' checked' : ''}>Llave principal</label><label class="si"><input type="checkbox" data-p="obligatorio" data-k="b-${i}"${c.obligatorio ? ' checked' : ''}${c.pk ? ' disabled' : ''}>Obligatorio</label><label class="si"><input type="checkbox" data-p="unico" data-k="u-${i}"${c.unico ? ' checked' : ''}>No se repite</label><label class="si"><input type="checkbox" data-p="aumenta" data-k="a-${i}"${c.aumenta ? ' checked' : ''}>Se numera solo</label></div>
+    <label>Valor si no se llena<input data-p="defecto" data-k="d-${i}" value="${esc(c.defecto ? (c.defecto.clase === 'e' ? `\`${c.defecto.valor}\`` : c.defecto.valor) : '')}" placeholder="ninguno"></label>
+    <div class="pie"><button class="bt borde" data-p="subir" data-k="y-${i}"${i ? '' : ' disabled'}>Subir</button><button class="bt borde" data-p="bajar" data-k="j-${i}"${i < t.campos.length - 1 ? '' : ' disabled'}>Bajar</button><button class="bt peligro fin" data-p="borrar-campo">Borrar campo</button></div></div></details>`;
+  panel.innerHTML = `<header><h2>Tabla</h2>${X}</header>
+  <label>Nombre<input data-p="nombre" data-k="nombre" value="${esc(t.n.v)}" spellcheck="false" autocapitalize="off"></label>
+  <label>Para qué sirve<textarea data-p="nota-tabla" data-k="nota-tabla">${esc(t.nota?.v)}</textarea></label>
+  <label>Grupo<select data-p="grupo" data-k="grupo">${opc([['', 'Sin grupo'], ...E.d.grupos.map((g) => [g.n.v, g.n.v]), ['\n', 'Crear un grupo nuevo…']], t.grupo?.n.v || '')}</select></label>
+  <div class="colores" role="group" aria-label="Color"><button class="auto" data-p="color" data-v="" aria-pressed="${!propio}">${t.grupo ? 'El del grupo' : 'Sin color'}</button>${COLORES.map((c) => `<button data-p="color" data-v="${c}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${propio?.toUpperCase() === c.toUpperCase()}"></button>`).join('')}</div>
+  <h2>Campos (${t.campos.length})</h2>${t.campos.length ? `<div class="campos">${t.campos.map(uno).join('')}</div>` : ''}<div class="pie"><button class="bt borde" data-p="campo-nuevo" data-k="campo-nuevo">+ Agregar campo</button></div>
+  <h2>Relaciones (${rels.length})</h2>${rels.length ? `<ul class="rels">${rels.map(htmlRel).join('')}</ul>` : ''}
+  ${t.campos.length ? `<details id="unir"><summary class="bt borde" style="width:max-content">+ Agregar relación</summary><div class="dentro" style="display:grid;gap:10px;padding-top:10px"><label>Campo de esta tabla<select id="u-c">${opc(t.campos.map((c) => [c.n.v, c.n.v]), '')}</select></label><label>Apunta a<select id="u-a">${E.d.tablas.flatMap((x) => x.campos.filter((c) => c.pk || c.unico).map((c) => [JSON.stringify([x.n.v, c.n.v]), `${x.n.v}.${c.n.v}`])).map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join('')}</select></label><button class="bt lleno" data-p="unir" style="justify-self:start">Unir</button></div></details>` : ''}
+  <div class="pie" style="border-top:1px solid var(--linea);padding-top:14px"><button class="bt borde" data-p="ver-codigo">Ver en el código</button><button class="bt peligro fin" data-p="borrar-tabla">Borrar tabla</button></div>`;
+  panel.scrollTop = arriba; if (foco) panel.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
+};
+panel.addEventListener('toggle', (e) => { const c = e.target.dataset?.c; if (c === undefined) return; if (e.target.open) E.abiertos.add(c); else E.abiertos.delete(c); }, true);
+const libreNombre = (base, hay) => { let n = base, i = 2; while (hay.includes(n)) n = `${base}_${i++}`; return n; };
+const reclamar = (el, m) => { el.classList.add('malo'); el.parentNode.querySelector('.error')?.remove(); el.insertAdjacentHTML('afterend', `<span class="error">${esc(m)}</span>`); };
+// Mientras hay un botón apretado no se vuelve a pintar el panel: si no, el clic caería en un botón que ya no existe.
+let apretado = false, pendiente = null;
+const _pintar = pintarPanel; const pintarLuego = () => { if (apretado) { pendiente = true; return; } _pintar(); };
+addEventListener('pointerdown', (e) => { apretado = panel.contains(e.target); }, true);
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { apretado = false; if (pendiente) { pendiente = null; setTimeout(_pintar, 30); } }, true);
+pintarPanel = pintarLuego;
+
+panel.addEventListener('change', (e) => {
+  const el = e.target, p = el.dataset.p, t = E.sel?.t, fila = el.closest('details[data-c]'), c = fila?.dataset.c, v = el.type === 'checkbox' ? el.checked : el.value; if (!p) return;
+  if (p === 'tipo-rel') { cambiar((s) => B.tipoRelacion(s, el.closest('[data-r]').dataset.r, v)); return; }
+  if (p === 'nombre') { const n = v.trim().replace(/["\n]/g, ''); if (n === t) return; if (!n) { reclamar(el, 'La tabla necesita un nombre'); return; } if (E.d.tablas.some((x) => x.n.v === n)) { reclamar(el, 'Ya hay una tabla con ese nombre'); return; } E.pos[n] = E.pos[t]; E.sel = { t: n }; if (!cambiar((s) => B.renombrarTabla(s, t, n))) { E.sel = { t }; delete E.pos[n]; } return; }
+  if (p === 'nombre-campo') { const n = v.trim().replace(/["\n]/g, ''); if (n === c) return; if (!n) { reclamar(el, 'El campo necesita un nombre'); return; } if (E.d.tablas.find((x) => x.n.v === t).campos.some((x) => x.n.v === n)) { reclamar(el, 'Ya hay un campo con ese nombre'); return; } E.abiertos.delete(c); E.abiertos.add(n); if (cambiar((s) => B.renombrarCampo(s, t, c, n))) fila.dataset.c = n; return; }
+  if (p === 'tipo') { if (!v.trim()) { reclamar(el, 'Falta el tipo'); return; } cambiar((s) => B.cambiarCampo(s, t, c, { tipo: v.trim() })); return; }
+  if (p === 'nota-tabla') { cambiar((s) => B.notaTabla(s, t, v)); return; }
+  if (p === 'grupo') { if (v !== '\n') { cambiar((s) => B.ponerGrupo(s, t, v)); return; } el.parentNode.insertAdjacentHTML('afterend', '<label>Nombre del grupo nuevo<input data-p="grupo-nuevo" data-k="grupo-nuevo"></label>'); panel.querySelector('[data-k=grupo-nuevo]').focus(); return; }
+  if (p === 'grupo-nuevo') { const n = v.trim().replace(/["\n]/g, ''); if (n) cambiar((s) => B.ponerGrupo(s, t, n)); return; }
+  if (['pk', 'obligatorio', 'unico', 'aumenta', 'defecto', 'nota'].includes(p)) cambiar((s) => B.cambiarCampo(s, t, c, { [p]: v }));
+});
+panel.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } });
+panel.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-p]'); if (!b) return; const p = b.dataset.p, t = E.sel?.t, c = b.closest('details[data-c]')?.dataset.c, r = b.closest('[data-r]')?.dataset.r;
+  ({ cerrar: () => elegir(null), color: () => cambiar((s) => B.colorTabla(s, t, b.dataset.v)), subir: () => cambiar((s) => B.moverCampo(s, t, c, -1)), bajar: () => cambiar((s) => B.moverCampo(s, t, c, 1)),
+    'borrar-campo': () => cambiar((s) => B.borrarCampo(s, t, c), `Se borró el campo ${c}`), 'borrar-rel': () => cambiar((s) => B.borrarRelacion(s, r), 'Se quitó la relación'), 'borrar-tabla': () => borrarTabla(t),
+    'campo-nuevo': () => { const n = libreNombre('campo_nuevo', E.d.tablas.find((x) => x.n.v === t).campos.map((x) => x.n.v)); E.abiertos.clear(); E.abiertos.add(n); if (cambiar((s) => B.agregarCampo(s, t, n))) { _pintar(); const i = panel.querySelector('details[data-c][open] input'); i?.focus(); i?.select(); } },
+    unir: () => { const [t2, c2] = JSON.parse($('#u-a').value), c1 = $('#u-c').value; if (t2 === t && c2 === c1) { avisar('Un campo no puede apuntar a sí mismo'); return; } const n = E.d.relaciones.length; if (cambiar((s) => B.agregarRelacion(s, t, c1, t2, c2))) avisar(E.d.relaciones.length === n ? 'Esos dos campos ya están unidos' : 'Relación creada'); },
+    'ver-codigo': () => { verCodigo(true); irA(E.d.tablas.find((x) => x.n.v === t).n); } })[p]?.();
+});
+const borrarTabla = (t) => cambiar((s) => B.borrarTabla(s, t), `Se borró la tabla ${t}`);
+function nuevaTabla(donde) {
+  if (E.malo) { cambiar((s) => `${s} `); return; } const n = libreNombre('tabla_nueva', E.d.tablas.map((t) => t.n.v)), antes = foto(), t = B.agregarTabla(E.texto, n); E.sel = { t: n }; E.abiertos.clear(); if (donde) E.pos[n] = { x: Math.round(donde.x - 80), y: Math.round(donde.y - 20) };
+  anotar(antes); poner(t); elegir({ t: n }); if (!donde) enfocar(n, Math.max(E.vista.z, .6)); const i = panel.querySelector('[data-p=nombre]'); i.focus(); i.select();
+}
+
+// ---------- Código ----------
+const CLAVE = /^(table|ref|tablegroup|enum|project|note|indexes|as|primary|key|pk|not|null|unique|increment|default|headercolor|color|delete|update|cascade|restrict)$/i;
+function pintarCodigo() {
+  const s = E.texto, d = E.nuevo, marcas = [...d.errores.map((x) => ({ ...x, k: 'mal' })), ...d.avisos.map((x) => ({ ...x, k: 'ojo' }))]; let h = '', i = 0, prev = null, linea = 0;
+  for (const t of B.trozos(s)) {
+    if (t.a > i) h += pinta(s.slice(i, t.a)); let k = t.t[0] === 's' || t.t === 'e' ? 's' : t.t === 'c' || t.t === 'n' ? 'n' : t.t === 'i' && CLAVE.test(t.v) && !(prev && prev.v === '.') ? 'k' : t.t === 'i' && prev && prev.l === t.l && 'iq'.includes(prev.t) && !CLAVE.test(prev.v) && t.a > prev.b ? 't' : '';
+    const m = marcas.find((x) => x.a < t.b && x.b > t.a); if (m) k += ` ${m.k}`; h += k ? `<span class="${k}">${esc(t.v)}</span>` : esc(t.v); prev = t; i = t.b;
+  }
+  h += pinta(s.slice(i)); $('#pintado').innerHTML = `${h}\n`;
+  const malas = new Set(d.errores.map((x) => x.linea)); $('#numeros').innerHTML = s.split('\n').map((_, n) => (malas.has(n + 1) ? `<span class="mal">${n + 1}</span>` : n + 1)).join('\n');
+  $('#problemas').innerHTML = marcas.slice(0, 30).map((m, n) => `<button class="${m.k}" data-n="${n}"><b>Línea ${m.linea}</b><span>${esc(m.m)}</span></button>`).join(''); $('#problemas').onclick = (e) => { const b = e.target.closest('button'); if (b) irA(marcas[b.dataset.n]); };
+}
+const pinta = (t) => esc(t).replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (c) => `<span class="c">${c}</span>`);
+function irA(x) { verCodigo(true); area.focus({ preventScroll: true }); area.setSelectionRange(x.a, x.b); const n = E.texto.slice(0, x.a).split('\n').length, h = $('.hoja'); h.scrollTo({ top: Math.max(0, n * 20 - h.clientHeight / 3), left: 0 }); }
+let tLeer;
+area.addEventListener('input', () => { const antes = foto(); E.texto = area.value; anotar(antes, 'escribir'); clearTimeout(tLeer); poner(area.value, true); });
+area.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { area.blur(); return; } const { selectionStart: a, selectionEnd: b, value: v } = area, mete = (t) => { e.preventDefault(); area.setRangeText(t, a, b, 'end'); area.dispatchEvent(new Event('input')); };
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey) mete('  '); if (e.key === 'Enter' && !e.ctrlKey) { const l = v.slice(v.lastIndexOf('\n', a - 1) + 1, a), s = l.match(/^\s*/)[0]; mete(`\n${s}${/\{\s*$/.test(l) ? '  ' : ''}`); requestAnimationFrame(() => { if (area.selectionStart === area.value.length) $('.hoja').scrollTop = 1e6; }); }
+});
+// Con el cursor dentro de una tabla, se marca en el dibujo
+document.addEventListener('selectionchange', () => { if (document.activeElement !== area || E.malo) return; const p = area.selectionStart, t = E.d.tablas.find((x) => x.a <= p && p <= x.b); if (panel.hidden) resaltar(t ? { t: t.n.v } : null); });
+function verCodigo(si) { marco.classList.toggle('sin-codigo', !si); $('#b-codigo').setAttribute('aria-pressed', si); guardar(); }
+$('#divisor').addEventListener('pointerdown', (e) => { e.target.setPointerCapture(e.pointerId); e.preventDefault(); }); const anchoCodigo = (w) => { E.ancho = Math.round(Math.max(200, Math.min(w, innerWidth - 260))); marco.style.setProperty('--codigo', `${E.ancho}px`); guardar(); };
+$('#divisor').addEventListener('pointermove', (e) => { if (e.buttons) anchoCodigo(e.clientX); }); $('#divisor').addEventListener('keydown', (e) => { const k = { ArrowLeft: -30, ArrowRight: 30 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); anchoCodigo($('#codigo').offsetWidth + k); } });
+
+// ---------- Buscar ----------
+const bus = $('#buscar'), hal = $('#hallados'), llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); let hallados = [], cual = 0;
+function buscar() {
+  const q = llano(bus.value.trim()); hallados = !q ? [] : [...E.d.tablas.filter((t) => llano(t.n.v).includes(q)).map((t) => ({ t: t.n.v, h: 'Tabla' })), ...E.d.tablas.flatMap((t) => t.campos.filter((c) => llano(c.n.v).includes(q)).map((c) => ({ t: t.n.v, c: c.n.v, h: `Campo de ${t.n.v}` }))), ...E.d.tablas.flatMap((t) => t.campos.filter((c) => !llano(c.n.v).includes(q) && llano(c.nota).includes(q)).map((c) => ({ t: t.n.v, c: c.n.v, h: `En la nota, ${t.n.v}` })))].slice(0, 30); cual = 0;
+  hal.hidden = !q; bus.setAttribute('aria-expanded', !!q); hal.innerHTML = hallados.map((x, i) => `<li role="option" id="h-${i}" data-n="${i}" aria-selected="${i === 0}">${esc(x.c || x.t)}<small>${esc(x.h)}</small></li>`).join('') || '<li class="nada">No hay nada con ese nombre</li>'; bus.setAttribute('aria-activedescendant', hallados.length ? 'h-0' : '');
+}
+const abrirHallado = (x) => { if (!x) return; hal.hidden = true; bus.blur(); if (matchMedia('(max-width: 760px)').matches) verCodigo(false); elegir({ t: x.t }, x.c); enfocar(x.t); };
+bus.addEventListener('input', buscar); bus.addEventListener('focus', () => { if (bus.value) buscar(); }); bus.addEventListener('blur', () => setTimeout(() => { hal.hidden = true; bus.setAttribute('aria-expanded', false); }, 150));
+hal.addEventListener('pointerdown', (e) => { e.preventDefault(); }); hal.addEventListener('click', (e) => abrirHallado(hallados[e.target.closest('li')?.dataset.n]));
+bus.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirHallado(hallados[cual]); if (e.key === 'Escape') { bus.value = ''; bus.blur(); } const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k && hallados.length) { e.preventDefault(); cual = (cual + k + hallados.length) % hallados.length; hal.querySelectorAll('li').forEach((l, i) => l.setAttribute('aria-selected', i === cual)); bus.setAttribute('aria-activedescendant', `h-${cual}`); hal.children[cual].scrollIntoView({ block: 'nearest' }); } });
+
+// ---------- Abrir y descargar ----------
+function dibujoSuelto() {
+  const b = limites(), m = 40 + (E.d.grupos.length ? PAD + TIT : 0), v = [b.x - m, b.y - m, b.w + m * 2, b.h + m * 2], g = mundo.cloneNode(true); g.removeAttribute('transform'); g.querySelectorAll('.punto, .toca, .tirante').forEach((x) => x.remove()); g.querySelectorAll('.viva, .sel').forEach((x) => x.classList.remove('viva', 'sel')); g.querySelectorAll('[tabindex]').forEach((x) => { x.removeAttribute('tabindex'); x.removeAttribute('role'); });
+  const s = new XMLSerializer().serializeToString(g).replace(/ xmlns="[^"]*"/g, ''); return { w: v[2], h: v[3], s: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.join(' ')}" width="${Math.round(v[2])}" height="${Math.round(v[3])}"><style>${ESTILO}</style><rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="#fff"/>${s}</svg>` };
+}
+function bajar(cuerpo, ext, tipo) { const a = document.createElement('a'), u = URL.createObjectURL(cuerpo instanceof Blob ? cuerpo : new Blob([cuerpo], { type: `${tipo};charset=utf-8` })), n = llano(E.titulo).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'diagrama'; a.href = u; a.download = `${n}.${ext}`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 30000); avisar(`Descargado: ${a.download}`); }
+async function descargar(v) {
+  if (v === 'dbml') { bajar(B.conPosiciones(E.texto, E.pos), 'dbml', 'text/plain'); return; }
+  if (E.malo) { cambiar((s) => `${s} `); return; } if (!E.d.tablas.length) { avisar('No hay tablas para descargar'); return; }
+  if (v === 'svg') { bajar(dibujoSuelto().s, 'svg', 'image/svg+xml'); return; }
+  if (v === 'png') { const { w, h, s } = dibujoSuelto(), z = Math.min(2, 12000 / Math.max(w, h), Math.sqrt(9e7 / (w * h))), i = new Image(); i.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`; try { await i.decode(); const c = document.createElement('canvas'); c.width = w * z; c.height = h * z; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const b = await new Promise((ok) => c.toBlob(ok, 'image/png')); if (!b) throw new Error(); bajar(b, 'png'); } catch { avisar('No se pudo crear la imagen. Prueba con SVG'); } return; }
+  bajar(B.aSql(E.d, v), `${v}.sql`, 'text/plain');
+}
+function preparaImpreso() {
+  const f = (c) => [c.pk && 'llave principal', !c.pk && (c.obligatorio ? 'obligatorio' : 'puede quedar vacío'), c.unico && 'no se repite', ...E.d.relaciones.flatMap((r) => (r.de.t === f.t && r.de.campos.some((x) => x.v === c.n.v) ? [`apunta a ${r.hacia.t}`] : []))].filter(Boolean).join(', ');
+  $('#impreso').innerHTML = `<div class="hoja1"><h1>${esc(E.titulo)}</h1>${dibujoSuelto().s}</div>${E.d.tablas.map((t) => { f.t = t.n.v; return `<h2>${esc(t.n.v)}</h2>${t.nota ? `<p>${esc(t.nota.v)}</p>` : ''}<table><thead><tr><th>Campo</th><th>Tipo</th><th>Reglas</th><th>Para qué sirve</th></tr></thead><tbody>${t.campos.map((c) => `<tr><td>${esc(c.n.v)}</td><td>${esc(c.tipo)}</td><td>${esc(f(c))}</td><td>${esc(c.nota)}</td></tr>`).join('')}</tbody></table>`; }).join('')}`;
+}
+addEventListener('beforeprint', preparaImpreso); addEventListener('afterprint', () => { $('#impreso').innerHTML = ''; });
+async function abrir(f) {
+  if (!f) return; if (f.size > 3e6) { avisar('Ese archivo es demasiado grande para ser un diagrama'); return; } let s = (await f.text()).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
+  try { let pos = null; if (/\.sql$/i.test(f.name) || (/create\s+table/i.test(s) && !/^\s*table\s+\S+.*\{/im.test(s))) s = B.deSql(s); else ({ texto: s, pos } = B.sinPosiciones(s)); const d = B.leer(s); if (!d.tablas.length) throw new Error('Ese archivo no tiene ninguna tabla'); reemplazar(s, pos || {}, f.name.replace(/(\.(sqlite|postgres|mysql))?\.\w+$/i, '')); avisar(`Abierto: ${f.name}`, 'Deshacer', deshacerTodo); } catch (e) { avisar(e.message); }
+}
+let tituloAntes = NOMBRE; const deshacerTodo = () => { ponerTitulo(tituloAntes); volver(E.atras, E.adelante); ajustar(true); };
+function reemplazar(texto, pos, titulo) { const antes = foto(); tituloAntes = E.titulo; anotar(antes); E.pos = structuredClone(pos); E.sel = null; if (!Object.keys(pos).length) E.d = B.leer(''); ponerTitulo(titulo); poner(texto); ajustar(true); guardar(); }
+const ponerTitulo = (t) => { E.titulo = t; $('#titulo').value = t; document.title = `${t} · Crediminka`; };
+$('#titulo').addEventListener('change', (e) => { ponerTitulo(e.target.value.trim() || 'Diagrama'); guardar(); }); $('#titulo').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+$('#archivo').addEventListener('change', (e) => { abrir(e.target.files[0]); e.target.value = ''; });
+addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); }); addEventListener('drop', (e) => { if (e.dataTransfer?.files.length) { e.preventDefault(); abrir(e.dataTransfer.files[0]); } });
+
+// ---------- Botones y teclado ----------
+let tAviso; function avisar(t, boton, hace) { const a = $('#aviso'); a.innerHTML = `<span>${esc(t)}</span>${boton ? `<button>${esc(boton)}</button>` : ''}`; a.classList.add('sale'); clearTimeout(tAviso); const fuera = () => a.classList.remove('sale'); tAviso = setTimeout(fuera, boton ? 7000 : 3200); if (boton) a.querySelector('button').onclick = () => { fuera(); hace(); }; }
+const cerrarMenus = (menos) => document.querySelectorAll('.menu[open]').forEach((m) => { if (m !== menos) m.open = false; });
+const marcas = () => { document.querySelectorAll('[data-h=detalle]').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === E.detalle)); $('#b-mapita').setAttribute('aria-checked', E.mapita); };
+const HACE = {
+  abrir: () => $('#archivo').click(), bajar: descargar, imprimir: () => { if (E.d.tablas.length) print(); }, deshacer: () => volver(E.atras, E.adelante), rehacer: () => volver(E.adelante, E.atras), 'tabla-nueva': () => nuevaTabla(), codigo: () => { verCodigo(marco.classList.contains('sin-codigo')); }, ayuda: () => $('#ayuda').showModal(),
+  alejar: () => acercar(1 / 1.25), acercar: () => acercar(1.25), cien: () => acercar(1 / E.vista.z), ajustar: () => ajustar(true),
+  ordenar: (v) => { const a = foto(); ordenar(v); anotar(a); dibujar(); ajustar(true); avisar('Tablas ordenadas', 'Deshacer', () => { volver(E.atras, E.adelante); ajustar(true); }); },
+  detalle: (v) => { E.detalle = v; marcas(); dibujar(); guardar(); }, mapita: () => { E.mapita = !E.mapita; marcas(); verMapita(); guardar(); },
+  vacio: () => { reemplazar('', {}, 'Diagrama nuevo'); avisar('Diagrama vacío', 'Deshacer', deshacerTodo); }, original: () => { reemplazar(de0.texto, posIniciales, NOMBRE); avisar('Volvió el diagrama de Crediminka', 'Deshacer', deshacerTodo); },
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-h]'), m = e.target.closest('.menu'); if (b && !b.disabled) { cerrarMenus(); HACE[b.dataset.h](b.dataset.v); } else cerrarMenus(m); });
+document.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey, escribe = e.target.matches('input, textarea, select'); if ($('#ayuda').open) return;
+  if (ctrl && k === 's') { e.preventDefault(); guardarYa(); avisar('Guardado en este navegador'); return; }
+  if (ctrl && (k === 'z' || k === 'y') && (!escribe || e.target === area)) { e.preventDefault(); if (k === 'y' || e.shiftKey) HACE.rehacer(); else HACE.deshacer(); return; }
+  if (k === 'escape') { if (document.querySelector('.menu[open]')) cerrarMenus(); else if (E.sel && e.target !== area) elegir(null); return; } if (escribe || ctrl || e.altKey) return;
+  const foco = document.activeElement.closest?.('.tabla')?.dataset.t, t = foco || E.sel?.t; if ((k === 'enter' || k === ' ') && foco) { e.preventDefault(); elegir({ t: foco }); return; }
+  const f = { arrowleft: [-10, 0], arrowright: [10, 0], arrowup: [0, -10], arrowdown: [0, 10] }[k]; if (f && !e.target.closest('button, summary, #panel')) { e.preventDefault(); if (t) { const a = foto(); E.pos[t] = { x: E.pos[t].x + f[0], y: E.pos[t].y + f[1] }; anotar(a, 'flechas'); dibujar(); if (foco) mundo.querySelector(`[data-t="${CSS.escape(foco)}"]`)?.focus(); } else mirar({ ...E.vista, x: E.vista.x - f[0] * 6, y: E.vista.y - f[1] * 6 }); return; }
+  if ((k === 'delete' || k === 'backspace') && !e.target.closest('button, #panel')) { if (t) borrarTabla(t); else if (E.sel?.r) { const r = E.sel.r; cambiar((s) => B.borrarRelacion(s, r), 'Se quitó la relación'); } return; }
+  if (k === '/') { e.preventDefault(); bus.focus(); } if (k === '0') ajustar(true); if (k === '+') acercar(1.25); if (k === '-') acercar(1 / 1.25);
+});
+new ResizeObserver(() => { if (!E.listo) return; if (E.medida !== mesa.clientWidth) { E.medida = mesa.clientWidth; if (E.entero) ajustar(); else mirar(E.vista); } }).observe(mesa);
+addEventListener('pagehide', () => { if (tGuardar) guardarYa(); });
+// Si está abierto en dos pestañas, las dos muestran lo último
+addEventListener('storage', (e) => { if (e.key !== LLAVE || !e.newValue) return; const g = JSON.parse(e.newValue), t = g.texto ?? de0.texto, p = g.pos ?? posIniciales; if (t === E.texto && JSON.stringify(p) === JSON.stringify(E.pos)) return; E.pos = structuredClone(p); ponerTitulo(g.titulo ?? NOMBRE); poner(t); });
+
+// ---------- Inicio ----------
+const estilo = document.createElementNS('http://www.w3.org/2000/svg', 'style'); estilo.textContent = ESTILO; svg.prepend(estilo);
+let g = {}; try { g = JSON.parse(localStorage.getItem(LLAVE)) || {}; } catch { /* sin lo guardado, empieza con el original */ }
+let posIniciales = de0.pos; if (!posIniciales) { const d = B.leer(de0.texto); medir(d); ordenar('grupos', d); posIniciales = structuredClone(E.pos); }
+if (['llaves', 'nombres'].includes(g.detalle)) E.detalle = g.detalle; E.mapita = g.mapita !== false; if (g.ancho) anchoCodigo(g.ancho);
+marco.classList.toggle('sin-codigo', matchMedia('(max-width: 760px)').matches || g.codigo === false || (g.codigo === undefined && innerWidth < 1000)); $('#b-codigo').setAttribute('aria-pressed', !marco.classList.contains('sin-codigo'));
+E.pos = structuredClone(typeof g.texto === 'string' ? g.pos || {} : posIniciales); ponerTitulo(g.titulo || NOMBRE); marcas(); botones(); poner(typeof g.texto === 'string' ? g.texto : de0.texto); if (E.malo) { dibujar(); }
+ajustar(); E.listo = true; E.medida = mesa.clientWidth; clearTimeout(tGuardar); estado('Se guarda solo en este navegador');
+if (g.detalle === undefined) { avisar('Arrastra las tablas para moverlas. Haz clic en una para editarla.', 'Ver más', HACE.ayuda); guardar(); }
+</script>
+</body>
+</html>
